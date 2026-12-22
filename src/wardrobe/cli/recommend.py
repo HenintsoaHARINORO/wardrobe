@@ -53,20 +53,26 @@ def stats(service):
     print("Votes:", wins)
 
 
+def _notes_with_validation(service, picks, weather, use_llm=False):
+    notes = service.get_notes(picks, weather, use_llm)
+    service.validate_chosen(picks, notes, weather)
+    return notes
+
+
 def compare(service, pool, weather):
     rules_pick = pick_outfits(pool)
     aes_pick = pick_outfits(service.apply_aesthetic(pool))
     sig = lambda picks: sorted(outfit_key(c) for c in picks)
     if sig(rules_pick) == sig(aes_pick):
         print("\nBoth architectures chose the same outfits, so there is nothing to compare for this event.")
-        print_outfits(rules_pick, service.get_notes(rules_pick, weather, False))
+        print_outfits(rules_pick, _notes_with_validation(service, rules_pick, weather))
         return
     labels = ["X", "Y"]
     random.shuffle(labels)
     sets = {labels[0]: ("rules", rules_pick), labels[1]: ("aesthetic", aes_pick)}
     for lab in ("X", "Y"):
         print(f"\n######## SET {lab} ########")
-        print_outfits(sets[lab][1], service.get_notes(sets[lab][1], weather, False), blind=True)
+        print_outfits(sets[lab][1], _notes_with_validation(service, sets[lab][1], weather), blind=True)
     vote = input("\nWhich set would you rather wear? [X / Y / = for a tie] ").strip().upper()
     winner = sets[vote][0] if vote in sets else "tie"
     print(f"\nRevealed: X = {sets['X'][0]}, Y = {sets['Y'][0]}  ->  winner: {winner}")
@@ -153,6 +159,7 @@ def _main(argv):
     ranked = service.apply_aesthetic(pool) if mode == "aesthetic" else pool
     chosen = pick_outfits(ranked)
     notes = service.get_notes(chosen, weather, llm_text)
+    service.validate_chosen(chosen, notes, weather)
     print_outfits(chosen, notes)
     service.log({"type": "run", "mode": mode, "llm_text": llm_text, "event": EVENT,
                  "weather": weather,

@@ -314,6 +314,29 @@ class RecommendationService:
             notes[i] = n
         return notes
 
+    # ------------------------------------------------------------ validation
+    def validate_chosen(self, chosen, notes, weather):
+        """Validate recommended outfits after selection; attach problems to note flags."""
+        from .validation import check_outfit
+        by_id = {i["id"]: i for i in self.wardrobe}
+        problems_by_index = {}
+        for idx, c in enumerate(chosen):
+            ids = [i["id"] for i in c["core"] + c["acc"]]
+            reasoning = (notes.get(idx) or {}).get("reasoning", "")
+            problems = check_outfit(
+                {"item_ids": ids, "reasoning": reasoning},
+                by_id, effective_event(self.event), weather, self.wardrobe,
+            )
+            if problems:
+                problems_by_index[idx] = problems
+                note = notes.setdefault(idx, {})
+                flags = note.setdefault("flags", [])
+                for problem in problems:
+                    flag = f"validation: {problem}"
+                    if flag not in flags:
+                        flags.append(flag)
+        return problems_by_index
+
     # ------------------------------------------------------------ logging
     def log(self, entry):
         entry["ts"] = time.strftime("%Y-%m-%d %H:%M:%S")

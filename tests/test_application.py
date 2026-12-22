@@ -173,6 +173,39 @@ class ApplicationServiceTests(unittest.TestCase):
         notes2 = svc2.get_notes([pool[0]], DRY, use_llm=True)
         self.assertTrue(any("slip dress" in flag for flag in notes2[0]["flags"]))
 
+    def test_validate_chosen_passes_valid_recommendations(self):
+        svc = make_service(BASE_WARDROBE)
+        pool = svc.build_pool(DRY)
+        chosen = pool[:1]
+        notes = svc.get_notes(chosen, DRY, False)
+        problems = svc.validate_chosen(chosen, notes, DRY)
+        self.assertEqual(problems, {})
+        self.assertEqual(notes[0]["flags"], [])
+
+    def test_validate_chosen_flags_invalid_outfit(self):
+        top = item(20, "top", type="t-shirt", formality=1)
+        bottom = item(21, "bottom", type="shorts", formality=1)
+        shoes = item(22, "shoes", type="sandals", formality=1, water_resistant=False, closed=False)
+        svc = make_service(BASE_WARDROBE)
+        chosen = [{"core": [top, bottom, shoes], "acc": [], "rule": 1, "score": 1}]
+        notes = {}
+        problems = svc.validate_chosen(chosen, notes, DRY)
+        self.assertIn(0, problems)
+        self.assertTrue(notes[0]["flags"])
+        self.assertTrue(all(flag.startswith("validation:") for flag in notes[0]["flags"]))
+
+    def test_validate_chosen_flags_rain_unsafe_shoes(self):
+        sandals = item(60, "shoes", type="sandals", formality=4, water_resistant=False, closed=False)
+        svc = make_service(BASE_WARDROBE + [sandals])
+        chosen = [{
+            "core": [BASE_WARDROBE[0], BASE_WARDROBE[1], sandals],
+            "acc": [], "rule": 1, "score": 1,
+        }]
+        notes = {}
+        problems = svc.validate_chosen(chosen, notes, RAINY)
+        self.assertIn(0, problems)
+        self.assertTrue(any("water-resistant" in p for p in problems[0]))
+
     def test_log_adds_timestamp(self):
         log = FakeLog()
         svc = make_service(BASE_WARDROBE, log=log)
