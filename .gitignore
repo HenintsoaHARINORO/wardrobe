@@ -1,0 +1,23 @@
+# Python virtual environment
+wardrobe-mlx/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# macOS
+.DS_Store
+
+# Archival downloads and duplicate raw copies
+*.zip
+already_zipped/
+
+# Wardrobe data (kept locally, never committed)
+clothes/
+cleaned/
+cleaned_*/
+final/
+wardrobe.json
+aesthetic_cache.json
+runs.jsonl
+weather_cache.json
