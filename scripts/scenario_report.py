@@ -361,10 +361,18 @@ def main():
         "|---:|---|---|---:|---|---|---|",
     ]
     for idx, (scenario, res) in enumerate(results, 1):
-        tops = "; ".join(
-            f"{make_name(c)} [{','.join(str(i['id']) for i in c['core'] + c['acc'])}] ({c['rule']:.2f})"
-            for c in res["chosen"]
-        ) or "—"
+        pick_parts = []
+        for c in res["chosen"]:
+            ids = [i["id"] for i in c["core"] + c["acc"]]
+            thumbs = " ".join(
+                f'<img src="{image_prefix}/item_{item_id:03d}.jpg" width="56" alt="item {item_id}">'
+                for item_id in ids
+            )
+            pick_parts.append(
+                f"<strong>{escape_cell(make_name(c))}</strong> "
+                f"[{','.join(str(x) for x in ids)}] ({c['rule']:.2f})<br>{thumbs}"
+            )
+        tops = "<br><br>".join(pick_parts) or "—"
         if res["chosen"]:
             has_fav = any(
                 any(i.get("category") == "dress" or "skirt" in i.get("type", "").lower()
