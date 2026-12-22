@@ -5,26 +5,27 @@ Rules mode only — deterministic, no LLM server required. Weather is set manual
 
 Each scenario uses the user's profile (height 150 cm, rectangle shape) and the event settings above.
 Scores are rule scores; validation runs `check_outfit()` after recommendations.
+Item numbers are shown in brackets with every outfit; thumbnail images point to local `data/final/` (local data, ignored by git).
 
 ## Summary
 
 | # | Scenario | Weather | Pool | Top picks | Dress/Skirt pick? | Validation |
 |---:|---|---|---:|---|---|---|
-| 1 | Wedding · semi-formal · hot & rainy (current default) | feels 34°C, rain 74%, range 27–30°C | 8 | Light Blue button-up shirt + navy dress trousers (2.07); Cream blouse + navy dress trousers (1.73); Cream blouse + navy dress trousers (1.73) | no | OK |
-| 2 | Wedding · semi-formal · hot & dry | feels 35°C, rain 0%, range 29–36°C | 8 | Pink slip dress (2.50); Light Blue button-up shirt + beige skirt (2.37); Red wrap top + navy dress trousers (2.37) | yes | OK |
-| 3 | Wedding · semi-formal · mild & dry | feels 24°C, rain 0%, range 21–26°C | 8 | Cream blouse + navy dress trousers (1.87); Light Blue button-up shirt + navy dress trousers (1.87); Cream blouse + navy dress trousers (1.87) | no | OK |
-| 4 | Wedding · semi-formal · cool & rainy | feels 16°C, rain 70%, range 14–18°C | 8 | Light Blue button-up shirt + navy dress trousers (1.87); Cream blouse + navy dress trousers (1.53); Cream blouse + navy dress trousers (1.53) | no | OK |
-| 5 | Wedding · semi-formal · cold & dry | feels 8°C, rain 10%, range 6–10°C | 8 | Cream blouse + navy dress trousers (1.87); Light Blue button-up shirt + navy dress trousers (1.87); Cream blouse + navy dress trousers (1.87) | no | OK |
-| 6 | Wedding · casual · afternoon | feels 32°C, rain 20%, range 28–33°C | 8 | Red wrap top + beige skirt (3.17); Pink slip dress (3.00); Cream tunic t-shirt + navy dress trousers (2.87) | yes | OK |
-| 7 | Wedding · formal · evening | feels 26°C, rain 10%, range 23–27°C | 2 | Light Blue button-up shirt + navy dress trousers (1.20); Light Blue button-up shirt + black trousers (0.90) | no | OK |
+| 1 | Wedding · semi-formal · hot & rainy (current default) | feels 34°C, rain 74%, range 27–30°C | 8 | Light Blue button-up shirt + navy dress trousers [20,24,31,69,57] (2.07); Cream blouse + navy dress trousers [13,24,31,69,57] (1.73); Cream blouse + navy dress trousers [16,24,31,69,57] (1.73) | no | OK |
+| 2 | Wedding · semi-formal · hot & dry | feels 35°C, rain 0%, range 29–36°C | 8 | Pink slip dress [43,29,69,57] (2.50); Light Blue button-up shirt + beige skirt [20,44,29,69,57] (2.37); Red wrap top + navy dress trousers [39,24,29,69,57] (2.37) | yes | OK |
+| 3 | Wedding · semi-formal · mild & dry | feels 24°C, rain 0%, range 21–26°C | 8 | Cream blouse + navy dress trousers [13,24,29,69,57] (1.87); Light Blue button-up shirt + navy dress trousers [20,24,31,69,57] (1.87); Cream blouse + navy dress trousers [16,24,29,69,57] (1.87) | no | OK |
+| 4 | Wedding · semi-formal · cool & rainy | feels 16°C, rain 70%, range 14–18°C | 8 | Light Blue button-up shirt + navy dress trousers [20,24,31,69,57] (1.87); Cream blouse + navy dress trousers [13,24,31,69,57] (1.53); Cream blouse + navy dress trousers [16,24,31,69,57] (1.53) | no | OK |
+| 5 | Wedding · semi-formal · cold & dry | feels 8°C, rain 10%, range 6–10°C | 8 | Cream blouse + navy dress trousers [13,24,29,69,57] (1.87); Light Blue button-up shirt + navy dress trousers [20,24,31,69,57] (1.87); Cream blouse + navy dress trousers [16,24,29,69,57] (1.87) | no | OK |
+| 6 | Wedding · casual · afternoon | feels 32°C, rain 20%, range 28–33°C | 8 | Red wrap top + beige skirt [39,44,30,69] (3.17); Pink slip dress [43,30,69] (3.00); Cream tunic t-shirt + navy dress trousers [10,24,30,69] (2.87) | yes | OK |
+| 7 | Wedding · formal · evening | feels 26°C, rain 10%, range 23–27°C | 2 | Light Blue button-up shirt + navy dress trousers [20,24,29,69,57] (1.20); Light Blue button-up shirt + black trousers [20,5,29,69,57] (0.90) | no | OK |
 | 8 | Wedding · black tie · evening | feels 25°C, rain 0%, range 22–27°C | 0 | — | — | — |
-| 9 | Wedding · semi-formal · white/ivory hard restriction | feels 30°C, rain 0%, range 26–32°C | 8 | Pink slip dress (2.50); Light Blue button-up shirt + beige skirt (2.37); Red wrap top + navy dress trousers (2.37) | yes | OK |
-| 10 | Wedding · semi-formal · no colour restrictions or preferences | feels 34°C, rain 74%, range 27–30°C | 8 | Light Blue button-up shirt + white trousers (1.93); White blouse + black trousers (1.73); Light Blue button-up shirt + navy dress trousers (1.77) | no | OK |
-| 11 | Office · smart casual · morning | feels 22°C, rain 20%, range 19–24°C | 8 | Cream blouse + black trousers (1.57); White blouse + navy dress trousers (1.57); Cream blouse + black trousers (1.57) | no | OK |
-| 12 | Dinner date · smart casual · evening | feels 26°C, rain 10%, range 23–28°C | 8 | Cream blouse + navy dress trousers (1.87); Light Blue button-up shirt + navy dress trousers (1.87); White blouse + navy dress trousers (1.87) | no | OK |
-| 13 | Brunch · casual · midday | feels 30°C, rain 10%, range 27–32°C | 8 | Red wrap top + white trousers (3.07); White blouse + beige skirt (2.87); Cream blouse + white trousers (2.77) | yes | OK |
-| 14 | Wedding · semi-formal · weather unknown | unknown | 8 | Cream blouse + navy dress trousers (1.87); Light Blue button-up shirt + navy dress trousers (1.87); Cream blouse + navy dress trousers (1.87) | no | OK |
-| 15 | Wedding · semi-formal · late evening dry | feels 33°C, rain 0%, range 29–34°C | 8 | Pink slip dress (2.50); Light Blue button-up shirt + beige skirt (2.37); Red wrap top + navy dress trousers (2.37) | yes | OK |
+| 9 | Wedding · semi-formal · white/ivory hard restriction | feels 30°C, rain 0%, range 26–32°C | 8 | Pink slip dress [43,29,69,57] (2.50); Light Blue button-up shirt + beige skirt [20,44,29,69,57] (2.37); Red wrap top + navy dress trousers [39,24,29,69,57] (2.37) | yes | OK |
+| 10 | Wedding · semi-formal · no colour restrictions or preferences | feels 34°C, rain 74%, range 27–30°C | 8 | Light Blue button-up shirt + white trousers [20,4,31,69,57] (1.93); White blouse + black trousers [48,5,31,69,57] (1.73); Light Blue button-up shirt + navy dress trousers [20,24,31,69,57] (1.77) | no | OK |
+| 11 | Office · smart casual · morning | feels 22°C, rain 20%, range 19–24°C | 8 | Cream blouse + black trousers [13,5,29,69,57] (1.57); White blouse + navy dress trousers [15,24,29,69,57] (1.57); Cream blouse + black trousers [16,5,29,69,57] (1.57) | no | OK |
+| 12 | Dinner date · smart casual · evening | feels 26°C, rain 10%, range 23–28°C | 8 | Cream blouse + navy dress trousers [13,24,29,69,57] (1.87); Light Blue button-up shirt + navy dress trousers [20,24,31,69,57] (1.87); White blouse + navy dress trousers [15,24,29,69,57] (1.87) | no | OK |
+| 13 | Brunch · casual · midday | feels 30°C, rain 10%, range 27–32°C | 8 | Red wrap top + white trousers [39,4,30,69] (3.07); White blouse + beige skirt [48,44,30,69] (2.87); Cream blouse + white trousers [13,4,30,69] (2.77) | yes | OK |
+| 14 | Wedding · semi-formal · weather unknown | unknown | 8 | Cream blouse + navy dress trousers [13,24,29,69,57] (1.87); Light Blue button-up shirt + navy dress trousers [20,24,31,69,57] (1.87); Cream blouse + navy dress trousers [16,24,29,69,57] (1.87) | no | OK |
+| 15 | Wedding · semi-formal · late evening dry | feels 33°C, rain 0%, range 29–34°C | 8 | Pink slip dress [43,29,69,57] (2.50); Light Blue button-up shirt + beige skirt [20,44,29,69,57] (2.37); Red wrap top + navy dress trousers [39,24,29,69,57] (2.37) | yes | OK |
 | 16 | Wedding · formal · hot & rainy | feels 34°C, rain 70%, range 28–34°C | 0 | — | — | — |
 
 ## Key findings
@@ -47,33 +48,33 @@ Scores are rule scores; validation runs `check_outfit()` after recommendations.
 
 ### 1.1 Light Blue button-up shirt + navy dress trousers — rules 2.07
 
-- `[20]` **top** — light blue button-up shirt
-- `[24]` **bottom** — navy dress trousers
-- `[31]` **shoes** — beige and maroon mary jane flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
+- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest). Cotton top and polyester bottom stay breathable at 34C feels-like. Roll the sleeves up outdoors. 74% rain chance: bring an umbrella. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Missing:** umbrella
 - **Item IDs:** `[20, 24, 31]`
 
 ### 1.2 Cream blouse + navy dress trousers — rules 1.73
 
-- `[13]` **top** — cream blouse
-- `[24]` **bottom** — navy dress trousers
-- `[31]` **shoes** — beige and maroon mary jane flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[13]` **top** — cream blouse <img src="../data/final/item_013.jpg" width="80" alt="item 13">
+- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest). Cotton top and polyester bottom stay breathable at 34C feels-like. Roll the sleeves up outdoors. 74% rain chance: bring an umbrella. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Missing:** umbrella
 - **Item IDs:** `[13, 24, 31]`
 
 ### 1.3 Cream blouse + navy dress trousers — rules 1.73
 
-- `[16]` **top** — cream blouse
-- `[24]` **bottom** — navy dress trousers
-- `[31]` **shoes** — beige and maroon mary jane flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[16]` **top** — cream blouse <img src="../data/final/item_016.jpg" width="80" alt="item 16">
+- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest). Cotton top and polyester bottom stay breathable at 34C feels-like. Roll the sleeves up outdoors. 74% rain chance: bring an umbrella. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Missing:** umbrella
 - **Item IDs:** `[16, 24, 31]`
@@ -88,30 +89,30 @@ Scores are rule scores; validation runs `check_outfit()` after recommendations.
 
 ### 2.1 Pink slip dress — rules 2.50
 
-- `[43]` **dress** — pink slip dress
-- `[29]` **shoes** — black slingback flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[43]` **dress** — pink slip dress <img src="../data/final/item_043.jpg" width="80" alt="item 43">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest). Silk slip dress stays breathable at 35C feels-like. Midi-length dress keeps the leg line long (height 150 cm). Belt defines the waist, which suits a rectangle shape.
 - **Item IDs:** `[43, 29]`
 
 ### 2.2 Light Blue button-up shirt + beige skirt — rules 2.37
 
-- `[20]` **top** — light blue button-up shirt
-- `[44]` **bottom** — beige skirt
-- `[29]` **shoes** — black slingback flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
+- `[44]` **bottom** — beige skirt <img src="../data/final/item_044.jpg" width="80" alt="item 44">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest). Cotton top and bottom stay breathable at 35C feels-like. Roll the sleeves up outdoors. High-rise bottom lengthens the legs (height 150 cm). Belt defines the waist, which suits a rectangle shape.
 - **Item IDs:** `[20, 44, 29]`
 
 ### 2.3 Red wrap top + navy dress trousers — rules 2.37
 
-- `[39]` **top** — red wrap top
-- `[24]` **bottom** — navy dress trousers
-- `[29]` **shoes** — black slingback flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[39]` **top** — red wrap top <img src="../data/final/item_039.jpg" width="80" alt="item 39">
+- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest). Viscose top and polyester bottom stay breathable at 35C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Item IDs:** `[39, 24, 29]`
 
@@ -125,31 +126,31 @@ Scores are rule scores; validation runs `check_outfit()` after recommendations.
 
 ### 3.1 Cream blouse + navy dress trousers — rules 1.87
 
-- `[13]` **top** — cream blouse
-- `[24]` **bottom** — navy dress trousers
-- `[29]` **shoes** — black slingback flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[13]` **top** — cream blouse <img src="../data/final/item_013.jpg" width="80" alt="item 13">
+- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest). Cotton top and polyester bottom stay breathable at 24C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Item IDs:** `[13, 24, 29]`
 
 ### 3.2 Light Blue button-up shirt + navy dress trousers — rules 1.87
 
-- `[20]` **top** — light blue button-up shirt
-- `[24]` **bottom** — navy dress trousers
-- `[31]` **shoes** — beige and maroon mary jane flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
+- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest). Cotton top and polyester bottom stay breathable at 24C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Item IDs:** `[20, 24, 31]`
 
 ### 3.3 Cream blouse + navy dress trousers — rules 1.87
 
-- `[16]` **top** — cream blouse
-- `[24]` **bottom** — navy dress trousers
-- `[29]` **shoes** — black slingback flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[16]` **top** — cream blouse <img src="../data/final/item_016.jpg" width="80" alt="item 16">
+- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest). Cotton top and polyester bottom stay breathable at 24C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Item IDs:** `[16, 24, 29]`
 
@@ -163,33 +164,33 @@ Scores are rule scores; validation runs `check_outfit()` after recommendations.
 
 ### 4.1 Light Blue button-up shirt + navy dress trousers — rules 1.87
 
-- `[20]` **top** — light blue button-up shirt
-- `[24]` **bottom** — navy dress trousers
-- `[31]` **shoes** — beige and maroon mary jane flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
+- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest). Cotton top and polyester bottom stay breathable at 16C feels-like. 70% rain chance: bring an umbrella. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Missing:** umbrella
 - **Item IDs:** `[20, 24, 31]`
 
 ### 4.2 Cream blouse + navy dress trousers — rules 1.53
 
-- `[13]` **top** — cream blouse
-- `[24]` **bottom** — navy dress trousers
-- `[31]` **shoes** — beige and maroon mary jane flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[13]` **top** — cream blouse <img src="../data/final/item_013.jpg" width="80" alt="item 13">
+- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest). Cotton top and polyester bottom stay breathable at 16C feels-like. 70% rain chance: bring an umbrella. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Missing:** umbrella
 - **Item IDs:** `[13, 24, 31]`
 
 ### 4.3 Cream blouse + navy dress trousers — rules 1.53
 
-- `[16]` **top** — cream blouse
-- `[24]` **bottom** — navy dress trousers
-- `[31]` **shoes** — beige and maroon mary jane flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[16]` **top** — cream blouse <img src="../data/final/item_016.jpg" width="80" alt="item 16">
+- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest). Cotton top and polyester bottom stay breathable at 16C feels-like. 70% rain chance: bring an umbrella. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Missing:** umbrella
 - **Item IDs:** `[16, 24, 31]`
@@ -204,31 +205,31 @@ Scores are rule scores; validation runs `check_outfit()` after recommendations.
 
 ### 5.1 Cream blouse + navy dress trousers — rules 1.87
 
-- `[13]` **top** — cream blouse
-- `[24]` **bottom** — navy dress trousers
-- `[29]` **shoes** — black slingback flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[13]` **top** — cream blouse <img src="../data/final/item_013.jpg" width="80" alt="item 13">
+- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest) · winter. Cotton top and polyester bottom stay breathable at 8C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Item IDs:** `[13, 24, 29]`
 
 ### 5.2 Light Blue button-up shirt + navy dress trousers — rules 1.87
 
-- `[20]` **top** — light blue button-up shirt
-- `[24]` **bottom** — navy dress trousers
-- `[31]` **shoes** — beige and maroon mary jane flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
+- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest) · winter. Cotton top and polyester bottom stay breathable at 8C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Item IDs:** `[20, 24, 31]`
 
 ### 5.3 Cream blouse + navy dress trousers — rules 1.87
 
-- `[16]` **top** — cream blouse
-- `[24]` **bottom** — navy dress trousers
-- `[29]` **shoes** — black slingback flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[16]` **top** — cream blouse <img src="../data/final/item_016.jpg" width="80" alt="item 16">
+- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest) · winter. Cotton top and polyester bottom stay breathable at 8C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Item IDs:** `[16, 24, 29]`
 
@@ -242,27 +243,27 @@ Scores are rule scores; validation runs `check_outfit()` after recommendations.
 
 ### 6.1 Red wrap top + beige skirt — rules 3.17
 
-- `[39]` **top** — red wrap top
-- `[44]` **bottom** — beige skirt
-- `[30]` **shoes** — white sneakers
-- `[69]` **accessory** — gold hoop earrings
+- `[39]` **top** — red wrap top <img src="../data/final/item_039.jpg" width="80" alt="item 39">
+- `[44]` **bottom** — beige skirt <img src="../data/final/item_044.jpg" width="80" alt="item 44">
+- `[30]` **shoes** — white sneakers <img src="../data/final/item_030.jpg" width="80" alt="item 30">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
 - **Why:** Casual wedding for a wedding (guest) · casual. Viscose top and cotton bottom stay breathable at 32C feels-like. High-rise bottom lengthens the legs (height 150 cm).
 - **Item IDs:** `[39, 44, 30]`
 
 ### 6.2 Pink slip dress — rules 3.00
 
-- `[43]` **dress** — pink slip dress
-- `[30]` **shoes** — white sneakers
-- `[69]` **accessory** — gold hoop earrings
+- `[43]` **dress** — pink slip dress <img src="../data/final/item_043.jpg" width="80" alt="item 43">
+- `[30]` **shoes** — white sneakers <img src="../data/final/item_030.jpg" width="80" alt="item 30">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
 - **Why:** Casual wedding for a wedding (guest) · casual. Silk slip dress stays breathable at 32C feels-like. Midi-length dress keeps the leg line long (height 150 cm).
 - **Item IDs:** `[43, 30]`
 
 ### 6.3 Cream tunic t-shirt + navy dress trousers — rules 2.87
 
-- `[10]` **top** — cream tunic t-shirt
-- `[24]` **bottom** — navy dress trousers
-- `[30]` **shoes** — white sneakers
-- `[69]` **accessory** — gold hoop earrings
+- `[10]` **top** — cream tunic t-shirt <img src="../data/final/item_010.jpg" width="80" alt="item 10">
+- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[30]` **shoes** — white sneakers <img src="../data/final/item_030.jpg" width="80" alt="item 30">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
 - **Why:** Casual wedding for a wedding (guest) · casual. Cotton top and polyester bottom stay breathable at 32C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken.
 - **Item IDs:** `[10, 24, 30]`
 
@@ -276,21 +277,21 @@ Scores are rule scores; validation runs `check_outfit()` after recommendations.
 
 ### 7.1 Light Blue button-up shirt + navy dress trousers — rules 1.20
 
-- `[20]` **top** — light blue button-up shirt
-- `[24]` **bottom** — navy dress trousers
-- `[29]` **shoes** — black slingback flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
+- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Formal for a wedding (guest) · formal. Cotton top and polyester bottom stay breathable at 26C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Item IDs:** `[20, 24, 29]`
 
 ### 7.2 Light Blue button-up shirt + black trousers — rules 0.90
 
-- `[20]` **top** — light blue button-up shirt
-- `[05]` **bottom** — black trousers
-- `[29]` **shoes** — black slingback flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
+- `[05]` **bottom** — black trousers <img src="../data/final/item_005.jpg" width="80" alt="item 5">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Formal for a wedding (guest) · formal. Cotton top and polyester bottom stay breathable at 26C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Item IDs:** `[20, 5, 29]`
 
@@ -314,30 +315,30 @@ Scores are rule scores; validation runs `check_outfit()` after recommendations.
 
 ### 9.1 Pink slip dress — rules 2.50
 
-- `[43]` **dress** — pink slip dress
-- `[29]` **shoes** — black slingback flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[43]` **dress** — pink slip dress <img src="../data/final/item_043.jpg" width="80" alt="item 43">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest). Silk slip dress stays breathable at 30C feels-like. Midi-length dress keeps the leg line long (height 150 cm). Belt defines the waist, which suits a rectangle shape.
 - **Item IDs:** `[43, 29]`
 
 ### 9.2 Light Blue button-up shirt + beige skirt — rules 2.37
 
-- `[20]` **top** — light blue button-up shirt
-- `[44]` **bottom** — beige skirt
-- `[29]` **shoes** — black slingback flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
+- `[44]` **bottom** — beige skirt <img src="../data/final/item_044.jpg" width="80" alt="item 44">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest). Cotton top and bottom stay breathable at 30C feels-like. Roll the sleeves up outdoors. High-rise bottom lengthens the legs (height 150 cm). Belt defines the waist, which suits a rectangle shape.
 - **Item IDs:** `[20, 44, 29]`
 
 ### 9.3 Red wrap top + navy dress trousers — rules 2.37
 
-- `[39]` **top** — red wrap top
-- `[24]` **bottom** — navy dress trousers
-- `[29]` **shoes** — black slingback flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[39]` **top** — red wrap top <img src="../data/final/item_039.jpg" width="80" alt="item 39">
+- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest). Viscose top and polyester bottom stay breathable at 30C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Item IDs:** `[39, 24, 29]`
 
@@ -351,33 +352,33 @@ Scores are rule scores; validation runs `check_outfit()` after recommendations.
 
 ### 10.1 Light Blue button-up shirt + white trousers — rules 1.93
 
-- `[20]` **top** — light blue button-up shirt
-- `[04]` **bottom** — white trousers
-- `[31]` **shoes** — beige and maroon mary jane flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
+- `[04]` **bottom** — white trousers <img src="../data/final/item_004.jpg" width="80" alt="item 4">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest). Cotton top and linen bottom stay breathable at 34C feels-like. Roll the sleeves up outdoors. 74% rain chance: bring an umbrella. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Missing:** umbrella
 - **Item IDs:** `[20, 4, 31]`
 
 ### 10.2 White blouse + black trousers — rules 1.73
 
-- `[48]` **top** — white blouse
-- `[05]` **bottom** — black trousers
-- `[31]` **shoes** — beige and maroon mary jane flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[48]` **top** — white blouse <img src="../data/final/item_048.jpg" width="80" alt="item 48">
+- `[05]` **bottom** — black trousers <img src="../data/final/item_005.jpg" width="80" alt="item 5">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest). Viscose top and polyester bottom stay breathable at 34C feels-like. 74% rain chance: bring an umbrella. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Missing:** umbrella
 - **Item IDs:** `[48, 5, 31]`
 
 ### 10.3 Light Blue button-up shirt + navy dress trousers — rules 1.77
 
-- `[20]` **top** — light blue button-up shirt
-- `[24]` **bottom** — navy dress trousers
-- `[31]` **shoes** — beige and maroon mary jane flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
+- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest). Cotton top and polyester bottom stay breathable at 34C feels-like. Roll the sleeves up outdoors. 74% rain chance: bring an umbrella. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Missing:** umbrella
 - **Item IDs:** `[20, 24, 31]`
@@ -392,31 +393,31 @@ Scores are rule scores; validation runs `check_outfit()` after recommendations.
 
 ### 11.1 Cream blouse + black trousers — rules 1.57
 
-- `[13]` **top** — cream blouse
-- `[05]` **bottom** — black trousers
-- `[29]` **shoes** — black slingback flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[13]` **top** — cream blouse <img src="../data/final/item_013.jpg" width="80" alt="item 13">
+- `[05]` **bottom** — black trousers <img src="../data/final/item_005.jpg" width="80" alt="item 5">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Smart casual for a office day. Cotton top and polyester bottom stay breathable at 22C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Item IDs:** `[13, 5, 29]`
 
 ### 11.2 White blouse + navy dress trousers — rules 1.57
 
-- `[15]` **top** — white blouse
-- `[24]` **bottom** — navy dress trousers
-- `[29]` **shoes** — black slingback flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[15]` **top** — white blouse <img src="../data/final/item_015.jpg" width="80" alt="item 15">
+- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Smart casual for a office day. Cotton top and polyester bottom stay breathable at 22C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Item IDs:** `[15, 24, 29]`
 
 ### 11.3 Cream blouse + black trousers — rules 1.57
 
-- `[16]` **top** — cream blouse
-- `[05]` **bottom** — black trousers
-- `[29]` **shoes** — black slingback flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[16]` **top** — cream blouse <img src="../data/final/item_016.jpg" width="80" alt="item 16">
+- `[05]` **bottom** — black trousers <img src="../data/final/item_005.jpg" width="80" alt="item 5">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Smart casual for a office day. Cotton top and polyester bottom stay breathable at 22C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Item IDs:** `[16, 5, 29]`
 
@@ -430,31 +431,31 @@ Scores are rule scores; validation runs `check_outfit()` after recommendations.
 
 ### 12.1 Cream blouse + navy dress trousers — rules 1.87
 
-- `[13]` **top** — cream blouse
-- `[24]` **bottom** — navy dress trousers
-- `[29]` **shoes** — black slingback flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[13]` **top** — cream blouse <img src="../data/final/item_013.jpg" width="80" alt="item 13">
+- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Smart casual for a dinner date. Cotton top and polyester bottom stay breathable at 26C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Item IDs:** `[13, 24, 29]`
 
 ### 12.2 Light Blue button-up shirt + navy dress trousers — rules 1.87
 
-- `[20]` **top** — light blue button-up shirt
-- `[24]` **bottom** — navy dress trousers
-- `[31]` **shoes** — beige and maroon mary jane flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
+- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Smart casual for a dinner date. Cotton top and polyester bottom stay breathable at 26C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Item IDs:** `[20, 24, 31]`
 
 ### 12.3 White blouse + navy dress trousers — rules 1.87
 
-- `[15]` **top** — white blouse
-- `[24]` **bottom** — navy dress trousers
-- `[29]` **shoes** — black slingback flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[15]` **top** — white blouse <img src="../data/final/item_015.jpg" width="80" alt="item 15">
+- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Smart casual for a dinner date. Cotton top and polyester bottom stay breathable at 26C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Item IDs:** `[15, 24, 29]`
 
@@ -468,28 +469,28 @@ Scores are rule scores; validation runs `check_outfit()` after recommendations.
 
 ### 13.1 Red wrap top + white trousers — rules 3.07
 
-- `[39]` **top** — red wrap top
-- `[04]` **bottom** — white trousers
-- `[30]` **shoes** — white sneakers
-- `[69]` **accessory** — gold hoop earrings
+- `[39]` **top** — red wrap top <img src="../data/final/item_039.jpg" width="80" alt="item 39">
+- `[04]` **bottom** — white trousers <img src="../data/final/item_004.jpg" width="80" alt="item 4">
+- `[30]` **shoes** — white sneakers <img src="../data/final/item_030.jpg" width="80" alt="item 30">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
 - **Why:** Casual for a brunch. Viscose top and linen bottom stay breathable at 30C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken.
 - **Item IDs:** `[39, 4, 30]`
 
 ### 13.2 White blouse + beige skirt — rules 2.87
 
-- `[48]` **top** — white blouse
-- `[44]` **bottom** — beige skirt
-- `[30]` **shoes** — white sneakers
-- `[69]` **accessory** — gold hoop earrings
+- `[48]` **top** — white blouse <img src="../data/final/item_048.jpg" width="80" alt="item 48">
+- `[44]` **bottom** — beige skirt <img src="../data/final/item_044.jpg" width="80" alt="item 44">
+- `[30]` **shoes** — white sneakers <img src="../data/final/item_030.jpg" width="80" alt="item 30">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
 - **Why:** Casual for a brunch. Viscose top and cotton bottom stay breathable at 30C feels-like. High-rise bottom lengthens the legs (height 150 cm).
 - **Item IDs:** `[48, 44, 30]`
 
 ### 13.3 Cream blouse + white trousers — rules 2.77
 
-- `[13]` **top** — cream blouse
-- `[04]` **bottom** — white trousers
-- `[30]` **shoes** — white sneakers
-- `[69]` **accessory** — gold hoop earrings
+- `[13]` **top** — cream blouse <img src="../data/final/item_013.jpg" width="80" alt="item 13">
+- `[04]` **bottom** — white trousers <img src="../data/final/item_004.jpg" width="80" alt="item 4">
+- `[30]` **shoes** — white sneakers <img src="../data/final/item_030.jpg" width="80" alt="item 30">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
 - **Why:** Casual for a brunch. Cotton top and linen bottom stay breathable at 30C feels-like. Roll the sleeves up outdoors. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken.
 - **Item IDs:** `[13, 4, 30]`
 
@@ -503,31 +504,31 @@ Scores are rule scores; validation runs `check_outfit()` after recommendations.
 
 ### 14.1 Cream blouse + navy dress trousers — rules 1.87
 
-- `[13]` **top** — cream blouse
-- `[24]` **bottom** — navy dress trousers
-- `[29]` **shoes** — black slingback flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[13]` **top** — cream blouse <img src="../data/final/item_013.jpg" width="80" alt="item 13">
+- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest). High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Item IDs:** `[13, 24, 29]`
 
 ### 14.2 Light Blue button-up shirt + navy dress trousers — rules 1.87
 
-- `[20]` **top** — light blue button-up shirt
-- `[24]` **bottom** — navy dress trousers
-- `[31]` **shoes** — beige and maroon mary jane flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
+- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest). High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Item IDs:** `[20, 24, 31]`
 
 ### 14.3 Cream blouse + navy dress trousers — rules 1.87
 
-- `[16]` **top** — cream blouse
-- `[24]` **bottom** — navy dress trousers
-- `[29]` **shoes** — black slingback flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[16]` **top** — cream blouse <img src="../data/final/item_016.jpg" width="80" alt="item 16">
+- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest). High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Item IDs:** `[16, 24, 29]`
 
@@ -541,30 +542,30 @@ Scores are rule scores; validation runs `check_outfit()` after recommendations.
 
 ### 15.1 Pink slip dress — rules 2.50
 
-- `[43]` **dress** — pink slip dress
-- `[29]` **shoes** — black slingback flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[43]` **dress** — pink slip dress <img src="../data/final/item_043.jpg" width="80" alt="item 43">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest). Silk slip dress stays breathable at 33C feels-like. Midi-length dress keeps the leg line long (height 150 cm). Belt defines the waist, which suits a rectangle shape.
 - **Item IDs:** `[43, 29]`
 
 ### 15.2 Light Blue button-up shirt + beige skirt — rules 2.37
 
-- `[20]` **top** — light blue button-up shirt
-- `[44]` **bottom** — beige skirt
-- `[29]` **shoes** — black slingback flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
+- `[44]` **bottom** — beige skirt <img src="../data/final/item_044.jpg" width="80" alt="item 44">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest). Cotton top and bottom stay breathable at 33C feels-like. Roll the sleeves up outdoors. High-rise bottom lengthens the legs (height 150 cm). Belt defines the waist, which suits a rectangle shape.
 - **Item IDs:** `[20, 44, 29]`
 
 ### 15.3 Red wrap top + navy dress trousers — rules 2.37
 
-- `[39]` **top** — red wrap top
-- `[24]` **bottom** — navy dress trousers
-- `[29]` **shoes** — black slingback flats
-- `[69]` **accessory** — gold hoop earrings
-- `[57]` **accessory** — black belt
+- `[39]` **top** — red wrap top <img src="../data/final/item_039.jpg" width="80" alt="item 39">
+- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Why:** Semi-formal for a wedding (guest). Viscose top and polyester bottom stay breathable at 33C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape.
 - **Item IDs:** `[39, 24, 29]`
 

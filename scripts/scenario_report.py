@@ -8,6 +8,7 @@ Run from the repo root:
 Uses the local wardrobe data in data/wardrobe.json and rules mode only (no LLM needed).
 """
 import copy
+import os
 import sys
 from collections import Counter
 from pathlib import Path
@@ -16,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from wardrobe.adapters.config import EVENT, PROFILE
-from wardrobe.adapters.paths import WARDROBE_FILE
+from wardrobe.adapters.paths import FINAL_DIR, WARDROBE_FILE
 from wardrobe.adapters.wardrobe_repository import JsonWardrobeRepository
 from wardrobe.application.recommend import RecommendationService
 from wardrobe.domain.models import hero_garment, label, make_name, outfit_key
@@ -219,7 +220,7 @@ def run_scenario(wardrobe, profile, scenario):
     }
 
 
-def render_scenario(index, scenario, result):
+def render_scenario(index, scenario, result, image_prefix="../data/final"):
     event = result["event"]
     lines = [f"## {index}. {scenario['title']}", ""]
     lines.append(
@@ -253,7 +254,10 @@ def render_scenario(index, scenario, result):
         lines.append(f"### {index}.{rank} {note.get('name', make_name(c))} — rules {c['rule']:.2f}")
         lines.append("")
         for it in c["core"] + c["acc"]:
-            lines.append(f"- `[{it['id']:02d}]` **{it['category']}** — {label(it)}")
+            lines.append(
+                f"- `[{it['id']:02d}]` **{it['category']}** — {label(it)} "
+                f"<img src=\"{image_prefix}/item_{it['id']:03d}.jpg\" width=\"80\" alt=\"item {it['id']}\">"
+            )
         lines.append(f"- **Why:** {note.get('reasoning', '')}")
         if note.get("missing_pieces"):
             lines.append(f"- **Missing:** {', '.join(note['missing_pieces'])}")
@@ -338,6 +342,7 @@ def main():
         results.append((scenario, run_scenario(wardrobe, profile, scenario)))
 
     counts = Counter(i["category"] for i in wardrobe)
+    image_prefix = os.path.relpath(FINAL_DIR, out_path.parent).replace(os.sep, "/")
     lines = [
         "# Recommendation scenario report",
         "",
@@ -347,6 +352,8 @@ def main():
         "",
         "Each scenario uses the user's profile (height 150 cm, rectangle shape) and the event settings above.",
         "Scores are rule scores; validation runs `check_outfit()` after recommendations.",
+        "Item numbers are shown in brackets with every outfit; thumbnail images point to local "
+        "`data/final/` (local data, ignored by git).",
         "",
         "## Summary",
         "",
@@ -355,7 +362,8 @@ def main():
     ]
     for idx, (scenario, res) in enumerate(results, 1):
         tops = "; ".join(
-            f"{make_name(c)} ({c['rule']:.2f})" for c in res["chosen"]
+            f"{make_name(c)} [{','.join(str(i['id']) for i in c['core'] + c['acc'])}] ({c['rule']:.2f})"
+            for c in res["chosen"]
         ) or "—"
         if res["chosen"]:
             has_fav = any(
@@ -375,7 +383,7 @@ def main():
     lines.extend(render_observations(results))
     lines.append("")
     for idx, (scenario, res) in enumerate(results, 1):
-        lines.extend(render_scenario(idx, scenario, res))
+        lines.extend(render_scenario(idx, scenario, res, image_prefix))
     lines.extend(render_item_numbering(wardrobe))
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
