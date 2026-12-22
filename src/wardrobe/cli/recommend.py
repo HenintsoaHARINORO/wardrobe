@@ -19,7 +19,7 @@ from ..adapters.wardrobe_repository import JsonWardrobeRepository
 from ..adapters.weather import OpenMeteoWeatherProvider
 from ..application.recommend import RecommendationService
 from ..domain.models import label, make_name, outfit_key
-from ..domain.selection import pick_diverse
+from ..domain.selection import pick_outfits
 
 
 def print_outfits(chosen, notes, blind=False):
@@ -54,8 +54,8 @@ def stats(service):
 
 
 def compare(service, pool, weather):
-    rules_pick = pick_diverse(pool)
-    aes_pick = pick_diverse(service.apply_aesthetic(pool))
+    rules_pick = pick_outfits(pool)
+    aes_pick = pick_outfits(service.apply_aesthetic(pool))
     sig = lambda picks: sorted(outfit_key(c) for c in picks)
     if sig(rules_pick) == sig(aes_pick):
         print("\nBoth architectures chose the same outfits, so there is nothing to compare for this event.")
@@ -146,12 +146,12 @@ def _main(argv):
     pool = service.build_pool(weather)
     print(f"{len(pool)} candidates in the pool (mode: {'compare' if compare_flag else mode})")
     if not pool:
-        sys.exit("No outfit satisfies the rules. Lower min_formality or add items.")
+        sys.exit(service.diagnose_empty_pool(weather))
     if compare_flag:
         return compare(service, pool, weather)
 
     ranked = service.apply_aesthetic(pool) if mode == "aesthetic" else pool
-    chosen = pick_diverse(ranked)
+    chosen = pick_outfits(ranked)
     notes = service.get_notes(chosen, weather, llm_text)
     print_outfits(chosen, notes)
     service.log({"type": "run", "mode": mode, "llm_text": llm_text, "event": EVENT,

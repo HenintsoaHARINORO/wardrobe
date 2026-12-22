@@ -1,6 +1,7 @@
 """Validation and system prompt for the direct LLM stylist path."""
 
 from ..domain.models import is_dress
+from ..domain.occasion import effective_event, is_water_resistant
 
 SYSTEM = (
     "You are a personal stylist. Use ONLY items from the wardrobe list, referenced by id. "
@@ -13,7 +14,7 @@ SYSTEM = (
     "Every item you mention in the reasoning MUST also appear in item_ids. "
     "Never pick items below the event's min_formality for top, bottom, dress or shoes. "
     "Use the WEATHER: avoid heavy fabrics in heat, prefer breathable ones, "
-    "choose closed shoes and a layer if rain is likely, and skip sunglasses at night. "
+    "choose water-resistant or closed shoes and a layer if rain is likely, and skip sunglasses at night. "
     "Tailor outfits to the PROFILE: consider proportions for height and body shape, "
     "and colors that suit the skin tone. Respect likes and dislikes over general style rules. "
     "If something would complete the look but is not in the wardrobe, put it in missing_pieces."
@@ -21,6 +22,7 @@ SYSTEM = (
 
 
 def check_outfit(outfit, by_id, event, weather, wardrobe):
+    event = effective_event(event)
     problems = []
     ids = outfit.get("item_ids", [])
 
@@ -65,7 +67,7 @@ def check_outfit(outfit, by_id, event, weather, wardrobe):
         rain = weather.get("rain_probability_pct_max") or 0
         if rain >= 50:
             for it in items:
-                if it["category"] == "shoes" and it.get("closed") is False:
-                    problems.append("open shoes with high rain chance")
+                if it["category"] == "shoes" and not is_water_resistant(it):
+                    problems.append("non-water-resistant shoes with high rain chance")
 
     return problems

@@ -23,27 +23,30 @@ WARDROBE = WARDROBE_FILE
 MAX_SIDE = 768
 COLUMNS = ["file", "original", "sharpness", "notes", "id", "category", "type",
            "color", "pattern", "fabric", "formality", "season", "fit", "length",
-           "rise", "sleeve_length", "neckline", "heel_height", "closed"]
+           "rise", "sleeve_length", "neckline", "heel_height", "closed",
+           "water_resistant"]
 
 PROMPT = """You are cataloguing ONE clothing item or pair of shoes for a wardrobe recommender.
 Look carefully at the isolated item on a white background.
 Reply with JSON only, no markdown, using exactly this schema:
 {
- "category": one of "top", "bottom", "shoes", "accessory", "outerwear",
- "type": short lowercase noun, e.g. "t-shirt", "blouse", "dress shirt", "trousers", "jeans", "shorts", "skirt", "sneakers", "flat sandals", "slingback flats", "mary jane flats",
+ "category": one of "top", "bottom", "dress", "shoes", "accessory", "outerwear",
+ "type": short lowercase noun, e.g. "t-shirt", "blouse", "dress shirt", "trousers", "jeans", "shorts", "skirt", "slip dress", "wrap dress", "sneakers", "flat sandals", "slingback flats", "mary jane flats",
  "color": one lowercase color phrase, e.g. "white", "black", "beige", "brown", "navy", "light blue", "red", "green", "pink", "grey",
  "pattern": one of "solid", "striped", "printed", "floral", "plaid", "other",
  "fabric": one of "cotton", "linen", "silk", "viscose", "rayon", "canvas", "denim", "leather", "wool", "wool blend", "fleece", "velvet", "tweed", "polyester", "synthetic",
  "formality": integer 1-5 (1 = loungewear/sporty, 2 = casual, 3 = smart casual, 4 = formal/business, 5 = black tie),
  "season": one of "summer", "winter", "spring", "autumn", "all",
  "fit": "slim", "regular", "relaxed", "oversized" (tops and bottoms only),
- "length": for tops one of "crop", "hip", "tunic", "long"; for bottoms one of "short", "knee", "midi", "ankle", "full",
+ "length": for tops one of "crop", "hip", "tunic", "long"; for bottoms and dresses one of "short", "knee", "midi", "ankle", "full",
  "rise": "low", "mid", "high" (bottoms only),
- "sleeve_length": "sleeveless", "short", "long" (tops only),
- "neckline": "crew", "collar", "v-neck", "scoop", "hood", "square", "turtle", "other" (tops only),
+ "sleeve_length": "sleeveless", "short", "long" (tops and dresses only),
+ "neckline": "crew", "collar", "v-neck", "scoop", "hood", "square", "turtle", "other" (tops and dresses only),
  "heel_height": "flat", "low", "high" (shoes only),
- "closed": true or false (shoes only: false for sandals, open-toe or open-back shoes)
+ "closed": true or false (shoes only: false for sandals, open-toe or open-back shoes),
+ "water_resistant": true or false (shoes only: true for rain-safe shoes/sneakers/leather boots, false for fabric or open shoes)
 }
+A one-piece garment with straps/sleeves and a skirt is category "dress"; a separate skirt is category "bottom" with type "skirt".
 Include only the optional fields that apply to the item's category. Do not add any extra text.
 """
 
@@ -111,8 +114,14 @@ def normalize(raw, item_id):
             if isinstance(v, str):
                 v = v.strip().lower() in ("true", "yes", "closed", "1")
             out["closed"] = bool(v)
+        if "water_resistant" in raw:
+            v = raw["water_resistant"]
+            if isinstance(v, str):
+                v = v.strip().lower() in ("true", "yes", "water-resistant", "water resistant", "1")
+            out["water_resistant"] = bool(v)
     else:
         out.pop("closed", None)
+        out.pop("water_resistant", None)
     # drop optionals that don't belong to this category
     cat = out.get("category")
     if cat != "bottom":

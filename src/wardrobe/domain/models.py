@@ -34,3 +34,13 @@ def make_name(c):
 
 def outfit_key(c):
     return tuple(i["id"] for i in c["core"])
+
+
+def hero_garment(core):
+    """The outfit's main garment: a dress for dress outfits, otherwise the top."""
+    if is_dress(core):
+        return core[0]
+    for it in core:
+        if it.get("category") == "top":
+            return it
+    return core[0]

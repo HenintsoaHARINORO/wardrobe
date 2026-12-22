@@ -2,6 +2,13 @@
 
 from .colours import NEUTRALS
 from .models import is_dress
+from .occasion import (
+    avoided_color_penalty,
+    color_reason,
+    effective_event,
+    prefer_bonus,
+    shoe_weather_reason,
+)
 
 HEAVY = {"wool", "wool blend", "fleece", "velvet", "tweed"}
 BREATHABLE = {"cotton", "linen", "silk", "viscose", "rayon", "canvas"}
@@ -9,13 +16,21 @@ BREATHE_NOTE = {"cotton": "breathable", "linen": "very breathable", "silk": "lig
                 "canvas": "breathable", "denim": "warm", "leather": "not breathable"}
 
 
-def item_reason(it, hot, cold, dislikes):
+def item_reason(it, hot, cold, dislikes, ev=None, rainy=False):
     if hot and it.get("fabric", "").lower() in HEAVY:
         return f"heavy fabric ({it['fabric']}) in heat"
     if hot and it.get("season") == "winter":
         return "winter item in heat"
     if cold and it.get("season") == "summer":
         return "summer item in cold"
+    if ev is not None:
+        reason = color_reason(it, effective_event(ev))
+        if reason:
+            return reason
+    if it.get("category") == "shoes" and (hot or rainy):
+        reason = shoe_weather_reason(it, hot, rainy)
+        if reason:
+            return reason
     blob = " ".join(str(v).lower() for v in it.values())
     for d in dislikes:
         if d.lower() in blob:
@@ -24,6 +39,7 @@ def item_reason(it, hot, cold, dislikes):
 
 
 def combo_reason(core, ev, rainy):
+    ev = effective_event(ev)
     need = ev["min_formality"]
     shoes = core[-1]
     avg = sum(i["formality"] for i in core) / len(core)
@@ -33,12 +49,17 @@ def combo_reason(core, ev, rainy):
         return f"shoes too casual ({shoes['type']}, formality {shoes['formality']})"
     if any(i["formality"] < need - 1 for i in core[:-1]):
         return "dress too casual" if is_dress(core) else "top or bottom too casual"
-    if rainy and shoes.get("closed") is False:
-        return "open shoes with rain likely"
+    if rainy:
+        from .occasion import is_water_resistant
+        if not is_water_resistant(shoes):
+            if shoes.get("closed") is False:
+                return "open shoes (not water-resistant) with rain likely"
+            return f"shoes not water-resistant ({shoes.get('type')}) with rain likely"
     return None
 
 
 def rule_score(core, ev, hot, profile):
+    ev = effective_event(ev)
     avg = sum(i["formality"] for i in core) / len(core)
     s = -abs(avg - (ev["min_formality"] + 0.7))           # near the dress code, not overdressed
     if hot:
@@ -67,4 +88,6 @@ def rule_score(core, ev, hot, profile):
                 s += 0.4
             if bottom.get("length") in ("ankle", "midi"):
                 s += 0.2
+    s -= avoided_color_penalty(core, ev)
+    s += prefer_bonus(core, ev)
     return s
