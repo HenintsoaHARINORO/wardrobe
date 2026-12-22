@@ -51,6 +51,9 @@ CLI boundary. Root-level scripts are thin wrappers kept for backwards-compatible
 
 # run unit tests
 ./wardrobe-mlx/bin/python -m unittest discover -s tests
+
+# generate the multi-scenario report (writes docs/scenario-report.md)
+./wardrobe-mlx/bin/python scripts/scenario_report.py
 ```
 
 User-editable profile/event settings: `src/wardrobe/adapters/config.py`.
