@@ -8,16 +8,6 @@ __pycache__/
 # macOS
 .DS_Store
 
-# Archival downloads and duplicate raw copies
+# Local wardrobe data (photos, cutouts, catalogs, caches, logs)
+data/
 *.zip
-already_zipped/
-
-# Wardrobe data (kept locally, never committed)
-clothes/
-cleaned/
-cleaned_*/
-final/
-wardrobe.json
-aesthetic_cache.json
-runs.jsonl
-weather_cache.json

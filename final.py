@@ -1,17 +1,10 @@
-import shutil
-from PIL import Image
+#!/usr/bin/env python3
+import sys
+from pathlib import Path
 
-shutil.copytree("cleaned_v3", "final")
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
-# collar or waistband on the left: turn clockwise
-clockwise = [2, 4, 10, 14, 15, 18, 22]
-# on the right: turn counterclockwise
-counter = [1, 13, 21, 26]
+from wardrobe.adapters.finalizer import main
 
-for numbers, turn in [(clockwise, Image.Transpose.ROTATE_270),
-                      (counter, Image.Transpose.ROTATE_90)]:
-    for n in numbers:
-        path = f"final/item_{n:03d}.jpg"
-        with Image.open(path) as img:
-            rotated = img.transpose(turn)
-        rotated.save(path, quality=95)
+if __name__ == "__main__":
+    main()
