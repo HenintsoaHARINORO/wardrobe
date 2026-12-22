@@ -302,6 +302,32 @@ def render_observations(results):
     return lines
 
 
+def render_item_numbering(wardrobe):
+    lines = [
+        "## Item numbering",
+        "",
+        "The numbers used in this report match `data/final/item_XXX.jpg` and the `id` field in "
+        "`data/wardrobe.json`. ID `14` was the removed duplicate blouse, so numbering jumps from 13 to 15.",
+        "",
+        "| ID | Image | Category | Item | Fabric | Formality | Details |",
+        "|---:|---|---|---|---|---:|---|",
+    ]
+    for it in sorted(wardrobe, key=lambda x: x["id"]):
+        details = []
+        for key in ("length", "rise", "sleeve_length", "neckline", "heel_height"):
+            if it.get(key):
+                details.append(f"{key.replace('_', ' ')}: {it[key]}")
+        if "water_resistant" in it:
+            details.append("water-resistant" if it["water_resistant"] else "not water-resistant")
+        lines.append(
+            f"| {it['id']} | `item_{it['id']:03d}.jpg` | {it['category']} | "
+            f"{it['color']} {it['type']} | {it.get('fabric', '')} | {it['formality']} | "
+            f"{escape_cell(', '.join(details) or '—')} |"
+        )
+    lines.append("")
+    return lines
+
+
 def main():
     out_path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "docs" / "scenario-report.md"
     wardrobe = JsonWardrobeRepository(WARDROBE_FILE).load()
@@ -350,6 +376,7 @@ def main():
     lines.append("")
     for idx, (scenario, res) in enumerate(results, 1):
         lines.extend(render_scenario(idx, scenario, res))
+    lines.extend(render_item_numbering(wardrobe))
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
