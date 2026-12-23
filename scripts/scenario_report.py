@@ -26,18 +26,19 @@ from wardrobe.domain.rules import format_contributions
 from wardrobe.domain.selection import pick_outfits
 
 BASE_EVENT = {
-    "type": "wedding (guest)",
-    "occasion": "wedding",
-    "dress_code": "semi-formal",
-    "indoor_outdoor": "outdoor ceremony, indoor reception",
+    "type": "errand",
+    "occasion": "errands",
+    "dress_code": "casual",
+    "indoor_outdoor": "indoor market, short outdoor walk",
     "city": "Port Louis",
-    "date": "2026-12-26",
-    "start_hour": 17,
-    "duration_hours": 5,
-    "avoid_colors": ["white", "ivory"],
+    "date": "2026-12-23",
+    "start_hour": 9,
+    "duration_hours": 2,
+    "avoid_colors": [],
     "avoid_colors_mode": "soft",
     "avoid_colors_categories": ["top", "bottom", "dress"],
-    "prefer_categories": ["dress", "skirt"],
+    "prefer_categories": [],
+    "accessories": "any",
 }
 
 
@@ -55,85 +56,52 @@ def weather(feels, rain, low=None, high=None, humidity=None, wind=None):
 
 SCENARIOS = [
     {
-        "slug": "wedding-semi-formal-hot-rainy",
-        "title": "Wedding · semi-formal · hot & rainy (current default)",
-        "event": {},
-        "weather": weather(34, 74, 27, 30, 77, 11),
-    },
-    {
-        "slug": "wedding-semi-formal-hot-dry",
-        "title": "Wedding · semi-formal · hot & dry",
-        "event": {},
-        "weather": weather(35, 0, 29, 36, 50, 12),
-    },
-    {
-        "slug": "wedding-semi-formal-mild-dry",
-        "title": "Wedding · semi-formal · mild & dry",
-        "event": {},
-        "weather": weather(24, 0, 21, 26, 60, 8),
-    },
-    {
-        "slug": "wedding-semi-formal-cool-rainy",
-        "title": "Wedding · semi-formal · cool & rainy",
-        "event": {},
-        "weather": weather(16, 70, 14, 18, 85, 20),
-    },
-    {
-        "slug": "wedding-semi-formal-cold-dry",
-        "title": "Wedding · semi-formal · cold & dry",
-        "event": {"type": "wedding (guest) · winter", "season": "winter"},
-        "weather": weather(8, 10, 6, 10, 55, 15),
-    },
-    {
-        "slug": "wedding-casual-afternoon",
-        "title": "Wedding · casual · afternoon",
+        "slug": "grocery-hot-humid",
+        "title": "Groceries · errands · hot & humid (short outdoor walk)",
         "event": {
-            "type": "wedding (guest) · casual", "dress_code": "casual wedding",
-            "start_hour": 15, "duration_hours": 4,
+            "type": "grocery shopping", "occasion": "errands", "dress_code": "casual",
+            "indoor_outdoor": "indoor market, short outdoor walk",
+            "start_hour": 8, "duration_hours": 2, "accessories": "none",
         },
-        "weather": weather(32, 20, 28, 33, 70, 15),
+        "weather": weather(35, 27, 31, 32, 64, 15),
     },
     {
-        "slug": "wedding-formal-evening",
-        "title": "Wedding · formal · evening",
+        "slug": "grocery-rainy-commute",
+        "title": "Groceries · errands · rainy commute",
         "event": {
-            "type": "wedding (guest) · formal", "dress_code": "formal",
-            "start_hour": 18, "duration_hours": 5,
+            "type": "grocery shopping", "occasion": "errands", "dress_code": "casual",
+            "indoor_outdoor": "outdoor walk to market", "start_hour": 17,
+            "duration_hours": 2, "accessories": "none",
         },
-        "weather": weather(26, 10, 23, 27, 65, 10),
+        "weather": weather(26, 70, 24, 28, 85, 18),
     },
     {
-        "slug": "wedding-black-tie-evening",
-        "title": "Wedding · black tie · evening",
-        "event": {
-            "type": "wedding (guest) · black tie", "dress_code": "black tie",
-            "start_hour": 19, "duration_hours": 5,
-        },
-        "weather": weather(25, 0, 22, 27, 55, 6),
-    },
-    {
-        "slug": "wedding-semi-formal-hard-avoid",
-        "title": "Wedding · semi-formal · white/ivory hard restriction",
-        "event": {
-            "avoid_colors": ["white", "ivory"], "avoid_colors_mode": "hard",
-        },
-        "weather": weather(30, 0, 26, 32, 60, 10),
-    },
-    {
-        "slug": "wedding-semi-formal-unrestricted",
-        "title": "Wedding · semi-formal · no colour restrictions or preferences",
-        "event": {"avoid_colors": [], "prefer_categories": []},
-        "weather": weather(34, 74, 27, 30, 77, 11),
-    },
-    {
-        "slug": "office-smart-casual-morning",
-        "title": "Office · smart casual · morning",
+        "slug": "office-mild-dry",
+        "title": "Office · smart casual · mild & dry",
         "event": {
             "type": "office day", "occasion": "work", "dress_code": "smart casual",
             "indoor_outdoor": "indoor office", "start_hour": 9, "duration_hours": 8,
-            "avoid_colors": [], "prefer_categories": [],
         },
-        "weather": weather(22, 20, 19, 24, 70, 8),
+        "weather": weather(24, 0, 21, 26, 60, 8),
+    },
+    {
+        "slug": "office-rainy-commute",
+        "title": "Office · smart casual · rainy commute",
+        "event": {
+            "type": "office day", "occasion": "work", "dress_code": "smart casual",
+            "indoor_outdoor": "indoor office, outdoor commute", "start_hour": 9,
+            "duration_hours": 8,
+        },
+        "weather": weather(22, 65, 20, 24, 80, 18),
+    },
+    {
+        "slug": "brunch-hot-midday",
+        "title": "Brunch · casual · hot midday",
+        "event": {
+            "type": "brunch", "occasion": "casual", "dress_code": "casual",
+            "indoor_outdoor": "outdoor cafe", "start_hour": 11, "duration_hours": 2,
+        },
+        "weather": weather(31, 10, 27, 33, 65, 10),
     },
     {
         "slug": "dinner-date-evening",
@@ -141,51 +109,59 @@ SCENARIOS = [
         "event": {
             "type": "dinner date", "occasion": "date", "dress_code": "smart casual",
             "indoor_outdoor": "indoor restaurant", "start_hour": 20, "duration_hours": 3,
-            "avoid_colors": [], "prefer_categories": ["dress", "skirt"],
+            "prefer_categories": ["dress", "skirt"],
         },
         "weather": weather(26, 10, 23, 28, 65, 5),
     },
     {
-        "slug": "brunch-casual-midday",
-        "title": "Brunch · casual · midday",
+        "slug": "beach-picnic-hot",
+        "title": "Beach picnic · casual · hot & sunny",
         "event": {
-            "type": "brunch", "occasion": "casual", "dress_code": "casual",
-            "indoor_outdoor": "outdoor cafe", "start_hour": 12, "duration_hours": 2,
-            "avoid_colors": [], "prefer_categories": [],
+            "type": "beach picnic", "occasion": "leisure", "dress_code": "casual",
+            "indoor_outdoor": "outdoor beach", "start_hour": 14, "duration_hours": 4,
+            "accessories": "minimal",
         },
-        "weather": weather(30, 10, 27, 32, 65, 10),
+        "weather": weather(34, 10, 29, 35, 70, 14),
     },
     {
-        "slug": "wedding-semi-formal-no-weather",
-        "title": "Wedding · semi-formal · weather unknown",
-        "event": {},
-        "weather": None,
-    },
-    {
-        "slug": "wedding-semi-formal-late-evening",
-        "title": "Wedding · semi-formal · late evening dry",
-        "event": {"start_hour": 21, "duration_hours": 3},
-        "weather": weather(33, 0, 29, 34, 60, 10),
-    },
-    {
-        "slug": "wedding-formal-hot-rainy",
-        "title": "Wedding · formal · hot & rainy",
+        "slug": "errands-cold-dry",
+        "title": "Errands · casual · cold & dry",
         "event": {
-            "type": "wedding (guest) · formal", "dress_code": "formal",
-            "start_hour": 17, "duration_hours": 5,
+            "type": "morning errands", "occasion": "errands", "dress_code": "casual",
+            "indoor_outdoor": "outdoor walk", "start_hour": 7, "duration_hours": 2,
+            "accessories": "none",
         },
-        "weather": weather(34, 70, 28, 34, 80, 12),
+        "weather": weather(8, 10, 6, 10, 55, 15),
     },
     {
-        "slug": "grocery-errands-hot-humid",
-        "title": "Groceries · errands · hot & humid (short outdoor walk)",
+        "slug": "job-interview-formal",
+        "title": "Job interview · formal · indoor",
+        "event": {
+            "type": "job interview", "occasion": "work", "dress_code": "formal",
+            "indoor_outdoor": "indoor office", "start_hour": 10, "duration_hours": 2,
+            "accessories": "minimal",
+        },
+        "weather": weather(25, 0, 22, 27, 55, 6),
+    },
+    {
+        "slug": "errands-unknown-weather",
+        "title": "Errands · casual · weather unknown",
         "event": {
             "type": "grocery shopping", "occasion": "errands", "dress_code": "casual",
             "indoor_outdoor": "indoor market, short outdoor walk",
-            "start_hour": 8, "duration_hours": 2,
-            "avoid_colors": [], "prefer_categories": [], "accessories": "none",
+            "start_hour": 9, "duration_hours": 2, "accessories": "none",
         },
-        "weather": weather(35, 27, 31, 32, 64, 15),
+        "weather": None,
+    },
+    {
+        "slug": "church-mass-sunday",
+        "title": "Church mass · semi-formal · Sunday morning",
+        "event": {
+            "type": "church mass", "occasion": "worship", "dress_code": "semi-formal",
+            "indoor_outdoor": "indoor church, short outdoor walk",
+            "start_hour": 9, "duration_hours": 2, "accessories": "minimal",
+        },
+        "weather": weather(31, 25, 27, 32, 70, 12),
     },
 ]
 
@@ -331,57 +307,37 @@ def render_observations(results):
         else "- **Dress/skirt appears in top picks:** none.",
     ]
 
-    # Weather effect: compare the default hot & rainy case with the hot & dry control.
-    hot_rain = "wedding-semi-formal-hot-rainy"
-    hot_dry = "wedding-semi-formal-hot-dry"
-    if hot_rain in by_slug and hot_dry in by_slug:
-        _, _, r_rain = by_slug[hot_rain]
-        _, _, r_dry = by_slug[hot_dry]
+    # Weather effect: office dry vs rainy commute (same smart-casual work day).
+    office_dry = "office-mild-dry"
+    office_rain = "office-rainy-commute"
+    if office_dry in by_slug and office_rain in by_slug:
+        _, _, r_dry = by_slug[office_dry]
+        _, _, r_rain = by_slug[office_rain]
         lines.append(
-            f"- **Weather effect:** {label_for(hot_rain)} returned first pick "
+            f"- **Weather effect:** {label_for(office_dry)} vs {label_for(office_rain)} "
+            f"compare the same smart-casual office day with dry indoor weather versus a "
+            f"rainy commute. First picks: "
+            f"{make_name(r_dry['chosen'][0]) if r_dry['chosen'] else 'none'} vs "
             f"{make_name(r_rain['chosen'][0]) if r_rain['chosen'] else 'none'}; "
-            f"{label_for(hot_dry)} returned first pick "
-            f"{make_name(r_dry['chosen'][0]) if r_dry['chosen'] else 'none'}. "
-            "Rain exposure is graded by probability × time outdoors, so dry and rainy "
-            "conditions can change both shortlist and order."
+            f"valid candidates change from {r_dry.get('valid_count', '?')} to "
+            f"{r_rain.get('valid_count', '?')} and the rainy commute's effective rain risk "
+            "filters non-water-resistant shoes."
         )
 
-    # Occasion effect: dress/skirt visibility plus explicit formal comparisons.
+    # Occasion effect: dress/skirt visibility plus formal interview support.
     occasion_bits = []
     if dress_picks:
         occasion_bits.append(
             f"dress or skirt appears in picks for {len(dress_picks)} of {len(nonempty)} "
             "recommendation scenarios")
-    formal_dry = "wedding-formal-evening"
-    formal_hot_rain = "wedding-formal-hot-rainy"
-    if formal_dry in by_slug and formal_hot_rain in by_slug:
-        _, _, r_fd = by_slug[formal_dry]
-        _, _, r_fh = by_slug[formal_hot_rain]
+    formal = "job-interview-formal"
+    if formal in by_slug:
+        _, _, r_formal = by_slug[formal]
         occasion_bits.append(
-            f"{label_for(formal_dry)} has {r_fd.get('valid_count', '?')} valid dry-formal "
-            f"combination(s) in this wardrobe and returned {len(r_fd['chosen'])}; "
-            f"{label_for(formal_hot_rain)} has {r_fh.get('valid_count', '?')} valid "
-            f"combination(s) and returned {len(r_fh['chosen'])}")
+            f"{label_for(formal)} has {r_formal.get('valid_count', '?')} valid "
+            f"formal candidate(s) in this wardrobe and returned {len(r_formal['chosen'])}")
     if occasion_bits:
         lines.append("- **Occasion effect:** " + "; ".join(occasion_bits) + ".")
-
-    # Time effect: compare late evening with dry control and with rainy default.
-    late = "wedding-semi-formal-late-evening"
-    if late in by_slug and hot_dry in by_slug and hot_rain in by_slug:
-        _, _, r_late = by_slug[late]
-        _, _, r_dry = by_slug[hot_dry]
-        _, _, r_rain = by_slug[hot_rain]
-        sig_late = signature(r_late["chosen"])
-        same_dry = sig_late == signature(r_dry["chosen"])
-        same_rain = sig_late == signature(r_rain["chosen"])
-        lines.append(
-            f"- **Time effect (weather-controlled comparison):** {label_for(late)} vs "
-            f"{label_for(hot_dry)} (both hot and dry) returned "
-            f"{'matching' if same_dry else 'different'} picks; vs {label_for(hot_rain)} "
-            f"(hot and rainy) picks {'match' if same_rain else 'differ'}. "
-            "This isolates rain rather than time of day. The wardrobe has no sunglasses, "
-            "the only accessory with a time rule."
-        )
 
     # Errand/grocery context.
     errand_slugs = [slug for slug, (_, s, r) in by_slug.items()
@@ -394,7 +350,7 @@ def render_observations(results):
         contrib_keys = []
         for c in res["chosen"]:
             for key in (c.get("contributions") or {}):
-                if key in ("movement", "walking footwear", "heat comfort", "rain exposure") and key not in contrib_keys:
+                if key in ("movement", "walking footwear", "heat comfort", "cold comfort", "rain exposure") and key not in contrib_keys:
                     contrib_keys.append(key)
         detail = f", accessories returned: {acc_count}"
         if contrib_keys:
@@ -405,7 +361,7 @@ def render_observations(results):
         )
 
     # Cold-weather layering.
-    cold = "wedding-semi-formal-cold-dry"
+    cold = "errands-cold-dry"
     if cold in by_slug:
         _, _, res = by_slug[cold]
         with_outer = sum(1 for c in res["chosen"] if c.get("outer"))
@@ -415,6 +371,26 @@ def render_observations(results):
             f"- **Cold-weather scoring:** {label_for(cold)} includes an outer layer in "
             f"{with_outer} of {len(res['chosen'])} pick(s) and scores cold comfort; "
             f"reasoning notes mentioning breathable: {breathable_notes}."
+        )
+
+    # Unknown-weather disclosure.
+    unknown_slugs = [slug for slug, (_, s, r) in by_slug.items()
+                     if r.get("weather") is None]
+    for slug in unknown_slugs:
+        lines.append(
+            f"- **Unknown weather:** {label_for(slug)} is labelled "
+            f"`{weather_label(None)}` so its ranking is not presented as weather-informed."
+        )
+
+    # Church mass context (semi-formal indoor worship plus a short walk).
+    church = "church-mass-sunday"
+    if church in by_slug:
+        _, _, res = by_slug[church]
+        acc = sum(len(c.get("acc", [])) for c in res["chosen"])
+        lines.append(
+            f"- **Church mass:** {label_for(church)} uses a semi-formal `worship` context "
+            f"with a short outdoor walk; returned {len(res['chosen'])} pick(s) with "
+            f"{acc} accessory item(s) total."
         )
 
     lines.append("")

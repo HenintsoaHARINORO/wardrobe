@@ -12,422 +12,116 @@ Validation scope: outfit structure, dress-code formality, rain-safe shoes, reaso
 
 | # | Scenario | Weather | Valid | Shortlist | Top picks (rule score + contributions) | Dress/Skirt pick? | Limited validation |
 |---:|---|---|---:|---:|---|---|---|
-| 1 | Wedding · semi-formal · hot & rainy (current default) | feels 34°C, rain 74%, range 27–30°C | 196 | 24 | <strong>Light Blue button-up shirt + black joggers</strong> [20,8,31,69,57] (rule 1.60)<br><small>formality -0.70, colour harmony +1.00, height line +0.60, heat comfort +0.70</small><br><img src="../data/final/item_020.jpg" width="56" alt="item 20"> <img src="../data/final/item_008.jpg" width="56" alt="item 8"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>Brown button-up shirt + black trousers</strong> [19,5,31,69,57] (rule 1.43)<br><small>formality -0.37, colour harmony +1.00, height line +0.60, heat comfort +0.20</small><br><img src="../data/final/item_019.jpg" width="56" alt="item 19"> <img src="../data/final/item_005.jpg" width="56" alt="item 5"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>Navy button-up shirt + navy dress trousers</strong> [21,24,31,69,57] (rule 1.43)<br><small>formality -0.37, colour harmony +1.00, height line +0.60, heat comfort +0.20</small><br><img src="../data/final/item_021.jpg" width="56" alt="item 21"> <img src="../data/final/item_024.jpg" width="56" alt="item 24"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"> | no | limited checks passed |
-| 2 | Wedding · semi-formal · hot & dry | feels 35°C, rain 0%, range 29–36°C | 573 | 24 | <strong>Pink slip dress</strong> [43,29,69,57] (rule 2.50)<br><small>formality -0.20, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +1.00</small><br><img src="../data/final/item_043.jpg" width="56" alt="item 43"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>Light Blue button-up shirt + maroon skirt</strong> [20,44,29,69,57] (rule 2.37)<br><small>formality -0.03, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +0.70</small><br><img src="../data/final/item_020.jpg" width="56" alt="item 20"> <img src="../data/final/item_044.jpg" width="56" alt="item 44"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>Red romper</strong> [39,29,69,57] (rule 2.10)<br><small>formality -0.20, colour harmony +1.00, preferred categories +0.30, heat comfort +1.00</small><br><img src="../data/final/item_039.jpg" width="56" alt="item 39"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"> | yes | limited checks passed |
-| 3 | Wedding · semi-formal · mild & dry | feels 24°C, rain 0%, range 21–26°C | 573 | 24 | <strong>Light Blue button-up shirt + pink skirt</strong> [20,45,29,69,57] (rule 1.87)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, preferred categories +0.30</small><br><img src="../data/final/item_020.jpg" width="56" alt="item 20"> <img src="../data/final/item_045.jpg" width="56" alt="item 45"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>Red button-up shirt + black trousers</strong> [17,5,29,69,57] (rule 1.57)<br><small>formality -0.03, colour harmony +1.00, height line +0.60</small><br><img src="../data/final/item_017.jpg" width="56" alt="item 17"> <img src="../data/final/item_005.jpg" width="56" alt="item 5"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>Brown button-up shirt + navy dress trousers</strong> [19,24,29,69,57] (rule 1.57)<br><small>formality -0.03, colour harmony +1.00, height line +0.60</small><br><img src="../data/final/item_019.jpg" width="56" alt="item 19"> <img src="../data/final/item_024.jpg" width="56" alt="item 24"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"> | yes | limited checks passed |
-| 4 | Wedding · semi-formal · cool & rainy | feels 16°C, rain 70%, range 14–18°C | 190 | 17 | <strong>Brown button-up shirt + black trousers</strong> [19,5,31,50,69,57] (rule 2.19)<br><small>formality -0.37, colour harmony +1.00, height line +0.60, cold comfort +0.96</small><br><img src="../data/final/item_019.jpg" width="56" alt="item 19"> <img src="../data/final/item_005.jpg" width="56" alt="item 5"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> <img src="../data/final/item_050.jpg" width="56" alt="item 50"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>Navy button-up shirt + navy dress trousers</strong> [21,24,31,50,69,57] (rule 2.19)<br><small>formality -0.37, colour harmony +1.00, height line +0.60, cold comfort +0.96</small><br><img src="../data/final/item_021.jpg" width="56" alt="item 21"> <img src="../data/final/item_024.jpg" width="56" alt="item 24"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> <img src="../data/final/item_050.jpg" width="56" alt="item 50"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>Light Blue button-up shirt + black joggers</strong> [20,8,31,50,69,57] (rule 1.86)<br><small>formality -0.70, colour harmony +1.00, height line +0.60, cold comfort +0.96</small><br><img src="../data/final/item_020.jpg" width="56" alt="item 20"> <img src="../data/final/item_008.jpg" width="56" alt="item 8"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> <img src="../data/final/item_050.jpg" width="56" alt="item 50"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"> | no | limited checks passed |
-| 5 | Wedding · semi-formal · cold & dry | feels 8°C, rain 10%, range 6–10°C | 525 | 24 | <strong>Light Blue button-up shirt + pink skirt</strong> [20,45,29,50,69,57] (rule 2.63)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, preferred categories +0.30, cold comfort +0.96, rain exposure -0.20</small><br><img src="../data/final/item_020.jpg" width="56" alt="item 20"> <img src="../data/final/item_045.jpg" width="56" alt="item 45"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_050.jpg" width="56" alt="item 50"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>Red button-up shirt + black trousers</strong> [17,5,29,50,69,57] (rule 2.33)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, cold comfort +0.96, rain exposure -0.20</small><br><img src="../data/final/item_017.jpg" width="56" alt="item 17"> <img src="../data/final/item_005.jpg" width="56" alt="item 5"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_050.jpg" width="56" alt="item 50"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>Brown button-up shirt + navy dress trousers</strong> [19,24,29,50,69,57] (rule 2.33)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, cold comfort +0.96, rain exposure -0.20</small><br><img src="../data/final/item_019.jpg" width="56" alt="item 19"> <img src="../data/final/item_024.jpg" width="56" alt="item 24"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_050.jpg" width="56" alt="item 50"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"> | yes | limited checks passed |
-| 6 | Wedding · casual · afternoon | feels 32°C, rain 20%, range 28–33°C | 2086 | 24 | <strong>Brown button-up shirt + black joggers</strong> [19,8,31,69,57] (rule 2.27)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.70</small><br><img src="../data/final/item_019.jpg" width="56" alt="item 19"> <img src="../data/final/item_008.jpg" width="56" alt="item 8"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>Light Blue halter top + green cropped trousers</strong> [62,41,29,69,57] (rule 2.17)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00, rain exposure -0.40</small><br><img src="../data/final/item_062.jpg" width="56" alt="item 62"> <img src="../data/final/item_041.jpg" width="56" alt="item 41"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>Pink slip dress</strong> [43,30,69] (rule 2.10)<br><small>formality -0.20, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +1.00, rain exposure -0.40</small><br><img src="../data/final/item_043.jpg" width="56" alt="item 43"> <img src="../data/final/item_030.jpg" width="56" alt="item 30"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> | yes | limited checks passed |
-| 7 | Wedding · formal · evening | feels 26°C, rain 10%, range 23–27°C | 2 | 2 | <strong>Light Blue button-up shirt + black trousers</strong> [20,5,29,69,57] (rule 0.80)<br><small>formality -0.70, colour harmony +1.00, height line +0.60, heat comfort +0.10, rain exposure -0.20</small><br><img src="../data/final/item_020.jpg" width="56" alt="item 20"> <img src="../data/final/item_005.jpg" width="56" alt="item 5"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>Light Blue button-up shirt + navy dress trousers</strong> [20,24,29,69,57] (rule 0.80)<br><small>formality -0.70, colour harmony +1.00, height line +0.60, heat comfort +0.10, rain exposure -0.20</small><br><img src="../data/final/item_020.jpg" width="56" alt="item 20"> <img src="../data/final/item_024.jpg" width="56" alt="item 24"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"> | no | limited checks passed |
-| 8 | Wedding · black tie · evening | feels 25°C, rain 0%, range 22–27°C | 0 | 0 | — | — | — |
-| 9 | Wedding · semi-formal · white/ivory hard restriction | feels 30°C, rain 0%, range 26–32°C | 300 | 24 | <strong>Pink slip dress</strong> [43,29,69,57] (rule 2.50)<br><small>formality -0.20, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +1.00</small><br><img src="../data/final/item_043.jpg" width="56" alt="item 43"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>Light Blue button-up shirt + maroon skirt</strong> [20,44,29,69,57] (rule 2.37)<br><small>formality -0.03, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +0.70</small><br><img src="../data/final/item_020.jpg" width="56" alt="item 20"> <img src="../data/final/item_044.jpg" width="56" alt="item 44"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>Red romper</strong> [39,29,69,57] (rule 2.10)<br><small>formality -0.20, colour harmony +1.00, preferred categories +0.30, heat comfort +1.00</small><br><img src="../data/final/item_039.jpg" width="56" alt="item 39"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"> | yes | limited checks passed |
-| 10 | Wedding · semi-formal · no colour restrictions or preferences | feels 34°C, rain 74%, range 27–30°C | 196 | 24 | <strong>Light Blue button-up shirt + black trousers</strong> [20,5,31,69,57] (rule 1.77)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.20</small><br><img src="../data/final/item_020.jpg" width="56" alt="item 20"> <img src="../data/final/item_005.jpg" width="56" alt="item 5"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>White blouse + navy dress trousers</strong> [48,24,31,69,57] (rule 1.73)<br><small>formality -0.37, colour harmony +1.00, height line +0.60, heat comfort +0.50</small><br><img src="../data/final/item_048.jpg" width="56" alt="item 48"> <img src="../data/final/item_024.jpg" width="56" alt="item 24"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>Cream blouse + white trousers</strong> [13,4,31,69,57] (rule 1.60)<br><small>formality -0.70, colour harmony +1.00, height line +0.60, heat comfort +0.70</small><br><img src="../data/final/item_013.jpg" width="56" alt="item 13"> <img src="../data/final/item_004.jpg" width="56" alt="item 4"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"> | no | limited checks passed |
-| 11 | Office · smart casual · morning | feels 22°C, rain 20%, range 19–24°C | 573 | 24 | <strong>Cream blouse + black trousers</strong> [13,5,29,69,57] (rule 1.57)<br><small>formality -0.03, colour harmony +1.00, height line +0.60</small><br><img src="../data/final/item_013.jpg" width="56" alt="item 13"> <img src="../data/final/item_005.jpg" width="56" alt="item 5"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>White blouse + navy dress trousers</strong> [15,24,29,69,57] (rule 1.57)<br><small>formality -0.03, colour harmony +1.00, height line +0.60</small><br><img src="../data/final/item_015.jpg" width="56" alt="item 15"> <img src="../data/final/item_024.jpg" width="56" alt="item 24"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>Light Blue button-up shirt + white trousers</strong> [20,4,29,69,57] (rule 1.57)<br><small>formality -0.03, colour harmony +1.00, height line +0.60</small><br><img src="../data/final/item_020.jpg" width="56" alt="item 20"> <img src="../data/final/item_004.jpg" width="56" alt="item 4"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"> | no | limited checks passed |
-| 12 | Dinner date · smart casual · evening | feels 26°C, rain 10%, range 23–28°C | 573 | 24 | <strong>Light Blue button-up shirt + maroon skirt</strong> [20,44,29,69,57] (rule 2.02)<br><small>formality -0.03, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +0.35</small><br><img src="../data/final/item_020.jpg" width="56" alt="item 20"> <img src="../data/final/item_044.jpg" width="56" alt="item 44"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>Pink slip dress</strong> [43,29,69,57] (rule 2.00)<br><small>formality -0.20, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +0.50</small><br><img src="../data/final/item_043.jpg" width="56" alt="item 43"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>White blouse + black trousers</strong> [48,5,29,69,57] (rule 1.82)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.25</small><br><img src="../data/final/item_048.jpg" width="56" alt="item 48"> <img src="../data/final/item_005.jpg" width="56" alt="item 5"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"> | yes | limited checks passed |
-| 13 | Brunch · casual · midday | feels 30°C, rain 10%, range 27–32°C | 2086 | 24 | <strong>Cream tunic t-shirt + white trousers</strong> [10,4,31,69,57] (rule 2.57)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00</small><br><img src="../data/final/item_010.jpg" width="56" alt="item 10"> <img src="../data/final/item_004.jpg" width="56" alt="item 4"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>White blouse + black joggers</strong> [48,8,31,69,57] (rule 2.57)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00</small><br><img src="../data/final/item_048.jpg" width="56" alt="item 48"> <img src="../data/final/item_008.jpg" width="56" alt="item 8"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>White camisole + green cropped trousers</strong> [59,41,29,69,57] (rule 2.42)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00, rain exposure -0.15</small><br><img src="../data/final/item_059.jpg" width="56" alt="item 59"> <img src="../data/final/item_041.jpg" width="56" alt="item 41"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"> | no | limited checks passed |
-| 14 | Wedding · semi-formal · weather unknown | unknown (assumed mild/dry: 25°C feels, 0% rain) — not weather-informed | 573 | 24 | <strong>Light Blue button-up shirt + pink skirt</strong> [20,45,29,69,57] (rule 1.87)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, preferred categories +0.30</small><br><img src="../data/final/item_020.jpg" width="56" alt="item 20"> <img src="../data/final/item_045.jpg" width="56" alt="item 45"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>Red button-up shirt + black trousers</strong> [17,5,29,69,57] (rule 1.57)<br><small>formality -0.03, colour harmony +1.00, height line +0.60</small><br><img src="../data/final/item_017.jpg" width="56" alt="item 17"> <img src="../data/final/item_005.jpg" width="56" alt="item 5"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>Brown button-up shirt + navy dress trousers</strong> [19,24,29,69,57] (rule 1.57)<br><small>formality -0.03, colour harmony +1.00, height line +0.60</small><br><img src="../data/final/item_019.jpg" width="56" alt="item 19"> <img src="../data/final/item_024.jpg" width="56" alt="item 24"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"> | yes | limited checks passed |
-| 15 | Wedding · semi-formal · late evening dry | feels 33°C, rain 0%, range 29–34°C | 573 | 24 | <strong>Pink slip dress</strong> [43,29,69,57] (rule 2.50)<br><small>formality -0.20, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +1.00</small><br><img src="../data/final/item_043.jpg" width="56" alt="item 43"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>Light Blue button-up shirt + maroon skirt</strong> [20,44,29,69,57] (rule 2.37)<br><small>formality -0.03, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +0.70</small><br><img src="../data/final/item_020.jpg" width="56" alt="item 20"> <img src="../data/final/item_044.jpg" width="56" alt="item 44"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>Red romper</strong> [39,29,69,57] (rule 2.10)<br><small>formality -0.20, colour harmony +1.00, preferred categories +0.30, heat comfort +1.00</small><br><img src="../data/final/item_039.jpg" width="56" alt="item 39"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"> | yes | limited checks passed |
-| 16 | Wedding · formal · hot & rainy | feels 34°C, rain 70%, range 28–34°C | 0 | 0 | — | — | — |
-| 17 | Groceries · errands · hot & humid (short outdoor walk) | feels 35°C, rain 27%, range 31–32°C | 2086 | 24 | <strong>White blouse + black joggers</strong> [48,8,31] (rule 3.42)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00, movement +0.50, walking footwear +0.35</small><br><img src="../data/final/item_048.jpg" width="56" alt="item 48"> <img src="../data/final/item_008.jpg" width="56" alt="item 8"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"><br><br><strong>White camisole + white trousers</strong> [59,4,31] (rule 3.42)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00, movement +0.50, walking footwear +0.35</small><br><img src="../data/final/item_059.jpg" width="56" alt="item 59"> <img src="../data/final/item_004.jpg" width="56" alt="item 4"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"><br><br><strong>Cream tunic t-shirt + beige trousers</strong> [10,1,31] (rule 3.02)<br><small>formality -0.03, colour harmony +1.00, height line +0.20, heat comfort +1.00, movement +0.50, walking footwear +0.35</small><br><img src="../data/final/item_010.jpg" width="56" alt="item 10"> <img src="../data/final/item_001.jpg" width="56" alt="item 1"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> | no | limited checks passed |
+| 1 | Groceries · errands · hot & humid (short outdoor walk) | feels 35°C, rain 27%, range 31–32°C | 2086 | 24 | <strong>White blouse + black joggers</strong> [48,8,31] (rule 3.42)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00, movement +0.50, walking footwear +0.35</small><br><img src="../data/final/item_048.jpg" width="56" alt="item 48"> <img src="../data/final/item_008.jpg" width="56" alt="item 8"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"><br><br><strong>White camisole + white trousers</strong> [59,4,31] (rule 3.42)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00, movement +0.50, walking footwear +0.35</small><br><img src="../data/final/item_059.jpg" width="56" alt="item 59"> <img src="../data/final/item_004.jpg" width="56" alt="item 4"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"><br><br><strong>Cream tunic t-shirt + beige trousers</strong> [10,1,31] (rule 3.02)<br><small>formality -0.03, colour harmony +1.00, height line +0.20, heat comfort +1.00, movement +0.50, walking footwear +0.35</small><br><img src="../data/final/item_010.jpg" width="56" alt="item 10"> <img src="../data/final/item_001.jpg" width="56" alt="item 1"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> | no | limited checks passed |
+| 2 | Groceries · errands · rainy commute | feels 26°C, rain 70%, range 24–28°C | 539 | 24 | <strong>Cream tunic t-shirt + white trousers</strong> [10,4,31] (rule 2.92)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.50, movement +0.50, walking footwear +0.35</small><br><img src="../data/final/item_010.jpg" width="56" alt="item 10"> <img src="../data/final/item_004.jpg" width="56" alt="item 4"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"><br><br><strong>Cream blouse + black joggers</strong> [13,8,31] (rule 2.77)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.35, movement +0.50, walking footwear +0.35</small><br><img src="../data/final/item_013.jpg" width="56" alt="item 13"> <img src="../data/final/item_008.jpg" width="56" alt="item 8"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"><br><br><strong>White blouse + light blue jeans</strong> [48,35,31] (rule 2.67)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.25, movement +0.50, walking footwear +0.35</small><br><img src="../data/final/item_048.jpg" width="56" alt="item 48"> <img src="../data/final/item_035.jpg" width="56" alt="item 35"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> | no | limited checks passed |
+| 3 | Office · smart casual · mild & dry | feels 24°C, rain 0%, range 21–26°C | 573 | 24 | <strong>Cream blouse + black trousers</strong> [13,5,29,69,57] (rule 1.57)<br><small>formality -0.03, colour harmony +1.00, height line +0.60</small><br><img src="../data/final/item_013.jpg" width="56" alt="item 13"> <img src="../data/final/item_005.jpg" width="56" alt="item 5"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>White blouse + navy dress trousers</strong> [15,24,29,69,57] (rule 1.57)<br><small>formality -0.03, colour harmony +1.00, height line +0.60</small><br><img src="../data/final/item_015.jpg" width="56" alt="item 15"> <img src="../data/final/item_024.jpg" width="56" alt="item 24"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>Light Blue button-up shirt + white trousers</strong> [20,4,29,69,57] (rule 1.57)<br><small>formality -0.03, colour harmony +1.00, height line +0.60</small><br><img src="../data/final/item_020.jpg" width="56" alt="item 20"> <img src="../data/final/item_004.jpg" width="56" alt="item 4"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"> | no | limited checks passed |
+| 4 | Office · smart casual · rainy commute | feels 22°C, rain 65%, range 20–24°C | 196 | 24 | <strong>Light Blue button-up shirt + black trousers</strong> [20,5,31,69,57] (rule 1.57)<br><small>formality -0.03, colour harmony +1.00, height line +0.60</small><br><img src="../data/final/item_020.jpg" width="56" alt="item 20"> <img src="../data/final/item_005.jpg" width="56" alt="item 5"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>White blouse + navy dress trousers</strong> [15,24,31,69,57] (rule 1.23)<br><small>formality -0.37, colour harmony +1.00, height line +0.60</small><br><img src="../data/final/item_015.jpg" width="56" alt="item 15"> <img src="../data/final/item_024.jpg" width="56" alt="item 24"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>Cream blouse + white trousers</strong> [13,4,31,69,57] (rule 0.90)<br><small>formality -0.70, colour harmony +1.00, height line +0.60</small><br><img src="../data/final/item_013.jpg" width="56" alt="item 13"> <img src="../data/final/item_004.jpg" width="56" alt="item 4"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"> | no | limited checks passed |
+| 5 | Brunch · casual · hot midday | feels 31°C, rain 10%, range 27–33°C | 2086 | 24 | <strong>Cream tunic t-shirt + white trousers</strong> [10,4,31,69,57] (rule 2.57)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00</small><br><img src="../data/final/item_010.jpg" width="56" alt="item 10"> <img src="../data/final/item_004.jpg" width="56" alt="item 4"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>White blouse + black joggers</strong> [48,8,31,69,57] (rule 2.57)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00</small><br><img src="../data/final/item_048.jpg" width="56" alt="item 48"> <img src="../data/final/item_008.jpg" width="56" alt="item 8"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>White camisole + green cropped trousers</strong> [59,41,29,69,57] (rule 2.42)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00, rain exposure -0.15</small><br><img src="../data/final/item_059.jpg" width="56" alt="item 59"> <img src="../data/final/item_041.jpg" width="56" alt="item 41"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"> | no | limited checks passed |
+| 6 | Dinner date · smart casual · evening | feels 26°C, rain 10%, range 23–28°C | 573 | 24 | <strong>Light Blue button-up shirt + maroon skirt</strong> [20,44,29,69,57] (rule 2.02)<br><small>formality -0.03, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +0.35</small><br><img src="../data/final/item_020.jpg" width="56" alt="item 20"> <img src="../data/final/item_044.jpg" width="56" alt="item 44"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>Pink slip dress</strong> [43,29,69,57] (rule 2.00)<br><small>formality -0.20, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +0.50</small><br><img src="../data/final/item_043.jpg" width="56" alt="item 43"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>White blouse + black trousers</strong> [48,5,29,69,57] (rule 1.82)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.25</small><br><img src="../data/final/item_048.jpg" width="56" alt="item 48"> <img src="../data/final/item_005.jpg" width="56" alt="item 5"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"> | yes | limited checks passed |
+| 7 | Beach picnic · casual · hot & sunny | feels 34°C, rain 10%, range 29–35°C | 2086 | 24 | <strong>Cream tunic t-shirt + white trousers</strong> [10,4,31,69] (rule 2.57)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00</small><br><img src="../data/final/item_010.jpg" width="56" alt="item 10"> <img src="../data/final/item_004.jpg" width="56" alt="item 4"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"><br><br><strong>White blouse + black joggers</strong> [48,8,31,69] (rule 2.57)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00</small><br><img src="../data/final/item_048.jpg" width="56" alt="item 48"> <img src="../data/final/item_008.jpg" width="56" alt="item 8"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"><br><br><strong>White camisole + green cropped trousers</strong> [59,41,29,69] (rule 2.37)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00, rain exposure -0.20</small><br><img src="../data/final/item_059.jpg" width="56" alt="item 59"> <img src="../data/final/item_041.jpg" width="56" alt="item 41"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> | no | limited checks passed |
+| 8 | Errands · casual · cold & dry | feels 8°C, rain 10%, range 6–10°C | 1324 | 24 | <strong>Cream blouse + light blue jeans</strong> [13,35,31,58] (rule 3.68)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, cold comfort +1.26, movement +0.50, walking footwear +0.35</small><br><img src="../data/final/item_013.jpg" width="56" alt="item 13"> <img src="../data/final/item_035.jpg" width="56" alt="item 35"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> <img src="../data/final/item_058.jpg" width="56" alt="item 58"><br><br><strong>White blouse + grey jeans</strong> [15,38,31,58] (rule 3.68)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, cold comfort +1.26, movement +0.50, walking footwear +0.35</small><br><img src="../data/final/item_015.jpg" width="56" alt="item 15"> <img src="../data/final/item_038.jpg" width="56" alt="item 38"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> <img src="../data/final/item_058.jpg" width="56" alt="item 58"><br><br><strong>Cream blouse + black joggers</strong> [16,8,31,58] (rule 3.48)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, cold comfort +1.06, movement +0.50, walking footwear +0.35</small><br><img src="../data/final/item_016.jpg" width="56" alt="item 16"> <img src="../data/final/item_008.jpg" width="56" alt="item 8"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> <img src="../data/final/item_058.jpg" width="56" alt="item 58"> | no | limited checks passed |
+| 9 | Job interview · formal · indoor | feels 25°C, rain 0%, range 22–27°C | 2 | 2 | <strong>Light Blue button-up shirt + black trousers</strong> [20,5,29,69] (rule 0.90)<br><small>formality -0.70, colour harmony +1.00, height line +0.60</small><br><img src="../data/final/item_020.jpg" width="56" alt="item 20"> <img src="../data/final/item_005.jpg" width="56" alt="item 5"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"><br><br><strong>Light Blue button-up shirt + navy dress trousers</strong> [20,24,29,69] (rule 0.90)<br><small>formality -0.70, colour harmony +1.00, height line +0.60</small><br><img src="../data/final/item_020.jpg" width="56" alt="item 20"> <img src="../data/final/item_024.jpg" width="56" alt="item 24"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> | no | limited checks passed |
+| 10 | Errands · casual · weather unknown | unknown (assumed mild/dry: 25°C feels, 0% rain) — not weather-informed | 2086 | 24 | <strong>Cream tunic t-shirt + white trousers</strong> [10,4,31] (rule 2.42)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, movement +0.50, walking footwear +0.35</small><br><img src="../data/final/item_010.jpg" width="56" alt="item 10"> <img src="../data/final/item_004.jpg" width="56" alt="item 4"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"><br><br><strong>Cream blouse + black joggers</strong> [13,8,31] (rule 2.42)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, movement +0.50, walking footwear +0.35</small><br><img src="../data/final/item_013.jpg" width="56" alt="item 13"> <img src="../data/final/item_008.jpg" width="56" alt="item 8"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"><br><br><strong>White blouse + light blue jeans</strong> [15,35,31] (rule 2.42)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, movement +0.50, walking footwear +0.35</small><br><img src="../data/final/item_015.jpg" width="56" alt="item 15"> <img src="../data/final/item_035.jpg" width="56" alt="item 35"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> | no | limited checks passed |
+| 11 | Church mass · semi-formal · Sunday morning | feels 31°C, rain 25%, range 27–32°C | 573 | 24 | <strong>Light Blue button-up shirt + white trousers</strong> [20,4,29,69] (rule 2.02)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.70, rain exposure -0.25</small><br><img src="../data/final/item_020.jpg" width="56" alt="item 20"> <img src="../data/final/item_004.jpg" width="56" alt="item 4"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"><br><br><strong>Pink slip dress</strong> [43,29,69] (rule 1.95)<br><small>formality -0.20, colour harmony +1.00, height line +0.40, heat comfort +1.00, rain exposure -0.25</small><br><img src="../data/final/item_043.jpg" width="56" alt="item 43"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"><br><br><strong>White blouse + black trousers</strong> [48,5,29,69] (rule 1.82)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.50, rain exposure -0.25</small><br><img src="../data/final/item_048.jpg" width="56" alt="item 48"> <img src="../data/final/item_005.jpg" width="56" alt="item 5"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> | yes | limited checks passed |
 
 ## Key findings
 
-- **17 scenarios tested:** 15 scenarios returned recommendations (44 outfit options total); 2 returned no outfit; 0 post-recommendation validation issue(s). Validation scope: outfit structure, dress-code formality, rain-safe shoes, reasoning item references.
-- **No-outfit scenarios:** Wedding · black tie · evening — All weather-eligible shoes are too casual for black tie (need formality 5): flat sandals (formality 2), slingback flats (formality 4), sneakers (formality 2), mary jane flats (formality 3). All dresses passing weather are too casual for black tie (need formality 4+): romper (formality 3), slip dress (formality 3), wrap dress (formality 3).; Wedding · formal · hot & rainy — All weather-eligible shoes are too casual for formal (need formality 4): mary jane flats (formality 3).
-- **Dress/skirt appears in top picks:** Wedding · semi-formal · hot & dry; Wedding · semi-formal · mild & dry; Wedding · semi-formal · cold & dry; Wedding · casual · afternoon; Wedding · semi-formal · white/ivory hard restriction; Dinner date · smart casual · evening; Wedding · semi-formal · weather unknown; Wedding · semi-formal · late evening dry
-- **Weather effect:** scenario 1 (Wedding · semi-formal · hot & rainy (current default)) returned first pick Light Blue button-up shirt + black joggers; scenario 2 (Wedding · semi-formal · hot & dry) returned first pick Pink slip dress. Rain exposure is graded by probability × time outdoors, so dry and rainy conditions can change both shortlist and order.
-- **Occasion effect:** dress or skirt appears in picks for 8 of 15 recommendation scenarios; scenario 7 (Wedding · formal · evening) has 2 valid dry-formal combination(s) in this wardrobe and returned 2; scenario 16 (Wedding · formal · hot & rainy) has 0 valid combination(s) and returned 0.
-- **Time effect (weather-controlled comparison):** scenario 15 (Wedding · semi-formal · late evening dry) vs scenario 2 (Wedding · semi-formal · hot & dry) (both hot and dry) returned matching picks; vs scenario 1 (Wedding · semi-formal · hot & rainy (current default)) (hot and rainy) picks differ. This isolates rain rather than time of day. The wardrobe has no sunglasses, the only accessory with a time rule.
-- **Errand context:** scenario 17 (Groceries · errands · hot & humid (short outdoor walk)) uses occasion `errands`; returned 3 pick(s), accessories returned: 0, scored contributions include heat comfort, movement, walking footwear.
-- **Cold-weather scoring:** scenario 5 (Wedding · semi-formal · cold & dry) includes an outer layer in 3 of 3 pick(s) and scores cold comfort; reasoning notes mentioning breathable: 0.
+- **11 scenarios tested:** 11 scenarios returned recommendations (32 outfit options total); 0 returned no outfit; 0 post-recommendation validation issue(s). Validation scope: outfit structure, dress-code formality, rain-safe shoes, reasoning item references.
+- **No-outfit scenarios:** none.
+- **Dress/skirt appears in top picks:** Dinner date · smart casual · evening; Church mass · semi-formal · Sunday morning
+- **Weather effect:** scenario 3 (Office · smart casual · mild & dry) vs scenario 4 (Office · smart casual · rainy commute) compare the same smart-casual office day with dry indoor weather versus a rainy commute. First picks: Cream blouse + black trousers vs Light Blue button-up shirt + black trousers; valid candidates change from 573 to 196 and the rainy commute's effective rain risk filters non-water-resistant shoes.
+- **Occasion effect:** dress or skirt appears in picks for 2 of 11 recommendation scenarios; scenario 9 (Job interview · formal · indoor) has 2 valid formal candidate(s) in this wardrobe and returned 2.
+- **Errand context:** scenario 1 (Groceries · errands · hot & humid (short outdoor walk)) uses occasion `errands`; returned 3 pick(s), accessories returned: 0, scored contributions include heat comfort, movement, walking footwear.
+- **Errand context:** scenario 2 (Groceries · errands · rainy commute) uses occasion `errands`; returned 3 pick(s), accessories returned: 0, scored contributions include heat comfort, movement, walking footwear.
+- **Errand context:** scenario 8 (Errands · casual · cold & dry) uses occasion `errands`; returned 3 pick(s), accessories returned: 0, scored contributions include cold comfort, movement, walking footwear.
+- **Errand context:** scenario 10 (Errands · casual · weather unknown) uses occasion `errands`; returned 3 pick(s), accessories returned: 0, scored contributions include movement, walking footwear.
+- **Cold-weather scoring:** scenario 8 (Errands · casual · cold & dry) includes an outer layer in 3 of 3 pick(s) and scores cold comfort; reasoning notes mentioning breathable: 0.
+- **Unknown weather:** scenario 10 (Errands · casual · weather unknown) is labelled `unknown (assumed mild/dry: 25°C feels, 0% rain) — not weather-informed` so its ranking is not presented as weather-informed.
+- **Church mass:** scenario 11 (Church mass · semi-formal · Sunday morning) uses a semi-formal `worship` context with a short outdoor walk; returned 3 pick(s) with 3 accessory item(s) total.
 
 
-## 1. Wedding · semi-formal · hot & rainy (current default)
+## 1. Groceries · errands · hot & humid (short outdoor walk)
 
-- **Event:** wedding (guest) · occasion `wedding` · dress code `semi-formal` · start 17:00 · 5h · outdoor ceremony, indoor reception
-- **Weather:** feels 34°C, rain 74%, range 27–30°C
-- **Colour restrictions:** avoid `white, ivory` (soft); prefer `dress, skirt` · accessories `any`
-- **Candidate shortlist:** 24 of 196 valid candidate(s) (shortlist = within 0.8 rule points of best, capped at 24; not every valid outfit)
-- **Limited validation:** limited checks passed (validation scope: outfit structure, dress-code formality, rain-safe shoes, reasoning item references)
-
-### 1.1 Light Blue button-up shirt + black joggers — rule score 1.60
-
-- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
-- `[08]` **bottom** — black joggers <img src="../data/final/item_008.jpg" width="80" alt="item 8">
-- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.70, colour harmony +1.00, height line +0.60, heat comfort +0.70
-- **Why:** Semi-formal for wedding (guest). Breathable core layers suit 34C feels-like. Roll the sleeves up outdoors. 74% rain chance with outdoor exposure (effective risk 74%): bring an umbrella. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.70, colour harmony +1.00, height line +0.60, heat comfort +0.70.
-- **Missing:** umbrella
-- **Outfit item IDs:** `[20, 8, 31, 69, 57]`
-
-### 1.2 Brown button-up shirt + black trousers — rule score 1.43
-
-- `[19]` **top** — brown button-up shirt <img src="../data/final/item_019.jpg" width="80" alt="item 19">
-- `[05]` **bottom** — black trousers <img src="../data/final/item_005.jpg" width="80" alt="item 5">
-- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.37, colour harmony +1.00, height line +0.60, heat comfort +0.20
-- **Why:** Semi-formal for wedding (guest). Breathable core layers suit 34C feels-like. Roll the sleeves up outdoors. 74% rain chance with outdoor exposure (effective risk 74%): bring an umbrella. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.37, colour harmony +1.00, height line +0.60, heat comfort +0.20.
-- **Missing:** umbrella
-- **Outfit item IDs:** `[19, 5, 31, 69, 57]`
-
-### 1.3 Navy button-up shirt + navy dress trousers — rule score 1.43
-
-- `[21]` **top** — navy button-up shirt <img src="../data/final/item_021.jpg" width="80" alt="item 21">
-- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
-- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.37, colour harmony +1.00, height line +0.60, heat comfort +0.20
-- **Why:** Semi-formal for wedding (guest). Breathable core layers suit 34C feels-like. Roll the sleeves up outdoors. 74% rain chance with outdoor exposure (effective risk 74%): bring an umbrella. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.37, colour harmony +1.00, height line +0.60, heat comfort +0.20.
-- **Missing:** umbrella
-- **Outfit item IDs:** `[21, 24, 31, 69, 57]`
-
-## 2. Wedding · semi-formal · hot & dry
-
-- **Event:** wedding (guest) · occasion `wedding` · dress code `semi-formal` · start 17:00 · 5h · outdoor ceremony, indoor reception
-- **Weather:** feels 35°C, rain 0%, range 29–36°C
-- **Colour restrictions:** avoid `white, ivory` (soft); prefer `dress, skirt` · accessories `any`
-- **Candidate shortlist:** 24 of 573 valid candidate(s) (shortlist = within 0.8 rule points of best, capped at 24; not every valid outfit)
-- **Limited validation:** limited checks passed (validation scope: outfit structure, dress-code formality, rain-safe shoes, reasoning item references)
-
-### 2.1 Pink slip dress — rule score 2.50
-
-- `[43]` **dress** — pink slip dress <img src="../data/final/item_043.jpg" width="80" alt="item 43">
-- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.20, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +1.00
-- **Why:** Semi-formal for wedding (guest). Breathable core layers suit 35C feels-like. Midi-length dress keeps the leg line long (height 150 cm). Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.20, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +1.00.
-- **Outfit item IDs:** `[43, 29, 69, 57]`
-
-### 2.2 Light Blue button-up shirt + maroon skirt — rule score 2.37
-
-- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
-- `[44]` **bottom** — maroon skirt <img src="../data/final/item_044.jpg" width="80" alt="item 44">
-- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +0.70
-- **Why:** Semi-formal for wedding (guest). Breathable core layers suit 35C feels-like. Roll the sleeves up outdoors. High-rise bottom lengthens the legs (height 150 cm). Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +0.70.
-- **Outfit item IDs:** `[20, 44, 29, 69, 57]`
-
-### 2.3 Red romper — rule score 2.10
-
-- `[39]` **dress** — red romper <img src="../data/final/item_039.jpg" width="80" alt="item 39">
-- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.20, colour harmony +1.00, preferred categories +0.30, heat comfort +1.00
-- **Why:** Semi-formal for wedding (guest). Breathable core layers suit 35C feels-like. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.20, colour harmony +1.00, preferred categories +0.30, heat comfort +1.00.
-- **Outfit item IDs:** `[39, 29, 69, 57]`
-
-## 3. Wedding · semi-formal · mild & dry
-
-- **Event:** wedding (guest) · occasion `wedding` · dress code `semi-formal` · start 17:00 · 5h · outdoor ceremony, indoor reception
-- **Weather:** feels 24°C, rain 0%, range 21–26°C
-- **Colour restrictions:** avoid `white, ivory` (soft); prefer `dress, skirt` · accessories `any`
-- **Candidate shortlist:** 24 of 573 valid candidate(s) (shortlist = within 0.8 rule points of best, capped at 24; not every valid outfit)
-- **Limited validation:** limited checks passed (validation scope: outfit structure, dress-code formality, rain-safe shoes, reasoning item references)
-
-### 3.1 Light Blue button-up shirt + pink skirt — rule score 1.87
-
-- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
-- `[45]` **bottom** — pink skirt <img src="../data/final/item_045.jpg" width="80" alt="item 45">
-- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, preferred categories +0.30
-- **Why:** Semi-formal for wedding (guest). Mild conditions at 24C feels-like. High-rise bottom lengthens the legs (height 150 cm). Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, preferred categories +0.30.
-- **Outfit item IDs:** `[20, 45, 29, 69, 57]`
-
-### 3.2 Red button-up shirt + black trousers — rule score 1.57
-
-- `[17]` **top** — red button-up shirt <img src="../data/final/item_017.jpg" width="80" alt="item 17">
-- `[05]` **bottom** — black trousers <img src="../data/final/item_005.jpg" width="80" alt="item 5">
-- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60
-- **Why:** Semi-formal for wedding (guest). Mild conditions at 24C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60.
-- **Outfit item IDs:** `[17, 5, 29, 69, 57]`
-
-### 3.3 Brown button-up shirt + navy dress trousers — rule score 1.57
-
-- `[19]` **top** — brown button-up shirt <img src="../data/final/item_019.jpg" width="80" alt="item 19">
-- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
-- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60
-- **Why:** Semi-formal for wedding (guest). Mild conditions at 24C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60.
-- **Outfit item IDs:** `[19, 24, 29, 69, 57]`
-
-## 4. Wedding · semi-formal · cool & rainy
-
-- **Event:** wedding (guest) · occasion `wedding` · dress code `semi-formal` · start 17:00 · 5h · outdoor ceremony, indoor reception
-- **Weather:** feels 16°C, rain 70%, range 14–18°C
-- **Colour restrictions:** avoid `white, ivory` (soft); prefer `dress, skirt` · accessories `any`
-- **Candidate shortlist:** 17 of 190 valid candidate(s) (shortlist = within 0.8 rule points of best, capped at 24; not every valid outfit)
-- **Limited validation:** limited checks passed (validation scope: outfit structure, dress-code formality, rain-safe shoes, reasoning item references)
-
-### 4.1 Brown button-up shirt + black trousers — rule score 2.19
-
-- `[19]` **top** — brown button-up shirt <img src="../data/final/item_019.jpg" width="80" alt="item 19">
-- `[05]` **bottom** — black trousers <img src="../data/final/item_005.jpg" width="80" alt="item 5">
-- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
-- `[50]` **outerwear** — grey blazer <img src="../data/final/item_050.jpg" width="80" alt="item 50">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.37, colour harmony +1.00, height line +0.60, cold comfort +0.96
-- **Why:** Semi-formal for wedding (guest). The outer layer adds warmth at 16C feels-like. Keep the outer layer on outdoors. 70% rain chance with outdoor exposure (effective risk 70%): bring an umbrella. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.37, colour harmony +1.00, height line +0.60, cold comfort +0.96.
-- **Missing:** umbrella
-- **Outfit item IDs:** `[19, 5, 31, 50, 69, 57]`
-
-### 4.2 Navy button-up shirt + navy dress trousers — rule score 2.19
-
-- `[21]` **top** — navy button-up shirt <img src="../data/final/item_021.jpg" width="80" alt="item 21">
-- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
-- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
-- `[50]` **outerwear** — grey blazer <img src="../data/final/item_050.jpg" width="80" alt="item 50">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.37, colour harmony +1.00, height line +0.60, cold comfort +0.96
-- **Why:** Semi-formal for wedding (guest). The outer layer adds warmth at 16C feels-like. Keep the outer layer on outdoors. 70% rain chance with outdoor exposure (effective risk 70%): bring an umbrella. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.37, colour harmony +1.00, height line +0.60, cold comfort +0.96.
-- **Missing:** umbrella
-- **Outfit item IDs:** `[21, 24, 31, 50, 69, 57]`
-
-### 4.3 Light Blue button-up shirt + black joggers — rule score 1.86
-
-- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
-- `[08]` **bottom** — black joggers <img src="../data/final/item_008.jpg" width="80" alt="item 8">
-- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
-- `[50]` **outerwear** — grey blazer <img src="../data/final/item_050.jpg" width="80" alt="item 50">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.70, colour harmony +1.00, height line +0.60, cold comfort +0.96
-- **Why:** Semi-formal for wedding (guest). The outer layer adds warmth at 16C feels-like. Keep the outer layer on outdoors. 70% rain chance with outdoor exposure (effective risk 70%): bring an umbrella. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.70, colour harmony +1.00, height line +0.60, cold comfort +0.96.
-- **Missing:** umbrella
-- **Outfit item IDs:** `[20, 8, 31, 50, 69, 57]`
-
-## 5. Wedding · semi-formal · cold & dry
-
-- **Event:** wedding (guest) · winter · occasion `wedding` · dress code `semi-formal` · start 17:00 · 5h · outdoor ceremony, indoor reception
-- **Weather:** feels 8°C, rain 10%, range 6–10°C
-- **Colour restrictions:** avoid `white, ivory` (soft); prefer `dress, skirt` · accessories `any`
-- **Candidate shortlist:** 24 of 525 valid candidate(s) (shortlist = within 0.8 rule points of best, capped at 24; not every valid outfit)
-- **Limited validation:** limited checks passed (validation scope: outfit structure, dress-code formality, rain-safe shoes, reasoning item references)
-
-### 5.1 Light Blue button-up shirt + pink skirt — rule score 2.63
-
-- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
-- `[45]` **bottom** — pink skirt <img src="../data/final/item_045.jpg" width="80" alt="item 45">
-- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
-- `[50]` **outerwear** — grey blazer <img src="../data/final/item_050.jpg" width="80" alt="item 50">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, preferred categories +0.30, cold comfort +0.96, rain exposure -0.20
-- **Why:** Semi-formal for wedding (guest) · winter. The outer layer adds warmth at 8C feels-like. 10% rain with outdoor exposure gives 10% effective risk, penalizing non-water-resistant shoes. Keep the outer layer on outdoors. 10% rain chance with outdoor exposure: non-water-resistant shoes are penalized, not rejected. High-rise bottom lengthens the legs (height 150 cm). Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, preferred categories +0.30, cold comfort +0.96, rain exposure -0.20.
-- **Outfit item IDs:** `[20, 45, 29, 50, 69, 57]`
-
-### 5.2 Red button-up shirt + black trousers — rule score 2.33
-
-- `[17]` **top** — red button-up shirt <img src="../data/final/item_017.jpg" width="80" alt="item 17">
-- `[05]` **bottom** — black trousers <img src="../data/final/item_005.jpg" width="80" alt="item 5">
-- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
-- `[50]` **outerwear** — grey blazer <img src="../data/final/item_050.jpg" width="80" alt="item 50">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, cold comfort +0.96, rain exposure -0.20
-- **Why:** Semi-formal for wedding (guest) · winter. The outer layer adds warmth at 8C feels-like. 10% rain with outdoor exposure gives 10% effective risk, penalizing non-water-resistant shoes. Keep the outer layer on outdoors. 10% rain chance with outdoor exposure: non-water-resistant shoes are penalized, not rejected. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, cold comfort +0.96, rain exposure -0.20.
-- **Outfit item IDs:** `[17, 5, 29, 50, 69, 57]`
-
-### 5.3 Brown button-up shirt + navy dress trousers — rule score 2.33
-
-- `[19]` **top** — brown button-up shirt <img src="../data/final/item_019.jpg" width="80" alt="item 19">
-- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
-- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
-- `[50]` **outerwear** — grey blazer <img src="../data/final/item_050.jpg" width="80" alt="item 50">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, cold comfort +0.96, rain exposure -0.20
-- **Why:** Semi-formal for wedding (guest) · winter. The outer layer adds warmth at 8C feels-like. 10% rain with outdoor exposure gives 10% effective risk, penalizing non-water-resistant shoes. Keep the outer layer on outdoors. 10% rain chance with outdoor exposure: non-water-resistant shoes are penalized, not rejected. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, cold comfort +0.96, rain exposure -0.20.
-- **Outfit item IDs:** `[19, 24, 29, 50, 69, 57]`
-
-## 6. Wedding · casual · afternoon
-
-- **Event:** wedding (guest) · casual · occasion `wedding` · dress code `casual wedding` · start 15:00 · 4h · outdoor ceremony, indoor reception
-- **Weather:** feels 32°C, rain 20%, range 28–33°C
-- **Colour restrictions:** avoid `white, ivory` (soft); prefer `dress, skirt` · accessories `any`
+- **Event:** grocery shopping · occasion `errands` · dress code `casual` · start 08:00 · 2h · indoor market, short outdoor walk
+- **Weather:** feels 35°C, rain 27%, range 31–32°C
+- **Colour restrictions:** avoid `none` (soft); prefer `none` · accessories `none`
 - **Candidate shortlist:** 24 of 2086 valid candidate(s) (shortlist = within 0.8 rule points of best, capped at 24; not every valid outfit)
 - **Limited validation:** limited checks passed (validation scope: outfit structure, dress-code formality, rain-safe shoes, reasoning item references)
 
-### 6.1 Brown button-up shirt + black joggers — rule score 2.27
-
-- `[19]` **top** — brown button-up shirt <img src="../data/final/item_019.jpg" width="80" alt="item 19">
-- `[08]` **bottom** — black joggers <img src="../data/final/item_008.jpg" width="80" alt="item 8">
-- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.70
-- **Why:** Casual wedding for wedding (guest) · casual. Breathable core layers suit 32C feels-like. Roll the sleeves up outdoors. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.70.
-- **Outfit item IDs:** `[19, 8, 31, 69, 57]`
-
-### 6.2 Light Blue halter top + green cropped trousers — rule score 2.17
-
-- `[62]` **top** — light blue halter top <img src="../data/final/item_062.jpg" width="80" alt="item 62">
-- `[41]` **bottom** — green cropped trousers <img src="../data/final/item_041.jpg" width="80" alt="item 41">
-- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00, rain exposure -0.40
-- **Why:** Casual wedding for wedding (guest) · casual. Breathable core layers suit 32C feels-like. 20% rain with outdoor exposure gives 20% effective risk, penalizing non-water-resistant shoes. 20% rain chance with outdoor exposure: non-water-resistant shoes are penalized, not rejected. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00, rain exposure -0.40.
-- **Outfit item IDs:** `[62, 41, 29, 69, 57]`
-
-### 6.3 Pink slip dress — rule score 2.10
-
-- `[43]` **dress** — pink slip dress <img src="../data/final/item_043.jpg" width="80" alt="item 43">
-- `[30]` **shoes** — white sneakers <img src="../data/final/item_030.jpg" width="80" alt="item 30">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- **Score contributions:** formality -0.20, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +1.00, rain exposure -0.40
-- **Why:** Casual wedding for wedding (guest) · casual. Breathable core layers suit 32C feels-like. 20% rain with outdoor exposure gives 20% effective risk, penalizing non-water-resistant shoes. 20% rain chance with outdoor exposure: non-water-resistant shoes are penalized, not rejected. Midi-length dress keeps the leg line long (height 150 cm). Score contributions: formality -0.20, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +1.00, rain exposure -0.40.
-- **Outfit item IDs:** `[43, 30, 69]`
-
-## 7. Wedding · formal · evening
-
-- **Event:** wedding (guest) · formal · occasion `wedding` · dress code `formal` · start 18:00 · 5h · outdoor ceremony, indoor reception
-- **Weather:** feels 26°C, rain 10%, range 23–27°C
-- **Colour restrictions:** avoid `white, ivory` (soft); prefer `dress, skirt` · accessories `any`
-- **Candidate shortlist:** 2 of 2 valid candidate(s) (shortlist = within 0.8 rule points of best, capped at 24; not every valid outfit)
-- **Limited validation:** limited checks passed (validation scope: outfit structure, dress-code formality, rain-safe shoes, reasoning item references)
-
-### 7.1 Light Blue button-up shirt + black trousers — rule score 0.80
-
-- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
-- `[05]` **bottom** — black trousers <img src="../data/final/item_005.jpg" width="80" alt="item 5">
-- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.70, colour harmony +1.00, height line +0.60, heat comfort +0.10, rain exposure -0.20
-- **Why:** Formal for wedding (guest) · formal. Breathable core layers suit 26C feels-like. 10% rain with outdoor exposure gives 10% effective risk, penalizing non-water-resistant shoes. 10% rain chance with outdoor exposure: non-water-resistant shoes are penalized, not rejected. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.70, colour harmony +1.00, height line +0.60, heat comfort +0.10, rain exposure -0.20.
-- **Outfit item IDs:** `[20, 5, 29, 69, 57]`
-
-### 7.2 Light Blue button-up shirt + navy dress trousers — rule score 0.80
-
-- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
-- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
-- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.70, colour harmony +1.00, height line +0.60, heat comfort +0.10, rain exposure -0.20
-- **Why:** Formal for wedding (guest) · formal. Breathable core layers suit 26C feels-like. 10% rain with outdoor exposure gives 10% effective risk, penalizing non-water-resistant shoes. 10% rain chance with outdoor exposure: non-water-resistant shoes are penalized, not rejected. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.70, colour harmony +1.00, height line +0.60, heat comfort +0.10, rain exposure -0.20.
-- **Outfit item IDs:** `[20, 24, 29, 69, 57]`
-
-## 8. Wedding · black tie · evening
-
-- **Event:** wedding (guest) · black tie · occasion `wedding` · dress code `black tie` · start 19:00 · 5h · outdoor ceremony, indoor reception
-- **Weather:** feels 25°C, rain 0%, range 22–27°C
-- **Colour restrictions:** avoid `white, ivory` (soft); prefer `dress, skirt` · accessories `any`
-- **Candidate shortlist:** 0 of 0 valid candidate(s) (shortlist = within 0.8 rule points of best, capped at 24; not every valid outfit)
-- **Result:** no outfit returned
-
-> All weather-eligible shoes are too casual for black tie (need formality 5): flat sandals (formality 2), slingback flats (formality 4), sneakers (formality 2), mary jane flats (formality 3). All dresses passing weather are too casual for black tie (need formality 4+): romper (formality 3), slip dress (formality 3), wrap dress (formality 3).
-
-## 9. Wedding · semi-formal · white/ivory hard restriction
-
-- **Event:** wedding (guest) · occasion `wedding` · dress code `semi-formal` · start 17:00 · 5h · outdoor ceremony, indoor reception
-- **Weather:** feels 30°C, rain 0%, range 26–32°C
-- **Colour restrictions:** avoid `white, ivory` (hard); prefer `dress, skirt` · accessories `any`
-- **Candidate shortlist:** 24 of 300 valid candidate(s) (shortlist = within 0.8 rule points of best, capped at 24; not every valid outfit)
-- **Limited validation:** limited checks passed (validation scope: outfit structure, dress-code formality, rain-safe shoes, reasoning item references)
-
-### 9.1 Pink slip dress — rule score 2.50
-
-- `[43]` **dress** — pink slip dress <img src="../data/final/item_043.jpg" width="80" alt="item 43">
-- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.20, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +1.00
-- **Why:** Semi-formal for wedding (guest). Breathable core layers suit 30C feels-like. Midi-length dress keeps the leg line long (height 150 cm). Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.20, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +1.00.
-- **Outfit item IDs:** `[43, 29, 69, 57]`
-
-### 9.2 Light Blue button-up shirt + maroon skirt — rule score 2.37
-
-- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
-- `[44]` **bottom** — maroon skirt <img src="../data/final/item_044.jpg" width="80" alt="item 44">
-- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +0.70
-- **Why:** Semi-formal for wedding (guest). Breathable core layers suit 30C feels-like. Roll the sleeves up outdoors. High-rise bottom lengthens the legs (height 150 cm). Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +0.70.
-- **Outfit item IDs:** `[20, 44, 29, 69, 57]`
-
-### 9.3 Red romper — rule score 2.10
-
-- `[39]` **dress** — red romper <img src="../data/final/item_039.jpg" width="80" alt="item 39">
-- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.20, colour harmony +1.00, preferred categories +0.30, heat comfort +1.00
-- **Why:** Semi-formal for wedding (guest). Breathable core layers suit 30C feels-like. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.20, colour harmony +1.00, preferred categories +0.30, heat comfort +1.00.
-- **Outfit item IDs:** `[39, 29, 69, 57]`
-
-## 10. Wedding · semi-formal · no colour restrictions or preferences
-
-- **Event:** wedding (guest) · occasion `wedding` · dress code `semi-formal` · start 17:00 · 5h · outdoor ceremony, indoor reception
-- **Weather:** feels 34°C, rain 74%, range 27–30°C
-- **Colour restrictions:** avoid `none` (soft); prefer `none` · accessories `any`
-- **Candidate shortlist:** 24 of 196 valid candidate(s) (shortlist = within 0.8 rule points of best, capped at 24; not every valid outfit)
-- **Limited validation:** limited checks passed (validation scope: outfit structure, dress-code formality, rain-safe shoes, reasoning item references)
-
-### 10.1 Light Blue button-up shirt + black trousers — rule score 1.77
-
-- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
-- `[05]` **bottom** — black trousers <img src="../data/final/item_005.jpg" width="80" alt="item 5">
-- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.20
-- **Why:** Semi-formal for wedding (guest). Breathable core layers suit 34C feels-like. Roll the sleeves up outdoors. 74% rain chance with outdoor exposure (effective risk 74%): bring an umbrella. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.20.
-- **Missing:** umbrella
-- **Outfit item IDs:** `[20, 5, 31, 69, 57]`
-
-### 10.2 White blouse + navy dress trousers — rule score 1.73
+### 1.1 White blouse + black joggers — rule score 3.42
 
 - `[48]` **top** — white blouse <img src="../data/final/item_048.jpg" width="80" alt="item 48">
-- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[08]` **bottom** — black joggers <img src="../data/final/item_008.jpg" width="80" alt="item 8">
 - `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.37, colour harmony +1.00, height line +0.60, heat comfort +0.50
-- **Why:** Semi-formal for wedding (guest). Breathable core layers suit 34C feels-like. 74% rain chance with outdoor exposure (effective risk 74%): bring an umbrella. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.37, colour harmony +1.00, height line +0.60, heat comfort +0.50.
-- **Missing:** umbrella
-- **Outfit item IDs:** `[48, 24, 31, 69, 57]`
+- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00, movement +0.50, walking footwear +0.35
+- **Why:** Casual for grocery shopping. Breathable core layers suit 35C feels-like. Errands score movement ease from garment fit and walking footwear from closure and heel height. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00, movement +0.50, walking footwear +0.35.
+- **Outfit item IDs:** `[48, 8, 31]`
 
-### 10.3 Cream blouse + white trousers — rule score 1.60
+### 1.2 White camisole + white trousers — rule score 3.42
 
-- `[13]` **top** — cream blouse <img src="../data/final/item_013.jpg" width="80" alt="item 13">
+- `[59]` **top** — white camisole <img src="../data/final/item_059.jpg" width="80" alt="item 59">
 - `[04]` **bottom** — white trousers <img src="../data/final/item_004.jpg" width="80" alt="item 4">
 - `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.70, colour harmony +1.00, height line +0.60, heat comfort +0.70
-- **Why:** Semi-formal for wedding (guest). Breathable core layers suit 34C feels-like. Roll the sleeves up outdoors. 74% rain chance with outdoor exposure (effective risk 74%): bring an umbrella. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.70, colour harmony +1.00, height line +0.60, heat comfort +0.70.
-- **Missing:** umbrella
-- **Outfit item IDs:** `[13, 4, 31, 69, 57]`
+- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00, movement +0.50, walking footwear +0.35
+- **Why:** Casual for grocery shopping. Breathable core layers suit 35C feels-like. Errands score movement ease from garment fit and walking footwear from closure and heel height. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00, movement +0.50, walking footwear +0.35.
+- **Outfit item IDs:** `[59, 4, 31]`
 
-## 11. Office · smart casual · morning
+### 1.3 Cream tunic t-shirt + beige trousers — rule score 3.02
+
+- `[10]` **top** — cream tunic t-shirt <img src="../data/final/item_010.jpg" width="80" alt="item 10">
+- `[01]` **bottom** — beige trousers <img src="../data/final/item_001.jpg" width="80" alt="item 1">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.20, heat comfort +1.00, movement +0.50, walking footwear +0.35
+- **Why:** Casual for grocery shopping. Breathable core layers suit 35C feels-like. Errands score movement ease from garment fit and walking footwear from closure and heel height. Ankle-length bottom keeps the leg line unbroken. Score contributions: formality -0.03, colour harmony +1.00, height line +0.20, heat comfort +1.00, movement +0.50, walking footwear +0.35.
+- **Outfit item IDs:** `[10, 1, 31]`
+
+## 2. Groceries · errands · rainy commute
+
+- **Event:** grocery shopping · occasion `errands` · dress code `casual` · start 17:00 · 2h · outdoor walk to market
+- **Weather:** feels 26°C, rain 70%, range 24–28°C
+- **Colour restrictions:** avoid `none` (soft); prefer `none` · accessories `none`
+- **Candidate shortlist:** 24 of 539 valid candidate(s) (shortlist = within 0.8 rule points of best, capped at 24; not every valid outfit)
+- **Limited validation:** limited checks passed (validation scope: outfit structure, dress-code formality, rain-safe shoes, reasoning item references)
+
+### 2.1 Cream tunic t-shirt + white trousers — rule score 2.92
+
+- `[10]` **top** — cream tunic t-shirt <img src="../data/final/item_010.jpg" width="80" alt="item 10">
+- `[04]` **bottom** — white trousers <img src="../data/final/item_004.jpg" width="80" alt="item 4">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.50, movement +0.50, walking footwear +0.35
+- **Why:** Casual for grocery shopping. Breathable core layers suit 26C feels-like. Errands score movement ease from garment fit and walking footwear from closure and heel height. 70% rain chance with outdoor exposure (effective risk 52%): bring an umbrella. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.50, movement +0.50, walking footwear +0.35.
+- **Missing:** umbrella
+- **Outfit item IDs:** `[10, 4, 31]`
+
+### 2.2 Cream blouse + black joggers — rule score 2.77
+
+- `[13]` **top** — cream blouse <img src="../data/final/item_013.jpg" width="80" alt="item 13">
+- `[08]` **bottom** — black joggers <img src="../data/final/item_008.jpg" width="80" alt="item 8">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.35, movement +0.50, walking footwear +0.35
+- **Why:** Casual for grocery shopping. Breathable core layers suit 26C feels-like. Errands score movement ease from garment fit and walking footwear from closure and heel height. 70% rain chance with outdoor exposure (effective risk 52%): bring an umbrella. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.35, movement +0.50, walking footwear +0.35.
+- **Missing:** umbrella
+- **Outfit item IDs:** `[13, 8, 31]`
+
+### 2.3 White blouse + light blue jeans — rule score 2.67
+
+- `[48]` **top** — white blouse <img src="../data/final/item_048.jpg" width="80" alt="item 48">
+- `[35]` **bottom** — light blue jeans <img src="../data/final/item_035.jpg" width="80" alt="item 35">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.25, movement +0.50, walking footwear +0.35
+- **Why:** Casual for grocery shopping. Breathable core layers suit 26C feels-like. Errands score movement ease from garment fit and walking footwear from closure and heel height. 70% rain chance with outdoor exposure (effective risk 52%): bring an umbrella. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.25, movement +0.50, walking footwear +0.35.
+- **Missing:** umbrella
+- **Outfit item IDs:** `[48, 35, 31]`
+
+## 3. Office · smart casual · mild & dry
 
 - **Event:** office day · occasion `work` · dress code `smart casual` · start 09:00 · 8h · indoor office
-- **Weather:** feels 22°C, rain 20%, range 19–24°C
+- **Weather:** feels 24°C, rain 0%, range 21–26°C
 - **Colour restrictions:** avoid `none` (soft); prefer `none` · accessories `any`
 - **Candidate shortlist:** 24 of 573 valid candidate(s) (shortlist = within 0.8 rule points of best, capped at 24; not every valid outfit)
 - **Limited validation:** limited checks passed (validation scope: outfit structure, dress-code formality, rain-safe shoes, reasoning item references)
 
-### 11.1 Cream blouse + black trousers — rule score 1.57
+### 3.1 Cream blouse + black trousers — rule score 1.57
 
 - `[13]` **top** — cream blouse <img src="../data/final/item_013.jpg" width="80" alt="item 13">
 - `[05]` **bottom** — black trousers <img src="../data/final/item_005.jpg" width="80" alt="item 5">
@@ -435,10 +129,10 @@ Validation scope: outfit structure, dress-code formality, rain-safe shoes, reaso
 - `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
 - `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60
-- **Why:** Smart casual for office day. Mild conditions at 22C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60.
+- **Why:** Smart casual for office day. Mild conditions at 24C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60.
 - **Outfit item IDs:** `[13, 5, 29, 69, 57]`
 
-### 11.2 White blouse + navy dress trousers — rule score 1.57
+### 3.2 White blouse + navy dress trousers — rule score 1.57
 
 - `[15]` **top** — white blouse <img src="../data/final/item_015.jpg" width="80" alt="item 15">
 - `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
@@ -446,10 +140,10 @@ Validation scope: outfit structure, dress-code formality, rain-safe shoes, reaso
 - `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
 - `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60
-- **Why:** Smart casual for office day. Mild conditions at 22C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60.
+- **Why:** Smart casual for office day. Mild conditions at 24C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60.
 - **Outfit item IDs:** `[15, 24, 29, 69, 57]`
 
-### 11.3 Light Blue button-up shirt + white trousers — rule score 1.57
+### 3.3 Light Blue button-up shirt + white trousers — rule score 1.57
 
 - `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
 - `[04]` **bottom** — white trousers <img src="../data/final/item_004.jpg" width="80" alt="item 4">
@@ -457,10 +151,95 @@ Validation scope: outfit structure, dress-code formality, rain-safe shoes, reaso
 - `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
 - `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60
-- **Why:** Smart casual for office day. Mild conditions at 22C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60.
+- **Why:** Smart casual for office day. Mild conditions at 24C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60.
 - **Outfit item IDs:** `[20, 4, 29, 69, 57]`
 
-## 12. Dinner date · smart casual · evening
+## 4. Office · smart casual · rainy commute
+
+- **Event:** office day · occasion `work` · dress code `smart casual` · start 09:00 · 8h · indoor office, outdoor commute
+- **Weather:** feels 22°C, rain 65%, range 20–24°C
+- **Colour restrictions:** avoid `none` (soft); prefer `none` · accessories `any`
+- **Candidate shortlist:** 24 of 196 valid candidate(s) (shortlist = within 0.8 rule points of best, capped at 24; not every valid outfit)
+- **Limited validation:** limited checks passed (validation scope: outfit structure, dress-code formality, rain-safe shoes, reasoning item references)
+
+### 4.1 Light Blue button-up shirt + black trousers — rule score 1.57
+
+- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
+- `[05]` **bottom** — black trousers <img src="../data/final/item_005.jpg" width="80" alt="item 5">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
+- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60
+- **Why:** Smart casual for office day. Mild conditions at 22C feels-like. 65% rain chance with outdoor exposure (effective risk 65%): bring an umbrella. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60.
+- **Missing:** umbrella
+- **Outfit item IDs:** `[20, 5, 31, 69, 57]`
+
+### 4.2 White blouse + navy dress trousers — rule score 1.23
+
+- `[15]` **top** — white blouse <img src="../data/final/item_015.jpg" width="80" alt="item 15">
+- `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
+- **Score contributions:** formality -0.37, colour harmony +1.00, height line +0.60
+- **Why:** Smart casual for office day. Mild conditions at 22C feels-like. 65% rain chance with outdoor exposure (effective risk 65%): bring an umbrella. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.37, colour harmony +1.00, height line +0.60.
+- **Missing:** umbrella
+- **Outfit item IDs:** `[15, 24, 31, 69, 57]`
+
+### 4.3 Cream blouse + white trousers — rule score 0.90
+
+- `[13]` **top** — cream blouse <img src="../data/final/item_013.jpg" width="80" alt="item 13">
+- `[04]` **bottom** — white trousers <img src="../data/final/item_004.jpg" width="80" alt="item 4">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
+- **Score contributions:** formality -0.70, colour harmony +1.00, height line +0.60
+- **Why:** Smart casual for office day. Mild conditions at 22C feels-like. 65% rain chance with outdoor exposure (effective risk 65%): bring an umbrella. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.70, colour harmony +1.00, height line +0.60.
+- **Missing:** umbrella
+- **Outfit item IDs:** `[13, 4, 31, 69, 57]`
+
+## 5. Brunch · casual · hot midday
+
+- **Event:** brunch · occasion `casual` · dress code `casual` · start 11:00 · 2h · outdoor cafe
+- **Weather:** feels 31°C, rain 10%, range 27–33°C
+- **Colour restrictions:** avoid `none` (soft); prefer `none` · accessories `any`
+- **Candidate shortlist:** 24 of 2086 valid candidate(s) (shortlist = within 0.8 rule points of best, capped at 24; not every valid outfit)
+- **Limited validation:** limited checks passed (validation scope: outfit structure, dress-code formality, rain-safe shoes, reasoning item references)
+
+### 5.1 Cream tunic t-shirt + white trousers — rule score 2.57
+
+- `[10]` **top** — cream tunic t-shirt <img src="../data/final/item_010.jpg" width="80" alt="item 10">
+- `[04]` **bottom** — white trousers <img src="../data/final/item_004.jpg" width="80" alt="item 4">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
+- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00
+- **Why:** Casual for brunch. Breathable core layers suit 31C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00.
+- **Outfit item IDs:** `[10, 4, 31, 69, 57]`
+
+### 5.2 White blouse + black joggers — rule score 2.57
+
+- `[48]` **top** — white blouse <img src="../data/final/item_048.jpg" width="80" alt="item 48">
+- `[08]` **bottom** — black joggers <img src="../data/final/item_008.jpg" width="80" alt="item 8">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
+- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00
+- **Why:** Casual for brunch. Breathable core layers suit 31C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00.
+- **Outfit item IDs:** `[48, 8, 31, 69, 57]`
+
+### 5.3 White camisole + green cropped trousers — rule score 2.42
+
+- `[59]` **top** — white camisole <img src="../data/final/item_059.jpg" width="80" alt="item 59">
+- `[41]` **bottom** — green cropped trousers <img src="../data/final/item_041.jpg" width="80" alt="item 41">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
+- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00, rain exposure -0.15
+- **Why:** Casual for brunch. Breathable core layers suit 31C feels-like. 10% rain with outdoor exposure gives 8% effective risk, penalizing non-water-resistant shoes. 10% rain chance with outdoor exposure: non-water-resistant shoes are penalized, not rejected. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00, rain exposure -0.15.
+- **Outfit item IDs:** `[59, 41, 29, 69, 57]`
+
+## 6. Dinner date · smart casual · evening
 
 - **Event:** dinner date · occasion `date` · dress code `smart casual` · start 20:00 · 3h · indoor restaurant
 - **Weather:** feels 26°C, rain 10%, range 23–28°C
@@ -468,7 +247,7 @@ Validation scope: outfit structure, dress-code formality, rain-safe shoes, reaso
 - **Candidate shortlist:** 24 of 573 valid candidate(s) (shortlist = within 0.8 rule points of best, capped at 24; not every valid outfit)
 - **Limited validation:** limited checks passed (validation scope: outfit structure, dress-code formality, rain-safe shoes, reasoning item references)
 
-### 12.1 Light Blue button-up shirt + maroon skirt — rule score 2.02
+### 6.1 Light Blue button-up shirt + maroon skirt — rule score 2.02
 
 - `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
 - `[44]` **bottom** — maroon skirt <img src="../data/final/item_044.jpg" width="80" alt="item 44">
@@ -479,7 +258,7 @@ Validation scope: outfit structure, dress-code formality, rain-safe shoes, reaso
 - **Why:** Smart casual for dinner date. Breathable core layers suit 26C feels-like. High-rise bottom lengthens the legs (height 150 cm). Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +0.35.
 - **Outfit item IDs:** `[20, 44, 29, 69, 57]`
 
-### 12.2 Pink slip dress — rule score 2.00
+### 6.2 Pink slip dress — rule score 2.00
 
 - `[43]` **dress** — pink slip dress <img src="../data/final/item_043.jpg" width="80" alt="item 43">
 - `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
@@ -489,7 +268,7 @@ Validation scope: outfit structure, dress-code formality, rain-safe shoes, reaso
 - **Why:** Smart casual for dinner date. Breathable core layers suit 26C feels-like. Midi-length dress keeps the leg line long (height 150 cm). Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.20, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +0.50.
 - **Outfit item IDs:** `[43, 29, 69, 57]`
 
-### 12.3 White blouse + black trousers — rule score 1.82
+### 6.3 White blouse + black trousers — rule score 1.82
 
 - `[48]` **top** — white blouse <img src="../data/final/item_048.jpg" width="80" alt="item 48">
 - `[05]` **bottom** — black trousers <img src="../data/final/item_005.jpg" width="80" alt="item 5">
@@ -500,171 +279,181 @@ Validation scope: outfit structure, dress-code formality, rain-safe shoes, reaso
 - **Why:** Smart casual for dinner date. Breathable core layers suit 26C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.25.
 - **Outfit item IDs:** `[48, 5, 29, 69, 57]`
 
-## 13. Brunch · casual · midday
+## 7. Beach picnic · casual · hot & sunny
 
-- **Event:** brunch · occasion `casual` · dress code `casual` · start 12:00 · 2h · outdoor cafe
-- **Weather:** feels 30°C, rain 10%, range 27–32°C
-- **Colour restrictions:** avoid `none` (soft); prefer `none` · accessories `any`
+- **Event:** beach picnic · occasion `leisure` · dress code `casual` · start 14:00 · 4h · outdoor beach
+- **Weather:** feels 34°C, rain 10%, range 29–35°C
+- **Colour restrictions:** avoid `none` (soft); prefer `none` · accessories `minimal`
 - **Candidate shortlist:** 24 of 2086 valid candidate(s) (shortlist = within 0.8 rule points of best, capped at 24; not every valid outfit)
 - **Limited validation:** limited checks passed (validation scope: outfit structure, dress-code formality, rain-safe shoes, reasoning item references)
 
-### 13.1 Cream tunic t-shirt + white trousers — rule score 2.57
+### 7.1 Cream tunic t-shirt + white trousers — rule score 2.57
 
 - `[10]` **top** — cream tunic t-shirt <img src="../data/final/item_010.jpg" width="80" alt="item 10">
 - `[04]` **bottom** — white trousers <img src="../data/final/item_004.jpg" width="80" alt="item 4">
 - `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
 - `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00
-- **Why:** Casual for brunch. Breathable core layers suit 30C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00.
-- **Outfit item IDs:** `[10, 4, 31, 69, 57]`
+- **Why:** Casual for beach picnic. Breathable core layers suit 34C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00.
+- **Outfit item IDs:** `[10, 4, 31, 69]`
 
-### 13.2 White blouse + black joggers — rule score 2.57
+### 7.2 White blouse + black joggers — rule score 2.57
 
 - `[48]` **top** — white blouse <img src="../data/final/item_048.jpg" width="80" alt="item 48">
 - `[08]` **bottom** — black joggers <img src="../data/final/item_008.jpg" width="80" alt="item 8">
 - `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
 - `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
 - **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00
-- **Why:** Casual for brunch. Breathable core layers suit 30C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00.
-- **Outfit item IDs:** `[48, 8, 31, 69, 57]`
+- **Why:** Casual for beach picnic. Breathable core layers suit 34C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00.
+- **Outfit item IDs:** `[48, 8, 31, 69]`
 
-### 13.3 White camisole + green cropped trousers — rule score 2.42
+### 7.3 White camisole + green cropped trousers — rule score 2.37
 
 - `[59]` **top** — white camisole <img src="../data/final/item_059.jpg" width="80" alt="item 59">
 - `[41]` **bottom** — green cropped trousers <img src="../data/final/item_041.jpg" width="80" alt="item 41">
 - `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
 - `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00, rain exposure -0.15
-- **Why:** Casual for brunch. Breathable core layers suit 30C feels-like. 10% rain with outdoor exposure gives 8% effective risk, penalizing non-water-resistant shoes. 10% rain chance with outdoor exposure: non-water-resistant shoes are penalized, not rejected. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00, rain exposure -0.15.
-- **Outfit item IDs:** `[59, 41, 29, 69, 57]`
+- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00, rain exposure -0.20
+- **Why:** Casual for beach picnic. Breathable core layers suit 34C feels-like. 10% rain with outdoor exposure gives 10% effective risk, penalizing non-water-resistant shoes. 10% rain chance with outdoor exposure: non-water-resistant shoes are penalized, not rejected. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00, rain exposure -0.20.
+- **Outfit item IDs:** `[59, 41, 29, 69]`
 
-## 14. Wedding · semi-formal · weather unknown
+## 8. Errands · casual · cold & dry
 
-- **Event:** wedding (guest) · occasion `wedding` · dress code `semi-formal` · start 17:00 · 5h · outdoor ceremony, indoor reception
-- **Weather:** unknown (assumed mild/dry: 25°C feels, 0% rain) — not weather-informed
-- **Colour restrictions:** avoid `white, ivory` (soft); prefer `dress, skirt` · accessories `any`
-- **Candidate shortlist:** 24 of 573 valid candidate(s) (shortlist = within 0.8 rule points of best, capped at 24; not every valid outfit)
+- **Event:** morning errands · occasion `errands` · dress code `casual` · start 07:00 · 2h · outdoor walk
+- **Weather:** feels 8°C, rain 10%, range 6–10°C
+- **Colour restrictions:** avoid `none` (soft); prefer `none` · accessories `none`
+- **Candidate shortlist:** 24 of 1324 valid candidate(s) (shortlist = within 0.8 rule points of best, capped at 24; not every valid outfit)
 - **Limited validation:** limited checks passed (validation scope: outfit structure, dress-code formality, rain-safe shoes, reasoning item references)
 
-### 14.1 Light Blue button-up shirt + pink skirt — rule score 1.87
+### 8.1 Cream blouse + light blue jeans — rule score 3.68
+
+- `[13]` **top** — cream blouse <img src="../data/final/item_013.jpg" width="80" alt="item 13">
+- `[35]` **bottom** — light blue jeans <img src="../data/final/item_035.jpg" width="80" alt="item 35">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- `[58]` **outerwear** — grey cardigan <img src="../data/final/item_058.jpg" width="80" alt="item 58">
+- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, cold comfort +1.26, movement +0.50, walking footwear +0.35
+- **Why:** Casual for morning errands. The outer layer adds warmth at 8C feels-like. Errands score movement ease from garment fit and walking footwear from closure and heel height. Keep the outer layer on outdoors. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, cold comfort +1.26, movement +0.50, walking footwear +0.35.
+- **Outfit item IDs:** `[13, 35, 31, 58]`
+
+### 8.2 White blouse + grey jeans — rule score 3.68
+
+- `[15]` **top** — white blouse <img src="../data/final/item_015.jpg" width="80" alt="item 15">
+- `[38]` **bottom** — grey jeans <img src="../data/final/item_038.jpg" width="80" alt="item 38">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- `[58]` **outerwear** — grey cardigan <img src="../data/final/item_058.jpg" width="80" alt="item 58">
+- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, cold comfort +1.26, movement +0.50, walking footwear +0.35
+- **Why:** Casual for morning errands. The outer layer adds warmth at 8C feels-like. Errands score movement ease from garment fit and walking footwear from closure and heel height. Keep the outer layer on outdoors. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, cold comfort +1.26, movement +0.50, walking footwear +0.35.
+- **Outfit item IDs:** `[15, 38, 31, 58]`
+
+### 8.3 Cream blouse + black joggers — rule score 3.48
+
+- `[16]` **top** — cream blouse <img src="../data/final/item_016.jpg" width="80" alt="item 16">
+- `[08]` **bottom** — black joggers <img src="../data/final/item_008.jpg" width="80" alt="item 8">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- `[58]` **outerwear** — grey cardigan <img src="../data/final/item_058.jpg" width="80" alt="item 58">
+- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, cold comfort +1.06, movement +0.50, walking footwear +0.35
+- **Why:** Casual for morning errands. The outer layer adds warmth at 8C feels-like. Errands score movement ease from garment fit and walking footwear from closure and heel height. Keep the outer layer on outdoors. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, cold comfort +1.06, movement +0.50, walking footwear +0.35.
+- **Outfit item IDs:** `[16, 8, 31, 58]`
+
+## 9. Job interview · formal · indoor
+
+- **Event:** job interview · occasion `work` · dress code `formal` · start 10:00 · 2h · indoor office
+- **Weather:** feels 25°C, rain 0%, range 22–27°C
+- **Colour restrictions:** avoid `none` (soft); prefer `none` · accessories `minimal`
+- **Candidate shortlist:** 2 of 2 valid candidate(s) (shortlist = within 0.8 rule points of best, capped at 24; not every valid outfit)
+- **Limited validation:** limited checks passed (validation scope: outfit structure, dress-code formality, rain-safe shoes, reasoning item references)
+
+### 9.1 Light Blue button-up shirt + black trousers — rule score 0.90
 
 - `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
-- `[45]` **bottom** — pink skirt <img src="../data/final/item_045.jpg" width="80" alt="item 45">
-- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, preferred categories +0.30
-- **Why:** Semi-formal for wedding (guest). Weather was not provided, so ranking uses assumed mild/dry defaults (25C feels-like, 0% rain) and is not weather-informed. High-rise bottom lengthens the legs (height 150 cm). Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, preferred categories +0.30.
-- **Outfit item IDs:** `[20, 45, 29, 69, 57]`
-
-### 14.2 Red button-up shirt + black trousers — rule score 1.57
-
-- `[17]` **top** — red button-up shirt <img src="../data/final/item_017.jpg" width="80" alt="item 17">
 - `[05]` **bottom** — black trousers <img src="../data/final/item_005.jpg" width="80" alt="item 5">
 - `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
 - `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60
-- **Why:** Semi-formal for wedding (guest). Weather was not provided, so ranking uses assumed mild/dry defaults (25C feels-like, 0% rain) and is not weather-informed. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60.
-- **Outfit item IDs:** `[17, 5, 29, 69, 57]`
+- **Score contributions:** formality -0.70, colour harmony +1.00, height line +0.60
+- **Why:** Formal for job interview. Mild conditions at 25C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Score contributions: formality -0.70, colour harmony +1.00, height line +0.60.
+- **Outfit item IDs:** `[20, 5, 29, 69]`
 
-### 14.3 Brown button-up shirt + navy dress trousers — rule score 1.57
+### 9.2 Light Blue button-up shirt + navy dress trousers — rule score 0.90
 
-- `[19]` **top** — brown button-up shirt <img src="../data/final/item_019.jpg" width="80" alt="item 19">
+- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
 - `[24]` **bottom** — navy dress trousers <img src="../data/final/item_024.jpg" width="80" alt="item 24">
 - `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
 - `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60
-- **Why:** Semi-formal for wedding (guest). Weather was not provided, so ranking uses assumed mild/dry defaults (25C feels-like, 0% rain) and is not weather-informed. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60.
-- **Outfit item IDs:** `[19, 24, 29, 69, 57]`
+- **Score contributions:** formality -0.70, colour harmony +1.00, height line +0.60
+- **Why:** Formal for job interview. Mild conditions at 25C feels-like. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Score contributions: formality -0.70, colour harmony +1.00, height line +0.60.
+- **Outfit item IDs:** `[20, 24, 29, 69]`
 
-## 15. Wedding · semi-formal · late evening dry
+## 10. Errands · casual · weather unknown
 
-- **Event:** wedding (guest) · occasion `wedding` · dress code `semi-formal` · start 21:00 · 3h · outdoor ceremony, indoor reception
-- **Weather:** feels 33°C, rain 0%, range 29–34°C
-- **Colour restrictions:** avoid `white, ivory` (soft); prefer `dress, skirt` · accessories `any`
-- **Candidate shortlist:** 24 of 573 valid candidate(s) (shortlist = within 0.8 rule points of best, capped at 24; not every valid outfit)
-- **Limited validation:** limited checks passed (validation scope: outfit structure, dress-code formality, rain-safe shoes, reasoning item references)
-
-### 15.1 Pink slip dress — rule score 2.50
-
-- `[43]` **dress** — pink slip dress <img src="../data/final/item_043.jpg" width="80" alt="item 43">
-- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.20, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +1.00
-- **Why:** Semi-formal for wedding (guest). Breathable core layers suit 33C feels-like. Midi-length dress keeps the leg line long (height 150 cm). Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.20, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +1.00.
-- **Outfit item IDs:** `[43, 29, 69, 57]`
-
-### 15.2 Light Blue button-up shirt + maroon skirt — rule score 2.37
-
-- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
-- `[44]` **bottom** — maroon skirt <img src="../data/final/item_044.jpg" width="80" alt="item 44">
-- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +0.70
-- **Why:** Semi-formal for wedding (guest). Breathable core layers suit 33C feels-like. Roll the sleeves up outdoors. High-rise bottom lengthens the legs (height 150 cm). Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.40, preferred categories +0.30, heat comfort +0.70.
-- **Outfit item IDs:** `[20, 44, 29, 69, 57]`
-
-### 15.3 Red romper — rule score 2.10
-
-- `[39]` **dress** — red romper <img src="../data/final/item_039.jpg" width="80" alt="item 39">
-- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
-- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
-- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
-- **Score contributions:** formality -0.20, colour harmony +1.00, preferred categories +0.30, heat comfort +1.00
-- **Why:** Semi-formal for wedding (guest). Breathable core layers suit 33C feels-like. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.20, colour harmony +1.00, preferred categories +0.30, heat comfort +1.00.
-- **Outfit item IDs:** `[39, 29, 69, 57]`
-
-## 16. Wedding · formal · hot & rainy
-
-- **Event:** wedding (guest) · formal · occasion `wedding` · dress code `formal` · start 17:00 · 5h · outdoor ceremony, indoor reception
-- **Weather:** feels 34°C, rain 70%, range 28–34°C
-- **Colour restrictions:** avoid `white, ivory` (soft); prefer `dress, skirt` · accessories `any`
-- **Candidate shortlist:** 0 of 0 valid candidate(s) (shortlist = within 0.8 rule points of best, capped at 24; not every valid outfit)
-- **Result:** no outfit returned
-
-> All weather-eligible shoes are too casual for formal (need formality 4): mary jane flats (formality 3).
-
-## 17. Groceries · errands · hot & humid (short outdoor walk)
-
-- **Event:** grocery shopping · occasion `errands` · dress code `casual` · start 08:00 · 2h · indoor market, short outdoor walk
-- **Weather:** feels 35°C, rain 27%, range 31–32°C
+- **Event:** grocery shopping · occasion `errands` · dress code `casual` · start 09:00 · 2h · indoor market, short outdoor walk
+- **Weather:** unknown (assumed mild/dry: 25°C feels, 0% rain) — not weather-informed
 - **Colour restrictions:** avoid `none` (soft); prefer `none` · accessories `none`
 - **Candidate shortlist:** 24 of 2086 valid candidate(s) (shortlist = within 0.8 rule points of best, capped at 24; not every valid outfit)
 - **Limited validation:** limited checks passed (validation scope: outfit structure, dress-code formality, rain-safe shoes, reasoning item references)
 
-### 17.1 White blouse + black joggers — rule score 3.42
-
-- `[48]` **top** — white blouse <img src="../data/final/item_048.jpg" width="80" alt="item 48">
-- `[08]` **bottom** — black joggers <img src="../data/final/item_008.jpg" width="80" alt="item 8">
-- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
-- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00, movement +0.50, walking footwear +0.35
-- **Why:** Casual for grocery shopping. Breathable core layers suit 35C feels-like. Errands score movement ease from garment fit and walking footwear from closure and heel height. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00, movement +0.50, walking footwear +0.35.
-- **Outfit item IDs:** `[48, 8, 31]`
-
-### 17.2 White camisole + white trousers — rule score 3.42
-
-- `[59]` **top** — white camisole <img src="../data/final/item_059.jpg" width="80" alt="item 59">
-- `[04]` **bottom** — white trousers <img src="../data/final/item_004.jpg" width="80" alt="item 4">
-- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
-- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00, movement +0.50, walking footwear +0.35
-- **Why:** Casual for grocery shopping. Breathable core layers suit 35C feels-like. Errands score movement ease from garment fit and walking footwear from closure and heel height. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +1.00, movement +0.50, walking footwear +0.35.
-- **Outfit item IDs:** `[59, 4, 31]`
-
-### 17.3 Cream tunic t-shirt + beige trousers — rule score 3.02
+### 10.1 Cream tunic t-shirt + white trousers — rule score 2.42
 
 - `[10]` **top** — cream tunic t-shirt <img src="../data/final/item_010.jpg" width="80" alt="item 10">
-- `[01]` **bottom** — beige trousers <img src="../data/final/item_001.jpg" width="80" alt="item 1">
+- `[04]` **bottom** — white trousers <img src="../data/final/item_004.jpg" width="80" alt="item 4">
 - `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
-- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.20, heat comfort +1.00, movement +0.50, walking footwear +0.35
-- **Why:** Casual for grocery shopping. Breathable core layers suit 35C feels-like. Errands score movement ease from garment fit and walking footwear from closure and heel height. Ankle-length bottom keeps the leg line unbroken. Score contributions: formality -0.03, colour harmony +1.00, height line +0.20, heat comfort +1.00, movement +0.50, walking footwear +0.35.
-- **Outfit item IDs:** `[10, 1, 31]`
+- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, movement +0.50, walking footwear +0.35
+- **Why:** Casual for grocery shopping. Weather was not provided, so ranking uses assumed mild/dry defaults (25C feels-like, 0% rain) and is not weather-informed. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, movement +0.50, walking footwear +0.35.
+- **Outfit item IDs:** `[10, 4, 31]`
+
+### 10.2 Cream blouse + black joggers — rule score 2.42
+
+- `[13]` **top** — cream blouse <img src="../data/final/item_013.jpg" width="80" alt="item 13">
+- `[08]` **bottom** — black joggers <img src="../data/final/item_008.jpg" width="80" alt="item 8">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, movement +0.50, walking footwear +0.35
+- **Why:** Casual for grocery shopping. Weather was not provided, so ranking uses assumed mild/dry defaults (25C feels-like, 0% rain) and is not weather-informed. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, movement +0.50, walking footwear +0.35.
+- **Outfit item IDs:** `[13, 8, 31]`
+
+### 10.3 White blouse + light blue jeans — rule score 2.42
+
+- `[15]` **top** — white blouse <img src="../data/final/item_015.jpg" width="80" alt="item 15">
+- `[35]` **bottom** — light blue jeans <img src="../data/final/item_035.jpg" width="80" alt="item 35">
+- `[31]` **shoes** — beige and maroon mary jane flats <img src="../data/final/item_031.jpg" width="80" alt="item 31">
+- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, movement +0.50, walking footwear +0.35
+- **Why:** Casual for grocery shopping. Weather was not provided, so ranking uses assumed mild/dry defaults (25C feels-like, 0% rain) and is not weather-informed. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, movement +0.50, walking footwear +0.35.
+- **Outfit item IDs:** `[15, 35, 31]`
+
+## 11. Church mass · semi-formal · Sunday morning
+
+- **Event:** church mass · occasion `worship` · dress code `semi-formal` · start 09:00 · 2h · indoor church, short outdoor walk
+- **Weather:** feels 31°C, rain 25%, range 27–32°C
+- **Colour restrictions:** avoid `none` (soft); prefer `none` · accessories `minimal`
+- **Candidate shortlist:** 24 of 573 valid candidate(s) (shortlist = within 0.8 rule points of best, capped at 24; not every valid outfit)
+- **Limited validation:** limited checks passed (validation scope: outfit structure, dress-code formality, rain-safe shoes, reasoning item references)
+
+### 11.1 Light Blue button-up shirt + white trousers — rule score 2.02
+
+- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
+- `[04]` **bottom** — white trousers <img src="../data/final/item_004.jpg" width="80" alt="item 4">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.70, rain exposure -0.25
+- **Why:** Semi-formal for church mass. Breathable core layers suit 31C feels-like. 25% rain with short outdoor walk exposure gives 12% effective risk, penalizing non-water-resistant shoes. Roll the sleeves up outdoors. 25% rain chance with short outdoor walk exposure: non-water-resistant shoes are penalized, not rejected. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.70, rain exposure -0.25.
+- **Outfit item IDs:** `[20, 4, 29, 69]`
+
+### 11.2 Pink slip dress — rule score 1.95
+
+- `[43]` **dress** — pink slip dress <img src="../data/final/item_043.jpg" width="80" alt="item 43">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- **Score contributions:** formality -0.20, colour harmony +1.00, height line +0.40, heat comfort +1.00, rain exposure -0.25
+- **Why:** Semi-formal for church mass. Breathable core layers suit 31C feels-like. 25% rain with short outdoor walk exposure gives 12% effective risk, penalizing non-water-resistant shoes. 25% rain chance with short outdoor walk exposure: non-water-resistant shoes are penalized, not rejected. Midi-length dress keeps the leg line long (height 150 cm). Score contributions: formality -0.20, colour harmony +1.00, height line +0.40, heat comfort +1.00, rain exposure -0.25.
+- **Outfit item IDs:** `[43, 29, 69]`
+
+### 11.3 White blouse + black trousers — rule score 1.82
+
+- `[48]` **top** — white blouse <img src="../data/final/item_048.jpg" width="80" alt="item 48">
+- `[05]` **bottom** — black trousers <img src="../data/final/item_005.jpg" width="80" alt="item 5">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.50, rain exposure -0.25
+- **Why:** Semi-formal for church mass. Breathable core layers suit 31C feels-like. 25% rain with short outdoor walk exposure gives 12% effective risk, penalizing non-water-resistant shoes. 25% rain chance with short outdoor walk exposure: non-water-resistant shoes are penalized, not rejected. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.50, rain exposure -0.25.
+- **Outfit item IDs:** `[48, 5, 29, 69]`
 
 ## Item numbering
 
