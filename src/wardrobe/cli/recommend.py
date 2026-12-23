@@ -19,6 +19,7 @@ from ..adapters.wardrobe_repository import JsonWardrobeRepository
 from ..adapters.weather import OpenMeteoWeatherProvider
 from ..application.recommend import RecommendationService
 from ..domain.models import label, make_name, outfit_key
+from ..domain.rules import format_contributions
 from ..domain.selection import pick_outfits
 
 
@@ -32,8 +33,10 @@ def print_outfits(chosen, notes, blind=False):
                 extra += f" + style {c['style']}/5"
             extra += f" = {c['score']:.1f})"
         print(f"\n== {n.get('name', make_name(c))}{extra} ==")
-        for it in c["core"] + c["acc"]:
+        for it in c["core"] + c.get("outer", []) + c["acc"]:
             print(f"  [{it['id']}] ({it['category']}) {label(it)}")
+        if c.get("contributions"):
+            print("  Scores:", format_contributions(c["contributions"]))
         print("  Why:", n.get("reasoning", ""))
         if n.get("missing_pieces"):
             print("  Missing:", ", ".join(n["missing_pieces"]))

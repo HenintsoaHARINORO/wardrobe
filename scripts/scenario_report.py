@@ -19,8 +19,10 @@ sys.path.insert(0, str(ROOT / "src"))
 from wardrobe.adapters.config import EVENT, PROFILE
 from wardrobe.adapters.paths import FINAL_DIR, WARDROBE_FILE
 from wardrobe.adapters.wardrobe_repository import JsonWardrobeRepository
-from wardrobe.application.recommend import RecommendationService
+from wardrobe.application.recommend import TOP_K, RecommendationService
+from wardrobe.application.validation import VALIDATION_SCOPE
 from wardrobe.domain.models import hero_garment, label, make_name, outfit_key
+from wardrobe.domain.rules import format_contributions
 from wardrobe.domain.selection import pick_outfits
 
 BASE_EVENT = {
@@ -174,6 +176,17 @@ SCENARIOS = [
         },
         "weather": weather(34, 70, 28, 34, 80, 12),
     },
+    {
+        "slug": "grocery-errands-hot-humid",
+        "title": "Groceries · errands · hot & humid (short outdoor walk)",
+        "event": {
+            "type": "grocery shopping", "occasion": "errands", "dress_code": "casual",
+            "indoor_outdoor": "indoor market, short outdoor walk",
+            "start_hour": 8, "duration_hours": 2,
+            "avoid_colors": [], "prefer_categories": [], "accessories": "none",
+        },
+        "weather": weather(35, 27, 31, 32, 64, 15),
+    },
 ]
 
 
@@ -185,7 +198,7 @@ def event_for(overrides):
 
 def weather_label(w):
     if w is None:
-        return "unknown"
+        return ("unknown (assumed mild/dry: 25°C feels, 0% rain) — not weather-informed")
     return (f"feels {w['feels_like_c_max']}°C, rain {w['rain_probability_pct_max']}%, "
             f"range {w['temp_c_range'][0]}–{w['temp_c_range'][1]}°C")
 
@@ -203,6 +216,7 @@ def run_scenario(wardrobe, profile, scenario):
     w = scenario["weather"]
     svc = RecommendationService(wardrobe, profile, event, llm=None,
                                 aesthetic_cache=None, run_log=None)
+    valid = svc.valid_candidates(w)
     pool = svc.build_pool(w)
     chosen, notes, problems = [], {}, {}
     if pool:
@@ -212,6 +226,7 @@ def run_scenario(wardrobe, profile, scenario):
     return {
         "event": event,
         "weather": w,
+        "valid_count": len(valid),
         "pool": pool,
         "chosen": chosen,
         "notes": notes,
@@ -232,8 +247,11 @@ def render_scenario(index, scenario, result, image_prefix="../data/final"):
     avoid = ", ".join(event.get("avoid_colors", [])) or "none"
     prefer = ", ".join(event.get("prefer_categories", [])) or "none"
     lines.append(f"- **Colour restrictions:** avoid `{avoid}` ({event.get('avoid_colors_mode', 'soft')}); "
-                 f"prefer `{prefer}`")
-    lines.append(f"- **Candidate pool:** {len(result['pool'])}")
+                 f"prefer `{prefer}` · accessories `{event.get('accessories', 'any')}`")
+    lines.append(
+        f"- **Candidate shortlist:** {len(result['pool'])} of {result.get('valid_count', '?')} valid "
+        f"candidate(s) (shortlist = within 0.8 rule points of best, capped at {TOP_K}; "
+        "not every valid outfit)")
 
     chosen = result["chosen"]
     if not chosen:
@@ -244,28 +262,39 @@ def render_scenario(index, scenario, result, image_prefix="../data/final"):
         return lines
 
     lines.append(
-        "- **Validation:** "
-        + ("all chosen outfits passed" if not result["problems"]
-           else f"{len(result['problems'])} outfit(s) with problems")
+        "- **Limited validation:** "
+        + ("limited checks passed (validation scope: " + VALIDATION_SCOPE + ")"
+           if not result["problems"]
+           else f"{len(result['problems'])} outfit(s) with limited-check problems (validation scope: {VALIDATION_SCOPE})")
     )
     lines.append("")
     for rank, c in enumerate(chosen, 1):
         note = result["notes"].get(rank - 1, {})
-        lines.append(f"### {index}.{rank} {note.get('name', make_name(c))} — rules {c['rule']:.2f}")
+        lines.append(f"### {index}.{rank} {note.get('name', make_name(c))} — rule score {c['rule']:.2f}")
         lines.append("")
-        for it in c["core"] + c["acc"]:
+        for it in c["core"] + c.get("outer", []) + c["acc"]:
             lines.append(
                 f"- `[{it['id']:02d}]` **{it['category']}** — {label(it)} "
                 f"<img src=\"{image_prefix}/item_{it['id']:03d}.jpg\" width=\"80\" alt=\"item {it['id']}\">"
             )
+        contributions = c.get("contributions") or {}
+        if contributions:
+            lines.append(f"- **Score contributions:** {format_contributions(contributions)}")
         lines.append(f"- **Why:** {note.get('reasoning', '')}")
         if note.get("missing_pieces"):
             lines.append(f"- **Missing:** {', '.join(note['missing_pieces'])}")
         if note.get("flags"):
             lines.append(f"- **Flags:** {'; '.join(note['flags'])}")
-        lines.append(f"- **Item IDs:** `{list(outfit_key(c))}`")
+        all_ids = [i["id"] for i in c["core"] + c.get("outer", []) + c["acc"]]
+        lines.append(f"- **Outfit item IDs:** `{all_ids}`")
         lines.append("")
     return lines
+
+
+def _first_pick_names(res):
+    if not res["chosen"]:
+        return "none"
+    return "; ".join(make_name(c) for c in res["chosen"])
 
 
 def render_observations(results):
@@ -283,26 +312,112 @@ def render_observations(results):
         ):
             dress_picks.append(scenario["title"])
 
+    by_slug = {s.get("slug"): (idx, s, r) for idx, (s, r) in enumerate(results, 1)}
+
+    def label_for(slug):
+        idx, scenario, _ = by_slug[slug]
+        return f"scenario {idx} ({scenario['title']})"
+
     lines = [
         "## Key findings",
         "",
-        f"- **{len(results)} scenarios tested:** {len(nonempty)} returned outfits, "
-        f"{len(empty)} returned no outfit, {total_outfits} outfits total, "
-        f"{issues} post-recommendation validation issue(s).",
-        "- **No-outfit scenarios:** " + "; ".join(
+        f"- **{len(results)} scenarios tested:** {len(nonempty)} scenarios returned recommendations "
+        f"({total_outfits} outfit options total); {len(empty)} returned no outfit; "
+        f"{issues} post-recommendation validation issue(s). Validation scope: {VALIDATION_SCOPE}.",
+        ("- **No-outfit scenarios:** " + "; ".join(
             f"{s['title']} — {r['diagnostic']}" for s, r in empty
-        ) if empty else "- **No-outfit scenarios:** none.",
-        "- **Dress/skirt appears in top picks:** " + "; ".join(dress_picks) if dress_picks
+        )) if empty else "- **No-outfit scenarios:** none.",
+        ("- **Dress/skirt appears in top picks:** " + "; ".join(dress_picks)) if dress_picks
         else "- **Dress/skirt appears in top picks:** none.",
-        "- **Weather effect:** hot rain filters every non-water-resistant shoe, leaving only the "
-        "beige/maroon Mary Janes and pushing dresses below the top pool in the default wedding; "
-        "hot dry conditions allow the pink slip dress to rank #1.",
-        "- **Occasion effect:** casual weddings surface skirts and dresses, formal weddings only "
-        "have two valid combinations, and black tie returns an explicit shoe gap.",
-        "- **Time effect:** late-evening and default-time scenarios produced identical picks because "
-        "the wardrobe has no sunglasses (the only accessory with a time rule).",
-        "",
     ]
+
+    # Weather effect: compare the default hot & rainy case with the hot & dry control.
+    hot_rain = "wedding-semi-formal-hot-rainy"
+    hot_dry = "wedding-semi-formal-hot-dry"
+    if hot_rain in by_slug and hot_dry in by_slug:
+        _, _, r_rain = by_slug[hot_rain]
+        _, _, r_dry = by_slug[hot_dry]
+        lines.append(
+            f"- **Weather effect:** {label_for(hot_rain)} returned first pick "
+            f"{make_name(r_rain['chosen'][0]) if r_rain['chosen'] else 'none'}; "
+            f"{label_for(hot_dry)} returned first pick "
+            f"{make_name(r_dry['chosen'][0]) if r_dry['chosen'] else 'none'}. "
+            "Rain exposure is graded by probability × time outdoors, so dry and rainy "
+            "conditions can change both shortlist and order."
+        )
+
+    # Occasion effect: dress/skirt visibility plus explicit formal comparisons.
+    occasion_bits = []
+    if dress_picks:
+        occasion_bits.append(
+            f"dress or skirt appears in picks for {len(dress_picks)} of {len(nonempty)} "
+            "recommendation scenarios")
+    formal_dry = "wedding-formal-evening"
+    formal_hot_rain = "wedding-formal-hot-rainy"
+    if formal_dry in by_slug and formal_hot_rain in by_slug:
+        _, _, r_fd = by_slug[formal_dry]
+        _, _, r_fh = by_slug[formal_hot_rain]
+        occasion_bits.append(
+            f"{label_for(formal_dry)} has {r_fd.get('valid_count', '?')} valid dry-formal "
+            f"combination(s) in this wardrobe and returned {len(r_fd['chosen'])}; "
+            f"{label_for(formal_hot_rain)} has {r_fh.get('valid_count', '?')} valid "
+            f"combination(s) and returned {len(r_fh['chosen'])}")
+    if occasion_bits:
+        lines.append("- **Occasion effect:** " + "; ".join(occasion_bits) + ".")
+
+    # Time effect: compare late evening with dry control and with rainy default.
+    late = "wedding-semi-formal-late-evening"
+    if late in by_slug and hot_dry in by_slug and hot_rain in by_slug:
+        _, _, r_late = by_slug[late]
+        _, _, r_dry = by_slug[hot_dry]
+        _, _, r_rain = by_slug[hot_rain]
+        sig_late = signature(r_late["chosen"])
+        same_dry = sig_late == signature(r_dry["chosen"])
+        same_rain = sig_late == signature(r_rain["chosen"])
+        lines.append(
+            f"- **Time effect (weather-controlled comparison):** {label_for(late)} vs "
+            f"{label_for(hot_dry)} (both hot and dry) returned "
+            f"{'matching' if same_dry else 'different'} picks; vs {label_for(hot_rain)} "
+            f"(hot and rainy) picks {'match' if same_rain else 'differ'}. "
+            "This isolates rain rather than time of day. The wardrobe has no sunglasses, "
+            "the only accessory with a time rule."
+        )
+
+    # Errand/grocery context.
+    errand_slugs = [slug for slug, (_, s, r) in by_slug.items()
+                    if r["event"].get("occasion") == "errands" or
+                    any(k in str(r["event"].get("type", "")).lower()
+                        for k in ("grocery", "shopping", "errand", "market"))]
+    for slug in errand_slugs:
+        _, _, res = by_slug[slug]
+        acc_count = sum(len(c.get("acc", [])) for c in res["chosen"])
+        contrib_keys = []
+        for c in res["chosen"]:
+            for key in (c.get("contributions") or {}):
+                if key in ("movement", "walking footwear", "heat comfort", "rain exposure") and key not in contrib_keys:
+                    contrib_keys.append(key)
+        detail = f", accessories returned: {acc_count}"
+        if contrib_keys:
+            detail += f", scored contributions include {', '.join(contrib_keys)}"
+        lines.append(
+            f"- **Errand context:** {label_for(slug)} uses occasion `errands`; "
+            f"returned {len(res['chosen'])} pick(s){detail}."
+        )
+
+    # Cold-weather layering.
+    cold = "wedding-semi-formal-cold-dry"
+    if cold in by_slug:
+        _, _, res = by_slug[cold]
+        with_outer = sum(1 for c in res["chosen"] if c.get("outer"))
+        breathable_notes = sum(1 for note in res["notes"].values()
+                               if "breathable" in str(note.get("reasoning", "")).lower())
+        lines.append(
+            f"- **Cold-weather scoring:** {label_for(cold)} includes an outer layer in "
+            f"{with_outer} of {len(res['chosen'])} pick(s) and scores cold comfort; "
+            f"reasoning notes mentioning breathable: {breathable_notes}."
+        )
+
+    lines.append("")
     return lines
 
 
@@ -332,6 +447,40 @@ def render_item_numbering(wardrobe):
     return lines
 
 
+def summary_row(index, scenario, res, image_prefix):
+    pick_parts = []
+    for c in res["chosen"]:
+        ids = [i["id"] for i in c["core"] + c.get("outer", []) + c["acc"]]
+        thumbs = " ".join(
+            f'<img src="{image_prefix}/item_{item_id:03d}.jpg" width="56" alt="item {item_id}">'
+            for item_id in ids
+        )
+        contributions = format_contributions(c.get("contributions") or {})
+        pick_parts.append(
+            f"<strong>{escape_cell(make_name(c))}</strong> "
+            f"[{','.join(str(x) for x in ids)}] (rule {c['rule']:.2f})"
+            + (f"<br><small>{escape_cell(contributions)}</small>" if contributions else "")
+            + f"<br>{thumbs}"
+        )
+    tops = "<br><br>".join(pick_parts) or "—"
+    if res["chosen"]:
+        has_fav = any(
+            any(i.get("category") == "dress" or "skirt" in i.get("type", "").lower()
+                for i in c["core"])
+            for c in res["chosen"]
+        )
+        fav = "yes" if has_fav else "no"
+    else:
+        fav = "—"
+    validation = ("—" if not res["chosen"]
+                  else ("limited checks passed" if not res["problems"]
+                        else f"{len(res['problems'])} limited-check issue(s)"))
+    return (
+        f"| {index} | {escape_cell(scenario['title'])} | {escape_cell(weather_label(res['weather']))} | "
+        f"{res.get('valid_count', '?')} | {len(res['pool'])} | {escape_cell(tops)} | {fav} | {validation} |"
+    )
+
+
 def main():
     out_path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "docs" / "scenario-report.md"
     wardrobe = JsonWardrobeRepository(WARDROBE_FILE).load()
@@ -351,42 +500,20 @@ def main():
         "Rules mode only — deterministic, no LLM server required. Weather is set manually per scenario.",
         "",
         "Each scenario uses the user's profile (height 150 cm, rectangle shape) and the event settings above.",
-        "Scores are rule scores; validation runs `check_outfit()` after recommendations.",
-        "Item numbers are shown in brackets with every outfit; thumbnail images point to local "
-        "`data/final/` (local data, ignored by git).",
+        "Scores are rule points (not a calibrated measure of usefulness); every outfit lists its score "
+        "contributions (formality, heat/cold comfort, movement, footwear, rain exposure, etc.).",
+        "The candidate shortlist is a capped set of valid candidates within 0.8 rule points of the best one, "
+        f"not every valid outfit (max {TOP_K}).",
+        f"Validation scope: {VALIDATION_SCOPE}. Item numbers are shown in brackets with every outfit; "
+        "thumbnail images point to local `data/final/` (local data, ignored by git).",
         "",
         "## Summary",
         "",
-        "| # | Scenario | Weather | Pool | Top picks | Dress/Skirt pick? | Validation |",
-        "|---:|---|---|---:|---|---|---|",
+        "| # | Scenario | Weather | Valid | Shortlist | Top picks (rule score + contributions) | Dress/Skirt pick? | Limited validation |",
+        "|---:|---|---|---:|---:|---|---|---|",
     ]
     for idx, (scenario, res) in enumerate(results, 1):
-        pick_parts = []
-        for c in res["chosen"]:
-            ids = [i["id"] for i in c["core"] + c["acc"]]
-            thumbs = " ".join(
-                f'<img src="{image_prefix}/item_{item_id:03d}.jpg" width="56" alt="item {item_id}">'
-                for item_id in ids
-            )
-            pick_parts.append(
-                f"<strong>{escape_cell(make_name(c))}</strong> "
-                f"[{','.join(str(x) for x in ids)}] ({c['rule']:.2f})<br>{thumbs}"
-            )
-        tops = "<br><br>".join(pick_parts) or "—"
-        if res["chosen"]:
-            has_fav = any(
-                any(i.get("category") == "dress" or "skirt" in i.get("type", "").lower()
-                    for i in c["core"])
-                for c in res["chosen"]
-            )
-            fav = "yes" if has_fav else "no"
-        else:
-            fav = "—"
-        validation = "—" if not res["chosen"] else ("OK" if not res["problems"] else f"{len(res['problems'])} issue(s)")
-        lines.append(
-            f"| {idx} | {escape_cell(scenario['title'])} | {escape_cell(weather_label(res['weather']))} | "
-            f"{len(res['pool'])} | {escape_cell(tops)} | {fav} | {validation} |"
-        )
+        lines.append(summary_row(idx, scenario, res, image_prefix))
     lines.append("")
     lines.extend(render_observations(results))
     lines.append("")

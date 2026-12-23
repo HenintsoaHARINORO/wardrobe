@@ -1,4 +1,4 @@
-"""Pure hard rules and rule scoring."""
+"""Pure hard rules and explainable rule scoring."""
 
 from .colours import NEUTRALS
 from .models import is_dress
@@ -6,7 +6,10 @@ from .occasion import (
     avoided_color_penalty,
     color_reason,
     effective_event,
+    is_errand_event,
+    is_water_resistant,
     prefer_bonus,
+    rain_risk,
     shoe_weather_reason,
 )
 
@@ -14,6 +17,7 @@ HEAVY = {"wool", "wool blend", "fleece", "velvet", "tweed"}
 BREATHABLE = {"cotton", "linen", "silk", "viscose", "rayon", "canvas"}
 BREATHE_NOTE = {"cotton": "breathable", "linen": "very breathable", "silk": "light",
                 "canvas": "breathable", "denim": "warm", "leather": "not breathable"}
+WARM_FABRICS = HEAVY | {"denim"}
 
 
 def item_reason(it, hot, cold, dislikes, ev=None, rainy=False):
@@ -49,45 +53,204 @@ def combo_reason(core, ev, rainy):
         return f"shoes too casual ({shoes['type']}, formality {shoes['formality']})"
     if any(i["formality"] < need - 1 for i in core[:-1]):
         return "dress too casual" if is_dress(core) else "top or bottom too casual"
-    if rainy:
-        from .occasion import is_water_resistant
-        if not is_water_resistant(shoes):
-            if shoes.get("closed") is False:
-                return "open shoes (not water-resistant) with rain likely"
-            return f"shoes not water-resistant ({shoes.get('type')}) with rain likely"
+    if rainy and not is_water_resistant(shoes):
+        if shoes.get("closed") is False:
+            return "open shoes (not water-resistant) with rain likely"
+        return f"shoes not water-resistant ({shoes.get('type')}) with rain likely"
     return None
 
 
-def rule_score(core, ev, hot, profile):
+def weather_context(weather, ev=None):
+    """Normalise weather and event exposure into explicit scoring inputs.
+
+    Missing weather is tagged as an assumption (25C feels-like, 0% rain) so
+    callers can disclose that ranking is not weather-informed.
+    """
+    provided = weather is not None
+    w = weather or {}
+    feels = w.get("feels_like_c_max")
+    feels_assumed = feels is None
+    feels = 25.0 if feels is None else float(feels)
+    temp_range = w.get("temp_c_range") or [feels, feels]
+    tmax = temp_range[-1] if temp_range else feels
+    rain_pct = w.get("rain_probability_pct_max") or 0
+    risk, exposure_label = rain_risk(w, ev or {})
+    hot = feels >= 28
+    warm = feels >= 26
+    cold = tmax < 18 or feels < 18
+    level = "hot" if hot else "warm" if warm else "cold" if cold else "mild"
+    return {
+        "provided": provided,
+        "assumed": not provided or feels_assumed,
+        "feels": feels,
+        "temp_range": temp_range,
+        "rain_pct": rain_pct,
+        "rain_risk": risk,
+        "exposure": exposure_label,
+        "hot": hot,
+        "warm": warm,
+        "cold": cold,
+        "rainy": risk >= 0.5,
+        "heat_level": level,
+    }
+
+
+def _add(breakdown, name, value):
+    value = round(float(value), 2)
+    if abs(value) >= 0.005:
+        breakdown[name] = round(breakdown.get(name, 0.0) + value, 2)
+
+
+def outer_layer_score(outer, ev):
+    """How much cold-weather comfort an outerwear layer contributes."""
+    if not outer:
+        return 0.0
     ev = effective_event(ev)
+    score = 0.8
+    fabric = outer.get("fabric", "").lower()
+    if fabric in HEAVY:
+        score += 0.3
+    elif fabric in BREATHABLE:
+        score += 0.1
+    # Prefer outerwear close to the event's formality target, not the most casual.
+    formality = outer.get("formality", 3)
+    score -= 0.15 * abs(formality - (ev["min_formality"] + 0.7))
+    return score
+
+
+def outer_choice_key(outer, ev):
+    """Deterministic preference order for choosing one outer layer."""
+    ev = effective_event(ev)
+    target = ev["min_formality"] + 0.7
+    formality_gap = abs(outer.get("formality", 3) - target)
+    return (-round(formality_gap, 4), round(outer_layer_score(outer, ev), 4), -outer.get("id", 0))
+
+
+def score_outfit(core, ev, weather, profile, outer=None):
+    """Return (rule score, component breakdown) for one outfit.
+
+    The total is only comparable between outfits in the same event/weather
+    context; the breakdown shows which contributions produced it.
+    """
+    ev = effective_event(ev)
+    ctx = weather_context(weather, ev)
+    profile = profile or {}
+    breakdown = {}
+
+    # Formality near the event's dress code (not over- or under-dressed).
     avg = sum(i["formality"] for i in core) / len(core)
-    s = -abs(avg - (ev["min_formality"] + 0.7))           # near the dress code, not overdressed
-    if hot:
-        breathable = sum(i.get("fabric", "").lower() in BREATHABLE for i in core)
-        # A breathable dress covers the body like a top + bottom together
-        if is_dress(core) and core[0].get("fabric", "").lower() in BREATHABLE:
-            breathable += 1
-        s += 0.5 * breathable
-        if any(i.get("sleeve_length") == "long" for i in core[:-1]):
-            s -= 0.3
-    if sum(i["color"].lower() not in NEUTRALS for i in core) <= 1:
-        s += 1.0                                            # simple colour harmony
-    likes = [l.lower() for l in profile.get("likes", [])]
+    _add(breakdown, "formality", -abs(avg - (ev["min_formality"] + 0.7)))
+
+    # Simple colour harmony.
+    non_neutrals = sum(i["color"].lower() not in NEUTRALS for i in core)
+    if non_neutrals <= 1:
+        _add(breakdown, "colour harmony", 1.0)
+
+    likes = [like.lower() for like in profile.get("likes", [])]
     blob = " ".join(" ".join(str(v).lower() for v in i.values()) for i in core)
-    s += 0.7 * sum(l in blob for l in likes)
+    _add(breakdown, "likes", 0.7 * sum(like in blob for like in likes))
+
     main_bottom = core[0] if is_dress(core) else core[1]
     if ev["min_formality"] >= 3 and main_bottom.get("fabric", "").lower() == "denim":
-        s -= 0.8
+        _add(breakdown, "fabric formality", -0.8)
+
     if profile.get("height_cm", 170) < 160:
         if is_dress(core):
             if core[0].get("length") in ("ankle", "midi"):
-                s += 0.4
+                _add(breakdown, "height line", 0.4)
         else:
             bottom = core[1]
             if bottom.get("rise") == "high":
-                s += 0.4
+                _add(breakdown, "height line", 0.4)
             if bottom.get("length") in ("ankle", "midi"):
-                s += 0.2
-    s -= avoided_color_penalty(core, ev)
-    s += prefer_bonus(core, ev)
-    return s
+                _add(breakdown, "height line", 0.2)
+
+    _add(breakdown, "avoided colours", -avoided_color_penalty(core, ev))
+    _add(breakdown, "preferred categories", prefer_bonus(core, ev))
+
+    garments = list(core[:-1])
+
+    # Heat comfort: breathable layers help; heavy items are already hard-filtered.
+    if ctx["heat_level"] in ("hot", "warm"):
+        breathable = sum(i.get("fabric", "").lower() in BREATHABLE for i in garments)
+        if is_dress(core) and core[0].get("fabric", "").lower() in BREATHABLE:
+            breathable += 1
+        if ctx["heat_level"] == "hot":
+            _add(breakdown, "heat comfort", 0.5 * breathable)
+            if any(i.get("sleeve_length") == "long" for i in garments):
+                _add(breakdown, "heat comfort", -0.3)
+        else:
+            _add(breakdown, "heat comfort", 0.25 * breathable)
+            if any(i.get("sleeve_length") == "long" for i in garments):
+                _add(breakdown, "heat comfort", -0.15)
+
+    # Cold comfort: warm fabrics/sleeves, coverage, and an outer layer.
+    if ctx["cold"]:
+        cold_score = 0.0
+        for it in garments:
+            fabric = it.get("fabric", "").lower()
+            if fabric in HEAVY:
+                cold_score += 0.4
+            elif fabric in WARM_FABRICS:
+                cold_score += 0.2
+            sleeve = it.get("sleeve_length")
+            if sleeve == "long":
+                cold_score += 0.2
+            elif sleeve in ("short", "sleeveless"):
+                cold_score -= 0.2
+            if it.get("length") in ("short", "mini"):
+                cold_score -= 0.3
+        if outer:
+            cold_score += outer_layer_score(outer, ev)
+        else:
+            cold_score -= 0.5
+        _add(breakdown, "cold comfort", cold_score)
+
+    # Graded rain exposure: probability x time/outdoor exposure.
+    risk = ctx["rain_risk"]
+    if risk > 0.03 and not is_water_resistant(core[-1]):
+        _add(breakdown, "rain exposure", -min(1.2, 2.0 * risk))
+
+    # Errand context: movement ease and footwear derived from item data,
+    # never from a blanket "skirt is impractical" or "sneakers are comfortable".
+    if is_errand_event(ev):
+        movement = 0.0
+        for it in garments:
+            fit = it.get("fit", "").lower()
+            if fit == "relaxed":
+                movement += 0.25
+            elif fit == "regular":
+                movement += 0.1
+            elif fit in ("slim", "fitted", "skinny"):
+                movement -= 0.15
+        _add(breakdown, "movement", movement)
+
+        shoe = core[-1]
+        footwear = 0.0
+        closed = shoe.get("closed")
+        if closed is True:
+            footwear += 0.15
+        elif closed is False:
+            footwear -= 0.2
+        heel = str(shoe.get("heel_height", "")).lower()
+        if heel in ("flat", "low"):
+            footwear += 0.2
+        elif heel in ("high", "stiletto", "platform"):
+            footwear -= 0.5
+        _add(breakdown, "walking footwear", footwear)
+
+    total = round(sum(breakdown.values()), 2)
+    return total, breakdown
+
+
+def format_contributions(contributions):
+    """Human-readable score breakdown such as 'heat comfort +1.00, formality +0.30'."""
+    return ", ".join(f"{name} {value:+.2f}" for name, value in contributions.items())
+
+
+def rule_score(core, ev, hot, profile, outer=None):
+    """Backwards-compatible score wrapper used by tests/tools."""
+    weather = ({"feels_like_c_max": 30, "temp_c_range": [25, 25],
+                "rain_probability_pct_max": 0} if hot else None)
+    total, _ = score_outfit(core, ev, weather, profile, outer=outer)
+    return total

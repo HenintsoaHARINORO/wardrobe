@@ -14,17 +14,25 @@ from ..domain.models import (
     make_name,
     outfit_key,
 )
-from ..domain.occasion import effective_event, is_water_resistant, shoe_weather_reason
+from ..domain.occasion import (
+    effective_event,
+    is_errand_event,
+    is_water_resistant,
+)
 from ..domain.rules import (
     BREATHE_NOTE,
+    BREATHABLE,
     combo_reason,
+    format_contributions,
     item_reason,
-    rule_score,
+    outer_choice_key,
+    score_outfit,
+    weather_context,
 )
 from ..domain.selection import DIVERSITY_PENALTY, pick_accessories, pick_diverse
 from ..domain.colours import family
 
-TOP_K = 8               # max candidates kept in the pool (and sent to the LLM)
+TOP_K = 24              # max candidates kept in the pool (and sent to the LLM)
 POOL_WINDOW = 0.8       # keep candidates within this rule score of the best one
 LLM_WEIGHT = 0.6        # final = rule + LLM_WEIGHT * (style - 3)
 
@@ -87,17 +95,26 @@ class RecommendationService:
         return None
 
     # ------------------------------------------------------------ candidate pool
-    def build_pool(self, weather):
+    def _choose_outer(self, ev, weather, outer_pool):
+        ctx = weather_context(weather, ev)
+        if not ctx["cold"] or not outer_pool:
+            return []
+        best = max(outer_pool, key=lambda o: outer_choice_key(o, ev))
+        return [best]
+
+    def valid_candidates(self, weather):
+        """All valid outfit candidates (sorted by rule score, untruncated)."""
         ev = effective_event(self.event)
-        w = weather or {}
-        feels = w.get("feels_like_c_max", 25)
-        tmax = (w.get("temp_c_range") or [20, 25])[1]
-        rain = w.get("rain_probability_pct_max") or 0
-        hot, cold, rainy = feels >= 28, tmax < 18, rain >= 50
+        ctx = weather_context(weather, ev)
+        hot, cold, rainy = ctx["hot"], ctx["cold"], ctx["rainy"]
         dislikes = self.profile.get("dislikes", [])
         pools = {c: [i for i in self.wardrobe if i["category"] == c
                      and item_reason(i, hot, cold, dislikes, ev=ev, rainy=rainy) is None]
                  for c in ("top", "bottom", "shoes", "dress")}
+        outer_pool = [i for i in self.wardrobe
+                      if i["category"] == "outerwear"
+                      and i.get("formality", 3) >= ev["min_formality"]
+                      and item_reason(i, hot, cold, dislikes, ev=ev, rainy=rainy) is None]
         cands = []
         combos = itertools.chain(
             ([t, b, s] for t, b, s in itertools.product(pools["top"], pools["bottom"], pools["shoes"])),
@@ -105,70 +122,112 @@ class RecommendationService:
         )
         for core in combos:
             if combo_reason(core, ev, rainy) is None:
-                sc = rule_score(core, ev, hot, self.profile)
+                outer = self._choose_outer(ev, weather, outer_pool)
+                sc, breakdown = score_outfit(core, ev, weather, self.profile,
+                                             outer=outer[0] if outer else None)
                 shoes = core[-1]
                 variant = sum(i["id"] for i in core)
                 cands.append({"core": core,
+                              "outer": outer,
                               "acc": pick_accessories(shoes, ev, weather, hot, self.wardrobe, variant=variant),
-                              "rule": sc, "score": sc, "style": None, "style_reason": ""})
+                              "rule": sc, "score": sc, "style": None, "style_reason": "",
+                              "contributions": breakdown})
         cands.sort(key=lambda c: c["rule"], reverse=True)
+        return cands
+
+    def build_pool(self, weather):
+        cands = self.valid_candidates(weather)
         if cands:
             best = cands[0]["rule"]
             cands = [c for c in cands if c["rule"] >= best - POOL_WINDOW][:TOP_K]
         return cands
 
     def diagnose_empty_pool(self, weather):
-        """Explain which wardrobe categories make an outfit impossible."""
+        """Explain which wardrobe categories/formality levels make an outfit impossible."""
         ev = effective_event(self.event)
-        w = weather or {}
-        feels = w.get("feels_like_c_max", 25)
-        tmax = (w.get("temp_c_range") or [20, 25])[1]
-        rain = w.get("rain_probability_pct_max") or 0
-        hot, cold, rainy = feels >= 28, tmax < 18, rain >= 50
+        ctx = weather_context(weather, ev)
+        hot, cold, rainy = ctx["hot"], ctx["cold"], ctx["rainy"]
         dislikes = self.profile.get("dislikes", [])
+        need = ev["min_formality"]
 
         def eligible(cat):
             return [i for i in self.wardrobe if i["category"] == cat
                     and item_reason(i, hot, cold, dislikes, ev=ev, rainy=rainy) is None]
 
-        tops, bottoms, dresses, shoes = eligible("top"), eligible("bottom"), eligible("dress"), eligible("shoes")
+        def names(items):
+            return ", ".join(f"{i.get('type')} (formality {i.get('formality', 3)})" for i in items)
+
+        tops, bottoms, dresses, shoes = (eligible("top"), eligible("bottom"),
+                                         eligible("dress"), eligible("shoes"))
         problems = []
-        shoes_after_combo = [s for s in shoes if combo_reason([s], ev, rainy) is None]
+
         if not shoes:
             if rainy:
-                problems.append("No shoes passing formality + rain (water-resistant) rules.")
+                problems.append(
+                    f"No shoes pass the formality + rain rules: effective rain risk "
+                    f"{ctx['rain_risk']:.2f} on {ctx['exposure']} requires water-resistant shoes.")
+            elif hot:
+                problems.append("No shoes pass the weather rules in heat (heavy shoe fabrics are filtered).")
             else:
                 problems.append("No shoes passing formality + weather rules.")
-        elif not shoes_after_combo:
-            problems.append("All shoes fail the dress-code or rain rules.")
+            shoes_ok = []
+        else:
+            shoes_ok = [s for s in shoes if s.get("formality", 3) >= need]
+            if not shoes_ok:
+                problems.append(
+                    f"All weather-eligible shoes are too casual for {ev['dress_code']} "
+                    f"(need formality {need}): {names(shoes)}.")
+
+        garments = {"top": tops, "bottom": bottoms, "dress": dresses}
+        plural = {"top": "tops", "bottom": "bottoms", "dress": "dresses"}
+        formal = {}
+        for cat, pool in garments.items():
+            formal[cat] = [i for i in pool if i.get("formality", 3) >= need - 1]
+            if pool and not formal[cat]:
+                problems.append(
+                    f"All {plural[cat]} passing weather are too casual for {ev['dress_code']} "
+                    f"(need formality {need - 1}+): {names(pool)}.")
+
         if not tops and not bottoms and not dresses:
-            problems.append("No suitable dress or top/bottom for this dress code and weather.")
-        elif not dresses and not (tops and bottoms):
-            if dresses:
-                problems.append("No suitable top/bottom pairing; only dresses are available.")
-            else:
-                problems.append("No suitable dress or top/bottom combination.")
-        if dresses and shoes and not shoes_after_combo:
-            problems.append("You own dresses but no shoes suitable for this weather and dress code.")
+            problems.append("No suitable top, bottom or dress passes the weather, colour or dislike rules.")
+        elif not formal["dress"] and not (formal["top"] and formal["bottom"]):
+            if not problems:
+                if dresses and not formal["dress"]:
+                    problems.append(f"Dresses exist but none meet the formality requirement: {names(dresses)}.")
+                if not (formal["top"] and formal["bottom"]):
+                    missing = [c for c in ("top", "bottom") if not formal[c]]
+                    problems.append(
+                        f"No suitable top/bottom pairing for {ev['dress_code']}: missing formal {' and '.join(missing)}.")
+        if not problems and not formal["dress"] and not (formal["top"] and formal["bottom"]):
+            problems.append("No suitable dress or top/bottom combination.")
+
+        # All categories can look eligible individually yet fail the combo average.
+        if not problems and shoes_ok:
+            combos = itertools.chain(
+                ([t, b, s] for t, b, s in itertools.product(formal["top"], formal["bottom"], shoes_ok)),
+                ([d, s] for d, s in itertools.product(formal["dress"], shoes_ok)),
+            )
+            if not any(combo_reason(core, ev, rainy) is None for core in combos):
+                problems.append(
+                    f"No combination reaches the {ev['dress_code']} formality average "
+                    f"(need {need}; shoes, top/bottom or dress are too casual together).")
         if not problems:
             problems.append("No outfit satisfies the rules. Lower min_formality or add items.")
         return " ".join(problems)
 
     def trace_rules(self, weather):
         ev = effective_event(self.event)
-        w = weather or {}
-        feels = w.get("feels_like_c_max", 25)
-        tmax = (w.get("temp_c_range") or [20, 25])[1]
-        rainy = (w.get("rain_probability_pct_max") or 0) >= 50
-        hot, cold = feels >= 28, tmax < 18
+        ctx = weather_context(weather, ev)
+        hot, cold, rainy = ctx["hot"], ctx["cold"], ctx["rainy"]
         print("\n=== ITEM FILTER ===")
-        pools = {"top": [], "bottom": [], "shoes": [], "dress": []}
+        pools = {"top": [], "bottom": [], "shoes": [], "dress": [], "outerwear": []}
         for it in self.wardrobe:
             if it["category"] in pools:
                 r = item_reason(it, hot, cold, self.profile.get("dislikes", []), ev=ev, rainy=rainy)
-                print(f"  [{it['id']:>2}] {it['category']:<7} {it['type']:<18} {'OK' if not r else 'REJECTED: ' + r}")
+                print(f"  [{it['id']:>2}] {it['category']:<9} {it['type']:<18} {'OK' if not r else 'REJECTED: ' + r}")
                 if not r:
                     pools[it["category"]].append(it)
+        outer_pool = [o for o in pools["outerwear"] if o.get("formality", 3) >= ev["min_formality"]]
         print("\n=== COMBO FILTER ===")
         combos = itertools.chain(
             ([t, b, s] for t, b, s in itertools.product(pools["top"], pools["bottom"], pools["shoes"])),
@@ -176,14 +235,20 @@ class RecommendationService:
         )
         for core in combos:
             r = combo_reason(core, ev, rainy)
-            sc = f"OK, rule score {rule_score(core, ev, hot, self.profile):.1f}" if not r else f"REJECTED: {r}"
-            names = " + ".join(i["type"] for i in core)
-            print(f"  {names}: {sc}")
+            if not r:
+                outer = self._choose_outer(ev, weather, outer_pool)
+                sc, breakdown = score_outfit(core, ev, weather, self.profile,
+                                             outer=outer[0] if outer else None)
+                sc_text = f"OK, rule score {sc:.2f} [{format_contributions(breakdown)}]"
+            else:
+                sc_text = f"REJECTED: {r}"
+            names_text = " + ".join(i["type"] for i in core)
+            print(f"  {names_text}: {sc_text}")
 
     # ------------------------------------------------------------ aesthetic score
     def style_score(self, c):
         """(score 1-5 or None, reason). One call per outfit at temperature 0, cached on disk."""
-        items = [describe(x) for x in c["core"] + c["acc"]]
+        items = [describe(x) for x in c["core"] + c.get("outer", []) + c["acc"]]
         key = hashlib.md5((self.llm.model + json.dumps(items, sort_keys=True)).encode()).hexdigest()
         hit = self.aesthetic_cache.get(key)
         if hit is not None:
@@ -206,18 +271,23 @@ class RecommendationService:
             s, why = self.style_score(c)
             d = dict(c)
             d["style"], d["style_reason"] = s, why
-            d["score"] = c["rule"] + LLM_WEIGHT * ((s if s is not None else 3) - 3)
+            style_delta = LLM_WEIGHT * ((s if s is not None else 3) - 3)
+            d["score"] = c["rule"] + style_delta
+            contributions = dict(c.get("contributions", {}))
+            if s is not None:
+                contributions["style"] = round(style_delta, 2)
+            d["contributions"] = contributions
             out.append(d)
         return sorted(out, key=lambda c: c["score"], reverse=True)
 
     # ------------------------------------------------------------ explanations
     def facts(self, c, weather):
         ev = effective_event(self.event)
+        ctx = weather_context(weather, ev)
         w = weather or {}
-        feels = w.get("feels_like_c_max", 25)
-        rain = w.get("rain_probability_pct_max") or 0
         hum = w.get("humidity_pct_avg")
         core = c["core"]
+        outer = c.get("outer", [])
         dress_outfit = is_dress(core)
         if dress_outfit:
             dress, shoes = core
@@ -229,18 +299,48 @@ class RecommendationService:
         f, tips, missing = [], [], []
         f.append(f"dress code met: {ev['dress_code']}, formality {ev['min_formality']}+ on every core piece")
         f.append(f"event: {ev['type']}, {ev['indoor_outdoor']}, {ev['duration_hours']} hours")
-        f.append(f"weather: feels like {feels}C" + (f", humidity {hum}%" if hum else ""))
+        if not ctx["provided"]:
+            f.append("weather not provided: assumed mild/dry defaults (25C feels-like, 0% rain); "
+                     "heat, rain and layering were not scored")
+        else:
+            weather_line = f"weather: feels like {ctx['feels']:g}C"
+            if hum:
+                weather_line += f", humidity {hum}%"
+            weather_line += (f"; rain {ctx['rain_pct']}% on {ctx['exposure']} exposure "
+                             f"= effective risk {ctx['rain_risk']:.2f}")
+            f.append(weather_line)
         for it in garments:
             fab = it.get("fabric", "").lower()
-            f.append(f"{it['type']}: {fab}, {BREATHE_NOTE.get(fab, 'unknown breathability')}")
+            if ctx["cold"]:
+                f.append(f"{it['type']}: {fab}")
+            elif ctx["heat_level"] in ("hot", "warm"):
+                f.append(f"{it['type']}: {fab}, {BREATHE_NOTE.get(fab, 'breathability not tagged')}")
+            else:
+                f.append(f"{it['type']}: {fab}")
+        for layer in outer:
+            f.append(f"{layer['type']}: {layer.get('fabric', '')} outer layer for cold weather")
+        if ctx["cold"] and not outer:
+            f.append("no warm outer layer selected")
         f.append(f"{shoes['type']}: {shoes.get('fabric', '')}, " +
                  ("water-resistant shoes" if is_water_resistant(shoes) else "not water-resistant shoes"))
         main_garment = core[0] if dress_outfit else top
-        if main_garment.get("sleeve_length") == "long" and feels >= 28:
+        if main_garment.get("sleeve_length") == "long" and ctx["hot"]:
             tips.append("long sleeves may feel warm outdoors" if dress_outfit else "roll the sleeves up outdoors")
-        if rain >= 50:
-            tips.append(f"{rain}% rain chance: bring an umbrella")
+        if ctx["cold"]:
+            if outer:
+                tips.append("keep the outer layer on outdoors")
+            else:
+                missing.append("warm outer layer")
+        if ctx["rain_risk"] >= 0.35:
+            tips.append(f"{ctx['rain_pct']}% rain chance with {ctx['exposure']} exposure "
+                        f"(effective risk {ctx['rain_risk']:.0%}): bring an umbrella")
             missing.append("umbrella")
+        elif ctx["rain_risk"] > 0.03 and not is_water_resistant(shoes):
+            tips.append(f"{ctx['rain_pct']}% rain chance with {ctx['exposure']} exposure: "
+                        "non-water-resistant shoes are penalized, not rejected")
+        if is_errand_event(ev):
+            f.append(f"errand context: walking {ev.get('duration_hours', '')}h; movement ease from garment fit, "
+                     "walking footwear from shoe closure and heel height")
         bag = next((a for a in c["acc"] if kind(a) == "bag"), None)
         if bag and family(bag["color"]) != family(shoes["color"]):
             missing.append(f"{shoes['color']} bag to match the shoes")
@@ -259,25 +359,41 @@ class RecommendationService:
 
     def template_text(self, c, weather):
         fx = self.facts(c, weather)
+        ev = effective_event(self.event)
+        ctx = weather_context(weather, ev)
         core = c["core"]
-        garments = core[:-1]
-        feels = (weather or {}).get("feels_like_c_max")
-        parts = [_cap(f"{self.event['dress_code']} for a {self.event['type']}")]
-        if feels is not None:
-            warm = [i for i in garments if BREATHE_NOTE.get(i.get("fabric", "").lower()) == "warm"]
-            if warm:
-                t = warm[0]["type"]
-                parts.append(_cap(f"the {t} {'are' if t.endswith('s') else 'is'} the warmest piece at {feels}C feels-like"))
-            elif is_dress(core):
-                fd = core[0].get("fabric", "fabric")
-                parts.append(_cap(f"{fd} {core[0]['type']} stays breathable at {feels}C feels-like"))
+        outer = c.get("outer", [])
+        parts = [_cap(f"{ev['dress_code']} for {ev['type']}")]
+        if not ctx["provided"]:
+            parts.append(_cap("Weather was not provided, so ranking uses assumed mild/dry defaults "
+                              "(25C feels-like, 0% rain) and is not weather-informed"))
+        else:
+            feels = ctx["feels"]
+            if ctx["cold"]:
+                if outer:
+                    parts.append(_cap(f"the outer layer adds warmth at {feels:g}C feels-like"))
+                else:
+                    parts.append(_cap(f"no warm outer layer at {feels:g}C feels-like"))
+            elif ctx["heat_level"] in ("hot", "warm"):
+                breathable = [i for i in core[:-1] if i.get("fabric", "").lower() in BREATHABLE]
+                if breathable:
+                    parts.append(_cap(f"breathable core layers suit {feels:g}C feels-like"))
+                else:
+                    parts.append(_cap(f"no breathable-tagged core fabric at {feels:g}C feels-like"))
             else:
-                top, bottom, _ = core
-                ft, fb = top.get("fabric", "fabric"), bottom.get("fabric", "fabric")
-                mix = f"{ft} top and bottom" if ft == fb else f"{ft} top and {fb} bottom"
-                parts.append(_cap(f"{mix} stay breathable at {feels}C feels-like"))
+                parts.append(_cap(f"mild conditions at {feels:g}C feels-like"))
+            if ctx["rain_risk"] > 0.03 and not is_water_resistant(core[-1]):
+                parts.append(_cap(
+                    f"{ctx['rain_pct']}% rain with {ctx['exposure']} exposure gives "
+                    f"{ctx['rain_risk']:.0%} effective risk, penalizing non-water-resistant shoes"))
+            if is_errand_event(ev):
+                parts.append(_cap("Errands score movement ease from garment fit and walking footwear "
+                                  "from closure and heel height"))
         parts += [_cap(t) for t in fx["tips"]]
         parts += [_cap(f) for f in fx["facts"] if any(k in f for k in ("lengthens", "defines", "unbroken", "leg line"))]
+        contributions = c.get("contributions") or {}
+        if contributions:
+            parts.append(_cap(f"score contributions: {format_contributions(contributions)}"))
         return " ".join(parts)
 
     def stray_items(self, text, outfit_items):
@@ -300,9 +416,10 @@ class RecommendationService:
         for i, c in enumerate(chosen):
             fx = self.facts(c, weather)
             n = {"name": make_name(c), "reasoning": self.template_text(c, weather),
-                 "missing_pieces": fx["missing"], "flags": []}
+                 "missing_pieces": fx["missing"], "flags": [],
+                 "contributions": c.get("contributions", {})}
             if use_llm:
-                items = c["core"] + c["acc"]
+                items = c["core"] + c.get("outer", []) + c["acc"]
                 user = (f"OUTFIT:\n{json.dumps([describe(x) for x in items])}\n\n"
                         f"FACTS:\n{json.dumps(fx['facts'])}\n\nTIPS:\n{json.dumps(fx['tips'])}")
                 data = self.chat_json(TEXT_SYSTEM, user, max_tokens=400, temperature=0.2)
@@ -321,7 +438,7 @@ class RecommendationService:
         by_id = {i["id"]: i for i in self.wardrobe}
         problems_by_index = {}
         for idx, c in enumerate(chosen):
-            ids = [i["id"] for i in c["core"] + c["acc"]]
+            ids = [i["id"] for i in c["core"] + c.get("outer", []) + c["acc"]]
             reasoning = (notes.get(idx) or {}).get("reasoning", "")
             problems = check_outfit(
                 {"item_ids": ids, "reasoning": reasoning},

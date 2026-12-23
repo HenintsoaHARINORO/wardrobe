@@ -31,7 +31,7 @@ Look carefully at the isolated item on a white background.
 Reply with JSON only, no markdown, using exactly this schema:
 {
  "category": one of "top", "bottom", "dress", "shoes", "accessory", "outerwear",
- "type": short lowercase noun, e.g. "t-shirt", "blouse", "dress shirt", "trousers", "jeans", "shorts", "skirt", "slip dress", "wrap dress", "sneakers", "flat sandals", "slingback flats", "mary jane flats",
+ "type": short lowercase noun, e.g. "t-shirt", "blouse", "dress shirt", "trousers", "jeans", "shorts", "skirt", "slip dress", "wrap dress", "romper", "sneakers", "flat sandals", "slingback flats", "mary jane flats",
  "color": one lowercase color phrase, e.g. "white", "black", "beige", "brown", "navy", "light blue", "red", "green", "pink", "grey",
  "pattern": one of "solid", "striped", "printed", "floral", "plaid", "other",
  "fabric": one of "cotton", "linen", "silk", "viscose", "rayon", "canvas", "denim", "leather", "wool", "wool blend", "fleece", "velvet", "tweed", "polyester", "synthetic",
@@ -46,7 +46,7 @@ Reply with JSON only, no markdown, using exactly this schema:
  "closed": true or false (shoes only: false for sandals, open-toe or open-back shoes),
  "water_resistant": true or false (shoes only: true for rain-safe shoes/sneakers/leather boots, false for fabric or open shoes)
 }
-A one-piece garment with straps/sleeves and a skirt is category "dress"; a separate skirt is category "bottom" with type "skirt".
+A one-piece garment is category "dress" (including dresses, rompers and jumpsuits); a separate skirt is category "bottom" with type "skirt".
 Include only the optional fields that apply to the item's category. Do not add any extra text.
 """
 

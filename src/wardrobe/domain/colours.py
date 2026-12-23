@@ -34,15 +34,38 @@ def family(color):
     return "brown" if c in ("brown", "tan", "cognac", "camel") else c
 
 
+# Colour policy: a white/ivory avoidance also covers cream and off-white,
+# because those read as the same white family for dress-code restrictions.
+WHITE_FAMILY = frozenset({"white", "ivory", "cream", "offwhite"})
+
+
+def _colour_terms(color):
+    raw = str(color or "").lower().replace("-", " ").strip()
+    if not raw:
+        return set()
+    terms = set(tokens(raw))
+    terms.add(raw.replace(" ", ""))
+    return terms
+
+
+def _with_families(terms):
+    expanded = set(terms)
+    if terms & WHITE_FAMILY:
+        expanded |= WHITE_FAMILY
+    return expanded
+
+
 def color_matches(item_color, avoid_color):
-    """True if the item colour contains the avoided colour ('off-white' matches 'white')."""
-    item = str(item_color or "").lower()
-    avoid = str(avoid_color or "").lower()
+    """True if the item colour falls in the avoided colour family.
+
+    White and ivory avoidances include cream/off-white; other colours match on
+    exact token overlap ('beige and maroon' matches 'maroon').
+    """
+    item = _colour_terms(item_color)
+    avoid = _colour_terms(avoid_color)
     if not item or not avoid:
         return False
-    if avoid in item or item in avoid:
-        return True
-    return avoid in tokens(item)
+    return bool(_with_families(item) & _with_families(avoid))
 
 
 def belt_matches(belt_color, shoe_color):

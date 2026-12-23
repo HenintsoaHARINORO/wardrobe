@@ -1,7 +1,14 @@
-"""Validation and system prompt for the direct LLM stylist path."""
+"""Validation and system prompt for the direct LLM stylist path.
+
+check_outfit() is a limited post-recommendation sanity check, not a style or
+safety guarantee. VALIDATION_SCOPE is shown next to validation results.
+"""
 
 from ..domain.models import is_dress
 from ..domain.occasion import effective_event, is_water_resistant
+
+VALIDATION_SCOPE = ("outfit structure, dress-code formality, "
+                    "rain-safe shoes, reasoning item references")
 
 SYSTEM = (
     "You are a personal stylist. Use ONLY items from the wardrobe list, referenced by id. "

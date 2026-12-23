@@ -56,5 +56,7 @@ CLI boundary. Root-level scripts are thin wrappers kept for backwards-compatible
 ./wardrobe-mlx/bin/python scripts/scenario_report.py
 ```
 
-User-editable profile/event settings: `src/wardrobe/adapters/config.py`.
+User-editable profile/event settings: `src/wardrobe/adapters/config.py`. Event keys include
+`accessories` (`"any"`, `"minimal"` or `"none"`) and `occasion` (`"errands"` adds walking
+footwear/movement scoring to heat, rain-exposure and formality scoring).
 Data paths: `src/wardrobe/adapters/paths.py`, with files under `data/`.
