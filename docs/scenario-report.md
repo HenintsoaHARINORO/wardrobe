@@ -23,14 +23,15 @@ Validation scope: outfit structure, dress-code formality, rain-safe shoes, reaso
 | 9 | Job interview · formal · indoor | feels 25°C, rain 0%, range 22–27°C | 2 | 2 | <strong>Light Blue button-up shirt + black trousers</strong> [20,5,29,69] (rule 0.90)<br><small>formality -0.70, colour harmony +1.00, height line +0.60</small><br><img src="../data/final/item_020.jpg" width="56" alt="item 20"> <img src="../data/final/item_005.jpg" width="56" alt="item 5"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"><br><br><strong>Light Blue button-up shirt + navy dress trousers</strong> [20,24,29,69] (rule 0.90)<br><small>formality -0.70, colour harmony +1.00, height line +0.60</small><br><img src="../data/final/item_020.jpg" width="56" alt="item 20"> <img src="../data/final/item_024.jpg" width="56" alt="item 24"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> | no | limited checks passed |
 | 10 | Errands · casual · weather unknown | unknown (assumed mild/dry: 25°C feels, 0% rain) — not weather-informed | 2086 | 24 | <strong>Cream tunic t-shirt + white trousers</strong> [10,4,31] (rule 2.42)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, movement +0.50, walking footwear +0.35</small><br><img src="../data/final/item_010.jpg" width="56" alt="item 10"> <img src="../data/final/item_004.jpg" width="56" alt="item 4"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"><br><br><strong>Cream blouse + black joggers</strong> [13,8,31] (rule 2.42)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, movement +0.50, walking footwear +0.35</small><br><img src="../data/final/item_013.jpg" width="56" alt="item 13"> <img src="../data/final/item_008.jpg" width="56" alt="item 8"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"><br><br><strong>White blouse + light blue jeans</strong> [15,35,31] (rule 2.42)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, movement +0.50, walking footwear +0.35</small><br><img src="../data/final/item_015.jpg" width="56" alt="item 15"> <img src="../data/final/item_035.jpg" width="56" alt="item 35"> <img src="../data/final/item_031.jpg" width="56" alt="item 31"> | no | limited checks passed |
 | 11 | Church mass · semi-formal · Sunday morning | feels 31°C, rain 25%, range 27–32°C | 573 | 24 | <strong>Light Blue button-up shirt + white trousers</strong> [20,4,29,69] (rule 2.02)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.70, rain exposure -0.25</small><br><img src="../data/final/item_020.jpg" width="56" alt="item 20"> <img src="../data/final/item_004.jpg" width="56" alt="item 4"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"><br><br><strong>Pink slip dress</strong> [43,29,69] (rule 1.95)<br><small>formality -0.20, colour harmony +1.00, height line +0.40, heat comfort +1.00, rain exposure -0.25</small><br><img src="../data/final/item_043.jpg" width="56" alt="item 43"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"><br><br><strong>White blouse + black trousers</strong> [48,5,29,69] (rule 1.82)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.50, rain exposure -0.25</small><br><img src="../data/final/item_048.jpg" width="56" alt="item 48"> <img src="../data/final/item_005.jpg" width="56" alt="item 5"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> | yes | limited checks passed |
+| 12 | Night out · smart casual · evening | feels 26°C, rain 15%, range 23–28°C | 573 | 24 | <strong>Light Blue button-up shirt + white trousers</strong> [20,4,29,69,57] (rule 1.77)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.35, rain exposure -0.15</small><br><img src="../data/final/item_020.jpg" width="56" alt="item 20"> <img src="../data/final/item_004.jpg" width="56" alt="item 4"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>White blouse + black trousers</strong> [48,5,29,69,57] (rule 1.67)<br><small>formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.25, rain exposure -0.15</small><br><img src="../data/final/item_048.jpg" width="56" alt="item 48"> <img src="../data/final/item_005.jpg" width="56" alt="item 5"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"><br><br><strong>Pink slip dress</strong> [43,29,69,57] (rule 1.55)<br><small>formality -0.20, colour harmony +1.00, height line +0.40, heat comfort +0.50, rain exposure -0.15</small><br><img src="../data/final/item_043.jpg" width="56" alt="item 43"> <img src="../data/final/item_029.jpg" width="56" alt="item 29"> <img src="../data/final/item_069.jpg" width="56" alt="item 69"> <img src="../data/final/item_057.jpg" width="56" alt="item 57"> | yes | limited checks passed |
 
 ## Key findings
 
-- **11 scenarios tested:** 11 scenarios returned recommendations (32 outfit options total); 0 returned no outfit; 0 post-recommendation validation issue(s). Validation scope: outfit structure, dress-code formality, rain-safe shoes, reasoning item references.
+- **12 scenarios tested:** 12 scenarios returned recommendations (35 outfit options total); 0 returned no outfit; 0 post-recommendation validation issue(s). Validation scope: outfit structure, dress-code formality, rain-safe shoes, reasoning item references.
 - **No-outfit scenarios:** none.
-- **Dress/skirt appears in top picks:** Dinner date · smart casual · evening; Church mass · semi-formal · Sunday morning
+- **Dress/skirt appears in top picks:** Dinner date · smart casual · evening; Church mass · semi-formal · Sunday morning; Night out · smart casual · evening
 - **Weather effect:** scenario 3 (Office · smart casual · mild & dry) vs scenario 4 (Office · smart casual · rainy commute) compare the same smart-casual office day with dry indoor weather versus a rainy commute. First picks: Cream blouse + black trousers vs Light Blue button-up shirt + black trousers; valid candidates change from 573 to 196 and the rainy commute's effective rain risk filters non-water-resistant shoes.
-- **Occasion effect:** dress or skirt appears in picks for 2 of 11 recommendation scenarios; scenario 9 (Job interview · formal · indoor) has 2 valid formal candidate(s) in this wardrobe and returned 2.
+- **Occasion effect:** dress or skirt appears in picks for 3 of 12 recommendation scenarios; scenario 9 (Job interview · formal · indoor) has 2 valid formal candidate(s) in this wardrobe and returned 2.
 - **Errand context:** scenario 1 (Groceries · errands · hot & humid (short outdoor walk)) uses occasion `errands`; returned 3 pick(s), accessories returned: 0, scored contributions include heat comfort, movement, walking footwear.
 - **Errand context:** scenario 2 (Groceries · errands · rainy commute) uses occasion `errands`; returned 3 pick(s), accessories returned: 0, scored contributions include heat comfort, movement, walking footwear.
 - **Errand context:** scenario 8 (Errands · casual · cold & dry) uses occasion `errands`; returned 3 pick(s), accessories returned: 0, scored contributions include cold comfort, movement, walking footwear.
@@ -454,6 +455,46 @@ Validation scope: outfit structure, dress-code formality, rain-safe shoes, reaso
 - **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.50, rain exposure -0.25
 - **Why:** Semi-formal for church mass. Breathable core layers suit 31C feels-like. 25% rain with short outdoor walk exposure gives 12% effective risk, penalizing non-water-resistant shoes. 25% rain chance with short outdoor walk exposure: non-water-resistant shoes are penalized, not rejected. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.50, rain exposure -0.25.
 - **Outfit item IDs:** `[48, 5, 29, 69]`
+
+## 12. Night out · smart casual · evening
+
+- **Event:** night out · occasion `night out` · dress code `smart casual` · start 21:00 · 4h · indoor bar, short outdoor walk
+- **Weather:** feels 26°C, rain 15%, range 23–28°C
+- **Colour restrictions:** avoid `none` (soft); prefer `none` · accessories `any`
+- **Candidate shortlist:** 24 of 573 valid candidate(s) (shortlist = within 0.8 rule points of best, capped at 24; not every valid outfit)
+- **Limited validation:** limited checks passed (validation scope: outfit structure, dress-code formality, rain-safe shoes, reasoning item references)
+
+### 12.1 Light Blue button-up shirt + white trousers — rule score 1.77
+
+- `[20]` **top** — light blue button-up shirt <img src="../data/final/item_020.jpg" width="80" alt="item 20">
+- `[04]` **bottom** — white trousers <img src="../data/final/item_004.jpg" width="80" alt="item 4">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
+- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.35, rain exposure -0.15
+- **Why:** Smart casual for night out. Breathable core layers suit 26C feels-like. 15% rain with short outdoor walk exposure gives 8% effective risk, penalizing non-water-resistant shoes. 15% rain chance with short outdoor walk exposure: non-water-resistant shoes are penalized, not rejected. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.35, rain exposure -0.15.
+- **Outfit item IDs:** `[20, 4, 29, 69, 57]`
+
+### 12.2 White blouse + black trousers — rule score 1.67
+
+- `[48]` **top** — white blouse <img src="../data/final/item_048.jpg" width="80" alt="item 48">
+- `[05]` **bottom** — black trousers <img src="../data/final/item_005.jpg" width="80" alt="item 5">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
+- **Score contributions:** formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.25, rain exposure -0.15
+- **Why:** Smart casual for night out. Breathable core layers suit 26C feels-like. 15% rain with short outdoor walk exposure gives 8% effective risk, penalizing non-water-resistant shoes. 15% rain chance with short outdoor walk exposure: non-water-resistant shoes are penalized, not rejected. High-rise bottom lengthens the legs (height 150 cm). Ankle-length bottom keeps the leg line unbroken. Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.03, colour harmony +1.00, height line +0.60, heat comfort +0.25, rain exposure -0.15.
+- **Outfit item IDs:** `[48, 5, 29, 69, 57]`
+
+### 12.3 Pink slip dress — rule score 1.55
+
+- `[43]` **dress** — pink slip dress <img src="../data/final/item_043.jpg" width="80" alt="item 43">
+- `[29]` **shoes** — black slingback flats <img src="../data/final/item_029.jpg" width="80" alt="item 29">
+- `[69]` **accessory** — gold hoop earrings <img src="../data/final/item_069.jpg" width="80" alt="item 69">
+- `[57]` **accessory** — black belt <img src="../data/final/item_057.jpg" width="80" alt="item 57">
+- **Score contributions:** formality -0.20, colour harmony +1.00, height line +0.40, heat comfort +0.50, rain exposure -0.15
+- **Why:** Smart casual for night out. Breathable core layers suit 26C feels-like. 15% rain with short outdoor walk exposure gives 8% effective risk, penalizing non-water-resistant shoes. 15% rain chance with short outdoor walk exposure: non-water-resistant shoes are penalized, not rejected. Midi-length dress keeps the leg line long (height 150 cm). Belt defines the waist, which suits a rectangle shape. Score contributions: formality -0.20, colour harmony +1.00, height line +0.40, heat comfort +0.50, rain exposure -0.15.
+- **Outfit item IDs:** `[43, 29, 69, 57]`
 
 ## Item numbering
 

@@ -163,6 +163,16 @@ SCENARIOS = [
         },
         "weather": weather(31, 25, 27, 32, 70, 12),
     },
+    {
+        "slug": "night-out-evening",
+        "title": "Night out · smart casual · evening",
+        "event": {
+            "type": "night out", "occasion": "night out", "dress_code": "smart casual",
+            "indoor_outdoor": "indoor bar, short outdoor walk",
+            "start_hour": 21, "duration_hours": 4,
+        },
+        "weather": weather(26, 15, 23, 28, 65, 8),
+    },
 ]
 
 
