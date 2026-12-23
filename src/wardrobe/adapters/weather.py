@@ -23,7 +23,7 @@ def get_weather(city, date, start_hour, hours):
         "https://api.open-meteo.com/v1/forecast?"
         + urllib.parse.urlencode({
             "latitude": lat, "longitude": lon,
-            "hourly": "temperature_2m,apparent_temperature,precipitation_probability,relative_humidity_2m,wind_speed_10m",
+            "hourly": "temperature_2m,apparent_temperature,precipitation_probability,relative_humidity_2m,wind_speed_10m,precipitation",
             "start_date": date, "end_date": date, "timezone": "auto",
         })
     )
@@ -34,6 +34,8 @@ def get_weather(city, date, start_hour, hours):
         raise ValueError("No forecast hours in that window")
 
     def vals(key):
+        if key not in h:
+            return []
         return [h[key][i] for i in idx if h[key][i] is not None]
 
     temp, feels = vals("temperature_2m"), vals("apparent_temperature")
@@ -44,6 +46,7 @@ def get_weather(city, date, start_hour, hours):
         "rain_probability_pct_max": max(rain) if rain else None,
         "humidity_pct_avg": round(sum(hum) / len(hum)) if hum else None,
         "wind_kmh_max": round(max(wind)) if wind else None,
+        "precipitation_mm_total": round(sum(vals("precipitation")), 1),
     }
 
 

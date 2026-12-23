@@ -5,7 +5,7 @@ from collections import Counter
 
 from .colours import belt_matches
 from .models import hero_garment, kind, outfit_item_ids
-from .occasion import accessory_policy
+from .occasion import accessory_policy, is_beach_event
 
 DIVERSITY_PENALTY = 0.4
 SHOE_REPEAT_PENALTY = 0.6
@@ -24,6 +24,7 @@ def pick_accessories(shoes, ev, weather, hot, wardrobe, variant=0):
     policy = accessory_policy(ev)
     if policy == "none":
         return []
+    beach = is_beach_event(ev)
     rain = (weather or {}).get("rain_probability_pct_max") or 0
     feels = (weather or {}).get("feels_like_c_max", 25)
     pool = [a for a in wardrobe if a["category"] == "accessory"
@@ -33,13 +34,18 @@ def pick_accessories(shoes, ev, weather, hot, wardrobe, variant=0):
         cands = [a for a in pool if kind(a) == k]
         if k == "belt":
             cands = [a for a in cands if belt_matches(a.get("color", ""), shoes.get("color", ""))]
-        if k == "sunglass" and not (ev.get("start_hour", 12) < 17 and rain < 50):
+        if k == "sunglass" and not (ev.get("start_hour", 12) < 17 and (rain < 50 or is_beach_event(ev))):
             continue
         if k == "scarf" and (hot or feels >= 24):
             continue
         if cands:
             available.append(cands[(variant + kind_index) % len(cands)])
     limit = 1 if policy == "minimal" else 3
+    if beach:
+        order = ("hat", "cap", "sunglass", "bag")
+        wanted = sorted((a for a in available if kind(a) in order),
+                        key=lambda a: order.index(kind(a)))
+        return wanted[:limit]
     if not available:
         return []
     if limit == 1:

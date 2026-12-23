@@ -30,4 +30,5 @@ EVENT = {
     "prefer_categories": [],
     # Accessory preference: "any" (up to 3), "minimal" (up to 1), "none".
     "accessories": "minimal",
+    "exclude_ids": [44],
 }

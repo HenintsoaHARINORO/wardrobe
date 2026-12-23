@@ -166,9 +166,14 @@ class ReportSummaryTests(unittest.TestCase):
     def test_scenario_list_is_wedding_free_and_includes_church_mass(self):
         titles = [s["title"] for s in report.SCENARIOS]
         slugs = [s["slug"] for s in report.SCENARIOS]
-        self.assertEqual(len(report.SCENARIOS), 12)
+        self.assertEqual(len(report.SCENARIOS), 21)
         self.assertIn("church-mass-sunday", slugs)
         self.assertIn("night-out-evening", slugs)
+        self.assertIn("beach-rainy-hot", slugs)
+        self.assertIn("office-cold-commute", slugs)
+        self.assertIn("errands-cold-rainy", slugs)
+        self.assertIn("gala-formal-evening", slugs)
+        self.assertIn("travel-airport-long-day", slugs)
         self.assertTrue(all("wedding" not in t.lower() for t in titles))
 
 

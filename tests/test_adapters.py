@@ -153,6 +153,7 @@ class WeatherLoadingTests(unittest.TestCase):
                     "precipitation_probability": [60, 63],
                     "relative_humidity_2m": [55, 57],
                     "wind_speed_10m": [18.0, 20.0],
+                    "precipitation": [1.2, 0.8],
                 }
             }
 
@@ -161,6 +162,7 @@ class WeatherLoadingTests(unittest.TestCase):
         self.assertIn("countryCode=MU", urls[0])
         self.assertEqual(w["feels_like_c_max"], 39)
         self.assertEqual(w["rain_probability_pct_max"], 63)
+        self.assertEqual(w["precipitation_mm_total"], 2.0)
 
 
 if __name__ == "__main__":

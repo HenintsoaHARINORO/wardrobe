@@ -139,8 +139,12 @@ class RecommendationService:
 
     def build_pool(self, weather):
         cands = self.valid_candidates(weather)
+        if is_beach_event(self.event):
+            open_flat = [c for c in cands
+                         if c["core"][-1].get("closed") is False
+                         and c["core"][-1].get("heel_height") == "flat"]
+            cands = open_flat or cands
         return shortlist_diverse(cands, limit=TOP_K, window=POOL_WINDOW)
-
     def diagnose_empty_pool(self, weather):
         """Explain which wardrobe categories/formality levels make an outfit impossible."""
         ev = effective_event(self.event)
@@ -346,7 +350,12 @@ class RecommendationService:
         bag = next((a for a in c["acc"] if kind(a) == "bag"), None)
         if bag and family(bag["color"]) != family(shoes["color"]):
             missing.append(f"{shoes['color']} bag to match the shoes")
-        if self.profile.get("height_cm", 170) < 160:
+        mm = w.get("precipitation_mm_total")
+        if mm is not None:
+            f.append(f"forecast rainfall in this window: {mm} mm")
+        if is_beach_event(ev) and shoes.get("closed") is False:
+            f.append("open shoes are easier on sand")
+        if self.profile.get("height_cm", 170) < 160 and not is_beach_event(ev):
             if dress_outfit:
                 if core[0].get("length") in ("ankle", "midi"):
                     f.append(f"{core[0]['length']}-length dress keeps the leg line long (height {self.profile['height_cm']} cm)")
@@ -392,7 +401,7 @@ class RecommendationService:
                 parts.append(_cap("Errands score movement ease from garment fit and walking footwear "
                                   "from closure and heel height"))
         parts += [_cap(t) for t in fx["tips"]]
-        parts += [_cap(f) for f in fx["facts"] if any(k in f for k in ("lengthens", "defines", "unbroken", "leg line"))]
+        parts += [_cap(f) for f in fx["facts"] if any(k in f for k in ("lengthens", "defines", "unbroken", "leg line", "sand"))]
         contributions = c.get("contributions") or {}
         if contributions:
             parts.append(_cap(f"score contributions: {format_contributions(contributions)}"))

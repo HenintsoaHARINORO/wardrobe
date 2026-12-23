@@ -29,9 +29,15 @@ def item_reason(it, hot, cold, dislikes, ev=None, rainy=False):
     if cold and it.get("season") == "summer":
         return "summer item in cold"
     if ev is not None:
-        reason = color_reason(it, effective_event(ev))
+        ev = effective_event(ev)
+        if it.get("id") in ev.get("exclude_ids", []):
+            return "excluded for this event"
+        reason = color_reason(it, ev)
         if reason:
             return reason
+        garment = it.get("type", "").lower()
+        if ev["min_formality"] < 3 and ("trouser" in garment or "pants" in garment):
+            return "trousers are kept for dressier events"
     if it.get("category") == "shoes" and (hot or rainy):
         reason = shoe_weather_reason(it, hot, rainy and not is_beach_event(ev))
         if reason:
@@ -76,10 +82,10 @@ def weather_context(weather, ev=None):
     tmax = temp_range[-1] if temp_range else feels
     rain_pct = w.get("rain_probability_pct_max") or 0
     risk, exposure_label = rain_risk(w, ev or {})
-    hot = feels >= 28
-    warm = feels >= 26
     cold = tmax < 18 or feels < 18
-    level = "hot" if hot else "warm" if warm else "cold" if cold else "mild"
+    level = "cold" if cold else "hot" if feels >= 28 else "warm" if feels >= 26 else "mild"
+    hot = level == "hot"
+    warm = level in ("hot", "warm")
     return {
         "provided": provided,
         "assumed": not provided or feels_assumed,
@@ -155,7 +161,7 @@ def score_outfit(core, ev, weather, profile, outer=None):
     if ev["min_formality"] >= 3 and main_bottom.get("fabric", "").lower() == "denim":
         _add(breakdown, "fabric formality", -0.8)
 
-    if profile.get("height_cm", 170) < 160:
+    if profile.get("height_cm", 170) < 160 and not is_beach_event(ev):
         if is_dress(core):
             if core[0].get("length") in ("ankle", "midi"):
                 _add(breakdown, "height line", 0.4)
@@ -243,26 +249,30 @@ def score_outfit(core, ev, weather, profile, outer=None):
 
     if is_beach_event(ev):
         shoe = core[-1]
-        footwear = 0.6 if shoe.get("closed") is False else -0.4
+        footwear = 0.5 if shoe.get("closed") is False else 0.0
         heel = str(shoe.get("heel_height", "")).lower()
         if heel == "flat":
             footwear += 0.2
         elif heel == "low":
-            footwear -= 0.2
+            footwear -= 0.1
         elif heel in ("high", "stiletto", "platform"):
             footwear -= 0.4
-        if shoe.get("fabric", "").lower() == "leather":
-            footwear -= 0.4
         _add(breakdown, "beach footwear", footwear)
+
+        # Long skirts and dresses are fine; long trousers and jeans lose a little.
         length = main_bottom.get("length")
+        skirt_or_dress = is_dress(core) or "skirt" in main_bottom.get("type", "").lower()
         if length in ("short", "mini"):
-            _add(breakdown, "beach length", 0.4)
-        elif length == "knee":
             _add(breakdown, "beach length", 0.2)
-        elif length in ("ankle", "full"):
-            _add(breakdown, "beach length", -0.4)
+        elif length == "knee":
+            _add(breakdown, "beach length", 0.1)
+        elif length in ("ankle", "midi", "maxi", "full") and not skirt_or_dress:
+            _add(breakdown, "beach length", -0.2)
+
+        if any(i.get("sleeve_length") == "sleeveless" for i in core[:-1]):
+            _add(breakdown, "beach sleeveless", 0.2)
         if "white" in main_bottom.get("color", "").lower():
-            _add(breakdown, "beach sand", -0.3)
+            _add(breakdown, "beach sand", -0.15)
 
     total = round(sum(breakdown.values()), 2)
     return total, breakdown

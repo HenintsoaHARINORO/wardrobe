@@ -124,6 +124,46 @@ SCENARIOS = [
         "weather": weather(34, 10, 29, 35, 70, 14),
     },
     {
+        "slug": "beach-rainy-hot",
+        "title": "Beach outing · casual · hot with rain",
+        "event": {
+            "type": "beach outing", "occasion": "leisure", "dress_code": "casual",
+            "indoor_outdoor": "outdoor beach", "start_hour": 10, "duration_hours": 4,
+            "accessories": "minimal",
+        },
+        "weather": weather(39, 63, 32, 34, 56, 20),
+    },
+    {
+        "slug": "beach-evening-breeze",
+        "title": "Beach dinner · smart casual · evening breeze",
+        "event": {
+            "type": "beach dinner", "occasion": "leisure", "dress_code": "smart casual",
+            "indoor_outdoor": "outdoor beach", "start_hour": 19, "duration_hours": 3,
+            "accessories": "minimal",
+        },
+        "weather": weather(26, 15, 23, 28, 70, 22),
+    },
+    {
+        "slug": "picnic-rainy-outdoor",
+        "title": "Park picnic · casual · rainy outdoors",
+        "event": {
+            "type": "park picnic", "occasion": "leisure", "dress_code": "casual",
+            "indoor_outdoor": "outdoor park", "start_hour": 12, "duration_hours": 3,
+            "accessories": "any",
+        },
+        "weather": weather(27, 70, 24, 29, 85, 18),
+    },
+    {
+        "slug": "office-cold-commute",
+        "title": "Office · smart casual · cold morning commute",
+        "event": {
+            "type": "office day", "occasion": "work", "dress_code": "smart casual",
+            "indoor_outdoor": "indoor office, outdoor commute", "start_hour": 7,
+            "duration_hours": 9,
+        },
+        "weather": weather(12, 20, 9, 14, 60, 16),
+    },
+    {
         "slug": "errands-cold-dry",
         "title": "Errands · casual · cold & dry",
         "event": {
@@ -134,6 +174,16 @@ SCENARIOS = [
         "weather": weather(8, 10, 6, 10, 55, 15),
     },
     {
+        "slug": "errands-cold-rainy",
+        "title": "Errands · casual · cold & rainy",
+        "event": {
+            "type": "morning errands", "occasion": "errands", "dress_code": "casual",
+            "indoor_outdoor": "outdoor walk", "start_hour": 7, "duration_hours": 2,
+            "accessories": "none",
+        },
+        "weather": weather(11, 70, 8, 13, 90, 24),
+    },
+    {
         "slug": "job-interview-formal",
         "title": "Job interview · formal · indoor",
         "event": {
@@ -142,6 +192,16 @@ SCENARIOS = [
             "accessories": "minimal",
         },
         "weather": weather(25, 0, 22, 27, 55, 6),
+    },
+    {
+        "slug": "gala-formal-evening",
+        "title": "Gala dinner · formal · evening",
+        "event": {
+            "type": "gala dinner", "occasion": "celebration", "dress_code": "formal",
+            "indoor_outdoor": "indoor venue, short outdoor walk", "start_hour": 19,
+            "duration_hours": 4, "accessories": "minimal",
+        },
+        "weather": weather(24, 5, 21, 26, 60, 6),
     },
     {
         "slug": "errands-unknown-weather",
@@ -172,6 +232,36 @@ SCENARIOS = [
             "start_hour": 21, "duration_hours": 4,
         },
         "weather": weather(26, 15, 23, 28, 65, 8),
+    },
+    {
+        "slug": "birthday-party-indoor",
+        "title": "Birthday party · smart casual · indoor evening",
+        "event": {
+            "type": "birthday party", "occasion": "celebration", "dress_code": "smart casual",
+            "indoor_outdoor": "indoor venue", "start_hour": 18, "duration_hours": 4,
+            "accessories": "any",
+        },
+        "weather": weather(27, 10, 24, 29, 68, 5),
+    },
+    {
+        "slug": "travel-airport-long-day",
+        "title": "Travel day · smart casual · long day",
+        "event": {
+            "type": "travel day", "occasion": "travel", "dress_code": "smart casual",
+            "indoor_outdoor": "indoor airport, short outdoor transfer",
+            "start_hour": 6, "duration_hours": 12, "accessories": "minimal",
+        },
+        "weather": weather(29, 40, 25, 31, 72, 14),
+    },
+    {
+        "slug": "date-night-rainy",
+        "title": "Dinner date · smart casual · rainy evening",
+        "event": {
+            "type": "dinner date", "occasion": "date", "dress_code": "smart casual",
+            "indoor_outdoor": "indoor restaurant, short outdoor walk",
+            "start_hour": 20, "duration_hours": 3, "prefer_categories": ["dress", "skirt"],
+        },
+        "weather": weather(24, 60, 21, 26, 88, 20),
     },
 ]
 
