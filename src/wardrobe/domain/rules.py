@@ -6,6 +6,7 @@ from .occasion import (
     avoided_color_penalty,
     color_reason,
     effective_event,
+    is_beach_event,
     is_errand_event,
     is_water_resistant,
     prefer_bonus,
@@ -32,7 +33,7 @@ def item_reason(it, hot, cold, dislikes, ev=None, rainy=False):
         if reason:
             return reason
     if it.get("category") == "shoes" and (hot or rainy):
-        reason = shoe_weather_reason(it, hot, rainy)
+        reason = shoe_weather_reason(it, hot, rainy and not is_beach_event(ev))
         if reason:
             return reason
     blob = " ".join(str(v).lower() for v in it.values())
@@ -53,7 +54,7 @@ def combo_reason(core, ev, rainy):
         return f"shoes too casual ({shoes['type']}, formality {shoes['formality']})"
     if any(i["formality"] < need - 1 for i in core[:-1]):
         return "dress too casual" if is_dress(core) else "top or bottom too casual"
-    if rainy and not is_water_resistant(shoes):
+    if rainy and not is_beach_event(ev) and not is_water_resistant(shoes):
         if shoes.get("closed") is False:
             return "open shoes (not water-resistant) with rain likely"
         return f"shoes not water-resistant ({shoes.get('type')}) with rain likely"
@@ -137,7 +138,8 @@ def score_outfit(core, ev, weather, profile, outer=None):
 
     # Formality near the event's dress code (not over- or under-dressed).
     avg = sum(i["formality"] for i in core) / len(core)
-    _add(breakdown, "formality", -abs(avg - (ev["min_formality"] + 0.7)))
+    target = ev["min_formality"] + (0.2 if is_beach_event(ev) else 0.7)
+    _add(breakdown, "formality", -abs(avg - target))
 
     # Simple colour harmony: neutrals are effortless; a second or third
     # non-neutral piece is tolerated with a graded penalty instead of a cliff.
@@ -208,7 +210,8 @@ def score_outfit(core, ev, weather, profile, outer=None):
     # Graded rain exposure: probability x time/outdoor exposure.
     risk = ctx["rain_risk"]
     if risk > 0.03 and not is_water_resistant(core[-1]):
-        _add(breakdown, "rain exposure", -min(1.2, 2.0 * risk))
+        weight = 0.3 if is_beach_event(ev) else 2.0
+        _add(breakdown, "rain exposure", -min(1.2, weight * risk))
 
     # Errand context: movement ease and footwear derived from item data,
     # never from a blanket "skirt is impractical" or "sneakers are comfortable".
@@ -237,6 +240,29 @@ def score_outfit(core, ev, weather, profile, outer=None):
         elif heel in ("high", "stiletto", "platform"):
             footwear -= 0.5
         _add(breakdown, "walking footwear", footwear)
+
+    if is_beach_event(ev):
+        shoe = core[-1]
+        footwear = 0.6 if shoe.get("closed") is False else -0.4
+        heel = str(shoe.get("heel_height", "")).lower()
+        if heel == "flat":
+            footwear += 0.2
+        elif heel == "low":
+            footwear -= 0.2
+        elif heel in ("high", "stiletto", "platform"):
+            footwear -= 0.4
+        if shoe.get("fabric", "").lower() == "leather":
+            footwear -= 0.4
+        _add(breakdown, "beach footwear", footwear)
+        length = main_bottom.get("length")
+        if length in ("short", "mini"):
+            _add(breakdown, "beach length", 0.4)
+        elif length == "knee":
+            _add(breakdown, "beach length", 0.2)
+        elif length in ("ankle", "full"):
+            _add(breakdown, "beach length", -0.4)
+        if "white" in main_bottom.get("color", "").lower():
+            _add(breakdown, "beach sand", -0.3)
 
     total = round(sum(breakdown.values()), 2)
     return total, breakdown

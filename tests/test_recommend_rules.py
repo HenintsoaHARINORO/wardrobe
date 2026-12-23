@@ -8,8 +8,8 @@ sys.path.insert(0, str(ROOT / "src"))
 from wardrobe.application.recommend import RecommendationService
 from wardrobe.domain.colours import belt_matches
 from wardrobe.domain.models import hero_garment
-from wardrobe.domain.occasion import effective_event
-from wardrobe.domain.rules import item_reason, rule_score
+from wardrobe.domain.occasion import effective_event, is_beach_event
+from wardrobe.domain.rules import item_reason, rule_score, score_outfit
 from wardrobe.domain.selection import pick_accessories, pick_outfits
 
 
@@ -234,6 +234,37 @@ class WeatherTests(unittest.TestCase):
         self.assertTrue(pool)
         shoe_ids = {c["core"][-1]["id"] for c in pool}
         self.assertEqual(shoe_ids, {4})
+
+    def test_beach_allows_sandals_in_rain(self):
+        sandals = item(3, "shoes", water_resistant=False, closed=False)
+        svc = service([item(1, "top"), item(2, "bottom"), sandals],
+                      event={"type": "beach outing", "dress_code": "casual",
+                             "indoor_outdoor": "outdoor beach", "duration_hours": 4})
+        weather = {"feels_like_c_max": 39, "rain_probability_pct_max": 63}
+        self.assertTrue(svc.build_pool(weather))
+
+    def test_beach_scoring_prefers_open_flat_shoes_short_hems_and_non_white(self):
+        beach = {"type": "beach outing", "dress_code": "casual",
+                 "indoor_outdoor": "outdoor beach", "duration_hours": 4}
+        self.assertTrue(is_beach_event(beach))
+        self.assertFalse(is_beach_event({"type": "office day", "indoor_outdoor": "indoor"}))
+        weather = {"feels_like_c_max": 39, "rain_probability_pct_max": 63}
+        top = item(1, "top", formality=2)
+        short_skirt = item(2, "bottom", formality=2, length="short", color="maroon")
+        white_ankle = item(4, "bottom", formality=2, length="ankle", color="white")
+        sandals = item(28, "shoes", formality=2, closed=False, heel_height="flat",
+                       fabric="synthetic", water_resistant=False)
+        leather_closed = item(31, "shoes", formality=3, closed=True, heel_height="flat",
+                              fabric="leather", water_resistant=False)
+        s_beach, bd_beach = score_outfit([top, short_skirt, sandals], beach, weather, {})
+        s_trousers, bd_trousers = score_outfit([top, white_ankle, leather_closed], beach, weather, {})
+        self.assertGreater(bd_beach["beach footwear"], 0)
+        self.assertLess(bd_trousers["beach footwear"], 0)
+        self.assertEqual(bd_beach["beach length"], 0.4)
+        self.assertEqual(bd_trousers["beach length"], -0.4)
+        self.assertEqual(bd_trousers["beach sand"], -0.3)
+        self.assertAlmostEqual(bd_beach["rain exposure"], -round(0.3 * 0.63, 2))
+        self.assertGreater(s_beach, s_trousers)
 
 
 if __name__ == "__main__":

@@ -150,6 +150,8 @@ class ApplicationServiceTests(unittest.TestCase):
         joined = " ".join(fx["facts"])
         self.assertIn("water-resistant shoes", joined)
         self.assertIn("lengthens", joined)
+        self.assertIn("average formality 3+", joined)
+        self.assertNotIn("on every core piece", joined)
 
     def test_facts_lists_umbrella_when_rainy(self):
         svc = make_service(BASE_WARDROBE)

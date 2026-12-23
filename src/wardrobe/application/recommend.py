@@ -16,6 +16,7 @@ from ..domain.models import (
 )
 from ..domain.occasion import (
     effective_event,
+    is_beach_event,
     is_errand_event,
     is_water_resistant,
 )
@@ -160,7 +161,7 @@ class RecommendationService:
         problems = []
 
         if not shoes:
-            if rainy:
+            if rainy and not is_beach_event(ev):
                 problems.append(
                     f"No shoes pass the formality + rain rules: effective rain risk "
                     f"{ctx['rain_risk']:.2f} on {ctx['exposure']} requires water-resistant shoes.")
@@ -298,7 +299,7 @@ class RecommendationService:
             top, bottom, shoes = core
             garments = [top, bottom]
         f, tips, missing = [], [], []
-        f.append(f"dress code met: {ev['dress_code']}, formality {ev['min_formality']}+ on every core piece")
+        f.append(f"dress code met: {ev['dress_code']}, average formality {ev['min_formality']}+")
         f.append(f"event: {ev['type']}, {ev['indoor_outdoor']}, {ev['duration_hours']} hours")
         if not ctx["provided"]:
             f.append("weather not provided: assumed mild/dry defaults (25C feels-like, 0% rain); "

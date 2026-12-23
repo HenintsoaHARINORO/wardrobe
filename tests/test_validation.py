@@ -65,10 +65,26 @@ class ValidationTests(unittest.TestCase):
     def test_rain_allows_water_resistant_shoes(self):
         self.assertEqual(self.check([1, 2, 3], "Shirt and trousers.", weather=WET), [])
 
+    def test_beach_rain_allows_non_water_resistant_shoes(self):
+        beach = {"type": "beach outing", "dress_code": "casual", "indoor_outdoor": "outdoor beach"}
+        self.assertEqual(self.check([1, 2, 6], "Shirt, trousers and sandals.", weather=WET, event=beach), [])
+
     def test_reasoning_straggler(self):
         problems = self.check([1, 2, 3], "Wear the shirt with trousers and slip dress.")
         self.assertTrue(any("slip dress" in p for p in problems) or
                         any("dress-4" in p for p in problems))
+
+    def test_reasoning_ignores_hyphenated_superstring_and_duplicate_selected_types(self):
+        ward = WARDROBE + [
+            item(7, "top", type="t-shirt", formality=3),
+            item(8, "bottom", type="trousers", formality=3, color="black"),
+        ]
+        by_id = {i["id"]: i for i in ward}
+        problems = check_outfit(
+            {"item_ids": [7, 2, 3], "reasoning": "Wear the t-shirt with trousers and loafers."},
+            by_id, EVENT, None, ward,
+        )
+        self.assertEqual(problems, [])
 
 
 if __name__ == "__main__":

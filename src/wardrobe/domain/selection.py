@@ -33,7 +33,7 @@ def pick_accessories(shoes, ev, weather, hot, wardrobe, variant=0):
         cands = [a for a in pool if kind(a) == k]
         if k == "belt":
             cands = [a for a in cands if belt_matches(a.get("color", ""), shoes.get("color", ""))]
-        if k == "sunglass" and not (ev["start_hour"] < 17 and rain < 50):
+        if k == "sunglass" and not (ev.get("start_hour", 12) < 17 and rain < 50):
             continue
         if k == "scarf" and (hot or feels >= 24):
             continue

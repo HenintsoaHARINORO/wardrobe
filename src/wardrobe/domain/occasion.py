@@ -28,6 +28,7 @@ def effective_event(ev):
     code = str(ev.get("dress_code", "")).strip().lower()
     if ev.get("min_formality") is None:
         ev["min_formality"] = DRESS_CODE_MIN.get(code, 3)
+    ev.setdefault("start_hour", 12)
     ev.setdefault("avoid_colors", list(DEFAULT_AVOID_COLORS))
     ev.setdefault("avoid_colors_mode", DEFAULT_AVOID_MODE)
     ev.setdefault("avoid_colors_categories", list(DEFAULT_AVOID_CATEGORIES))
@@ -42,6 +43,12 @@ def is_errand_event(ev):
     occasion = str(ev.get("occasion", "")).lower().strip()
     event_type = str(ev.get("type", "")).lower()
     return occasion in ERRAND_OCCASIONS or any(k in event_type for k in ERRAND_KEYWORDS)
+
+
+def is_beach_event(ev):
+    ev = ev or {}
+    return any("beach" in str(ev.get(k, "")).lower()
+               for k in ("type", "occasion", "indoor_outdoor"))
 
 
 def outdoor_exposure(ev):

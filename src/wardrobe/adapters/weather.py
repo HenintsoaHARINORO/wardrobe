@@ -13,7 +13,7 @@ def get_json(url):
 def get_weather(city, date, start_hour, hours):
     geo = get_json(
         "https://geocoding-api.open-meteo.com/v1/search?"
-        + urllib.parse.urlencode({"name": city, "count": 1})
+        + urllib.parse.urlencode({"name": city, "count": 1, "countryCode": "MU"})
     )
     if not geo.get("results"):
         raise ValueError(f"City not found: {city}")

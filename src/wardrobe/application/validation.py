@@ -4,8 +4,10 @@ check_outfit() is a limited post-recommendation sanity check, not a style or
 safety guarantee. VALIDATION_SCOPE is shown next to validation results.
 """
 
+import re
+
 from ..domain.models import is_dress
-from ..domain.occasion import effective_event, is_water_resistant
+from ..domain.occasion import effective_event, is_beach_event, is_water_resistant
 
 VALIDATION_SCOPE = ("outfit structure, dress-code formality, "
                     "rain-safe shoes, reasoning item references")
@@ -65,14 +67,15 @@ def check_outfit(outfit, by_id, event, weather, wardrobe):
 
     # items mentioned in the reasoning but not actually in the outfit
     text = outfit.get("reasoning", "").lower()
-    for it in wardrobe:
-        if it["id"] not in ids and it["type"].lower() in text:
-            problems.append(f"reasoning mentions '{it['type']}' but it is not in item_ids")
+    present = {it["type"].lower() for it in items}
+    for t in sorted({it["type"].lower() for it in wardrobe} - present):
+        if re.search(rf"(?<![\w-]){re.escape(t)}(?![\w-])", text):
+            problems.append(f"reasoning mentions '{t}' but it is not in item_ids")
 
     # weather
     if weather:
         rain = weather.get("rain_probability_pct_max") or 0
-        if rain >= 50:
+        if rain >= 50 and not is_beach_event(event):
             for it in items:
                 if it["category"] == "shoes" and not is_water_resistant(it):
                     problems.append("non-water-resistant shoes with high rain chance")

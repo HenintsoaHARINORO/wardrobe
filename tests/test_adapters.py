@@ -8,6 +8,7 @@ from src.wardrobe.adapters.catalog_tagger import COLUMNS, normalize
 from src.wardrobe.adapters.mlx import parse_json
 from src.wardrobe.adapters.storage import JsonAestheticCache, JsonlRunLog, JsonWeatherCache
 from src.wardrobe.adapters.wardrobe_repository import JsonWardrobeRepository
+from src.wardrobe.adapters.weather import get_weather
 from src.wardrobe.cli.recommend import load_weather
 
 
@@ -136,6 +137,30 @@ class WeatherLoadingTests(unittest.TestCase):
             with mock.patch.dict("os.environ", {"FAST_TEST": "1"}):
                 w = load_weather([], self.event, FakeProvider(fail=True), cache)
             self.assertEqual(w["feels_like_c_max"], 28)
+
+    def test_get_weather_geocoding_filters_to_mauritius(self):
+        urls = []
+
+        def fake_get_json(url):
+            urls.append(url)
+            if "geocoding-api" in url:
+                return {"results": [{"latitude": -20.16, "longitude": 57.50}]}
+            return {
+                "hourly": {
+                    "time": ["2026-12-24T10:00", "2026-12-24T11:00"],
+                    "temperature_2m": [32.0, 33.0],
+                    "apparent_temperature": [38.0, 39.0],
+                    "precipitation_probability": [60, 63],
+                    "relative_humidity_2m": [55, 57],
+                    "wind_speed_10m": [18.0, 20.0],
+                }
+            }
+
+        with mock.patch("src.wardrobe.adapters.weather.get_json", side_effect=fake_get_json):
+            w = get_weather("Port Louis", "2026-12-24", 10, 2)
+        self.assertIn("countryCode=MU", urls[0])
+        self.assertEqual(w["feels_like_c_max"], 39)
+        self.assertEqual(w["rain_probability_pct_max"], 63)
 
 
 if __name__ == "__main__":
