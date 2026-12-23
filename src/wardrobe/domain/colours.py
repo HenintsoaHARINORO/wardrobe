@@ -29,6 +29,19 @@ def tokens(color):
     return [t for t in re.split(r"[^a-z]+", str(color).lower()) if t]
 
 
+NEUTRAL_WORDS = {"white", "black", "grey", "gray", "charcoal", "beige", "navy",
+                 "tan", "brown", "khaki", "cream", "light", "dark", "blue", "gold"}
+
+
+def is_neutral(color):
+    """True when a colour phrase is entirely neutral (single or combined)."""
+    c = str(color or "").lower().strip()
+    if c in NEUTRALS:
+        return True
+    parts = [p for p in re.split(r"\band\b|[^a-z]+", c) if p]
+    return len(parts) > 1 and all(p in NEUTRAL_WORDS for p in parts)
+
+
 def family(color):
     c = str(color).lower()
     return "brown" if c in ("brown", "tan", "cognac", "camel") else c

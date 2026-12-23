@@ -3,7 +3,8 @@
 
 def kind(item):
     t = item["type"].lower()
-    for k in ("belt", "bag", "earring", "sunglass", "scarf"):
+    for k in ("belt", "bag", "earring", "necklace", "bracelet", "sunglass",
+              "scarf", "cap", "hat", "watch"):
         if k in t:
             return k
     return "other"
@@ -34,6 +35,11 @@ def make_name(c):
 
 def outfit_key(c):
     return tuple(i["id"] for i in c["core"])
+
+
+def outfit_item_ids(c):
+    """All item IDs in an outfit: core garments, optional outer layer and accessories."""
+    return [i["id"] for i in c.get("core", []) + c.get("outer", []) + c.get("acc", [])]
 
 
 def hero_garment(core):

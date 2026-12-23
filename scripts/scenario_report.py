@@ -21,7 +21,7 @@ from wardrobe.adapters.paths import FINAL_DIR, WARDROBE_FILE
 from wardrobe.adapters.wardrobe_repository import JsonWardrobeRepository
 from wardrobe.application.recommend import TOP_K, RecommendationService
 from wardrobe.application.validation import VALIDATION_SCOPE
-from wardrobe.domain.models import hero_garment, label, make_name, outfit_key
+from wardrobe.domain.models import hero_garment, label, make_name, outfit_item_ids, outfit_key
 from wardrobe.domain.rules import format_contributions
 from wardrobe.domain.selection import pick_outfits
 
@@ -197,7 +197,7 @@ def signature(picks):
     return sorted(outfit_key(c) for c in picks)
 
 
-def run_scenario(wardrobe, profile, scenario):
+def run_scenario(wardrobe, profile, scenario, used=None):
     event = event_for(scenario["event"])
     w = scenario["weather"]
     svc = RecommendationService(wardrobe, profile, event, llm=None,
@@ -206,7 +206,7 @@ def run_scenario(wardrobe, profile, scenario):
     pool = svc.build_pool(w)
     chosen, notes, problems = [], {}, {}
     if pool:
-        chosen = pick_outfits(pool)
+        chosen = pick_outfits(pool, used=used)
         notes = svc.get_notes(chosen, w, False)
         problems = svc.validate_chosen(chosen, notes, w)
     return {
@@ -236,7 +236,7 @@ def render_scenario(index, scenario, result, image_prefix="../data/final"):
                  f"prefer `{prefer}` · accessories `{event.get('accessories', 'any')}`")
     lines.append(
         f"- **Candidate shortlist:** {len(result['pool'])} of {result.get('valid_count', '?')} valid "
-        f"candidate(s) (shortlist = within 0.8 rule points of best, capped at {TOP_K}; "
+        f"candidate(s) (diversity-aware shortlist within 0.8 rule points of best, capped at {TOP_K}; "
         "not every valid outfit)")
 
     chosen = result["chosen"]
@@ -403,6 +403,15 @@ def render_observations(results):
             f"{acc} accessory item(s) total."
         )
 
+    used = Counter(item_id for _, res in results for c in res["chosen"]
+                   for item_id in outfit_item_ids(c))
+    if used:
+        top_id, top_count = used.most_common(1)[0]
+        lines.append(
+            f"- **Variety:** {len(used)} distinct item(s) appear in chosen outfits; "
+            f"most reused item id {top_id} appears {top_count} time(s)."
+        )
+
     lines.append("")
     return lines
 
@@ -473,8 +482,12 @@ def main():
     profile = PROFILE
 
     results = []
+    used_counts = Counter()
     for scenario in SCENARIOS:
-        results.append((scenario, run_scenario(wardrobe, profile, scenario)))
+        scenario_result = run_scenario(wardrobe, profile, scenario, used=used_counts)
+        results.append((scenario, scenario_result))
+        for c in scenario_result["chosen"]:
+            used_counts.update(outfit_item_ids(c))
 
     counts = Counter(i["category"] for i in wardrobe)
     image_prefix = os.path.relpath(FINAL_DIR, out_path.parent).replace(os.sep, "/")
@@ -488,8 +501,9 @@ def main():
         "Each scenario uses the user's profile (height 150 cm, rectangle shape) and the event settings above.",
         "Scores are rule points (not a calibrated measure of usefulness); every outfit lists its score "
         "contributions (formality, heat/cold comfort, movement, footwear, rain exposure, etc.).",
-        "The candidate shortlist is a capped set of valid candidates within 0.8 rule points of the best one, "
-        f"not every valid outfit (max {TOP_K}).",
+        "The candidate shortlist is a diversity-aware selection within 0.8 rule points of the best "
+        f"candidate, capped at {TOP_K}; later scenarios softly penalise items already shown earlier "
+        "so the report covers more of the wardrobe (not every valid outfit).",
         f"Validation scope: {VALIDATION_SCOPE}. Item numbers are shown in brackets with every outfit; "
         "thumbnail images point to local `data/final/` (local data, ignored by git).",
         "",

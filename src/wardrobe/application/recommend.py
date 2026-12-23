@@ -29,7 +29,7 @@ from ..domain.rules import (
     score_outfit,
     weather_context,
 )
-from ..domain.selection import DIVERSITY_PENALTY, pick_accessories, pick_diverse
+from ..domain.selection import pick_accessories, shortlist_diverse
 from ..domain.colours import family
 
 TOP_K = 24              # max candidates kept in the pool (and sent to the LLM)
@@ -95,12 +95,12 @@ class RecommendationService:
         return None
 
     # ------------------------------------------------------------ candidate pool
-    def _choose_outer(self, ev, weather, outer_pool):
+    def _outer_options(self, ev, weather, outer_pool):
         ctx = weather_context(weather, ev)
         if not ctx["cold"] or not outer_pool:
-            return []
-        best = max(outer_pool, key=lambda o: outer_choice_key(o, ev))
-        return [best]
+            return [[]]
+        ordered = sorted(outer_pool, key=lambda o: outer_choice_key(o, ev), reverse=True)
+        return [[o] for o in ordered]
 
     def valid_candidates(self, weather):
         """All valid outfit candidates (sorted by rule score, untruncated)."""
@@ -115,6 +115,7 @@ class RecommendationService:
                       if i["category"] == "outerwear"
                       and i.get("formality", 3) >= ev["min_formality"]
                       and item_reason(i, hot, cold, dislikes, ev=ev, rainy=rainy) is None]
+        outer_options = self._outer_options(ev, weather, outer_pool)
         cands = []
         combos = itertools.chain(
             ([t, b, s] for t, b, s in itertools.product(pools["top"], pools["bottom"], pools["shoes"])),
@@ -122,25 +123,22 @@ class RecommendationService:
         )
         for core in combos:
             if combo_reason(core, ev, rainy) is None:
-                outer = self._choose_outer(ev, weather, outer_pool)
-                sc, breakdown = score_outfit(core, ev, weather, self.profile,
-                                             outer=outer[0] if outer else None)
-                shoes = core[-1]
-                variant = sum(i["id"] for i in core)
-                cands.append({"core": core,
-                              "outer": outer,
-                              "acc": pick_accessories(shoes, ev, weather, hot, self.wardrobe, variant=variant),
-                              "rule": sc, "score": sc, "style": None, "style_reason": "",
-                              "contributions": breakdown})
+                for outer in outer_options:
+                    sc, breakdown = score_outfit(core, ev, weather, self.profile,
+                                                 outer=outer[0] if outer else None)
+                    shoes = core[-1]
+                    variant = sum(i["id"] for i in core + outer)
+                    cands.append({"core": core,
+                                  "outer": outer,
+                                  "acc": pick_accessories(shoes, ev, weather, hot, self.wardrobe, variant=variant),
+                                  "rule": sc, "score": sc, "style": None, "style_reason": "",
+                                  "contributions": breakdown})
         cands.sort(key=lambda c: c["rule"], reverse=True)
         return cands
 
     def build_pool(self, weather):
         cands = self.valid_candidates(weather)
-        if cands:
-            best = cands[0]["rule"]
-            cands = [c for c in cands if c["rule"] >= best - POOL_WINDOW][:TOP_K]
-        return cands
+        return shortlist_diverse(cands, limit=TOP_K, window=POOL_WINDOW)
 
     def diagnose_empty_pool(self, weather):
         """Explain which wardrobe categories/formality levels make an outfit impossible."""
@@ -236,10 +234,13 @@ class RecommendationService:
         for core in combos:
             r = combo_reason(core, ev, rainy)
             if not r:
-                outer = self._choose_outer(ev, weather, outer_pool)
+                outer_options = self._outer_options(ev, weather, outer_pool)
+                outer = outer_options[0] if outer_options else []
                 sc, breakdown = score_outfit(core, ev, weather, self.profile,
                                              outer=outer[0] if outer else None)
-                sc_text = f"OK, rule score {sc:.2f} [{format_contributions(breakdown)}]"
+                outer_note = f" + outer {outer[0]['type']}" if outer else ""
+                sc_text = (f"OK, rule score {sc:.2f} [{format_contributions(breakdown)}]"
+                           f"{outer_note}")
             else:
                 sc_text = f"REJECTED: {r}"
             names_text = " + ".join(i["type"] for i in core)

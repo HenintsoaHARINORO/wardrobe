@@ -15,7 +15,21 @@ class TaggingTests(unittest.TestCase):
         self.assertIn('"dress"', catalog_tagger.PROMPT)
         self.assertIn("water_resistant", catalog_tagger.PROMPT)
         self.assertIn("skirt", catalog_tagger.PROMPT)
+        self.assertIn("jumpsuit", catalog_tagger.PROMPT)
+        self.assertIn("combi trousers", catalog_tagger.PROMPT)
         self.assertIn("water_resistant", catalog_tagger.COLUMNS)
+
+    def test_normalize_jumpsuit_and_combi_are_one_piece_dresses(self):
+        for type_name in ("jumpsuit", "combi trousers"):
+            item = catalog_tagger.normalize({
+                "category": "bottom", "type": type_name, "color": "green",
+                "pattern": "floral", "fabric": "viscose", "formality": 2,
+                "season": "summer", "fit": "relaxed", "length": "ankle",
+                "rise": "high",
+            }, 41)
+            self.assertEqual(item["category"], "dress", type_name)
+            self.assertEqual(item["type"], type_name)
+            self.assertNotIn("rise", item)
 
     def test_tag_calls_model_and_parses_json(self):
         with tempfile.TemporaryDirectory() as d:

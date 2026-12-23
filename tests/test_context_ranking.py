@@ -7,7 +7,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from wardrobe.application.recommend import LLM_WEIGHT, RecommendationService
 from wardrobe.application.validation import VALIDATION_SCOPE
-from wardrobe.domain.colours import color_matches
+from wardrobe.domain.colours import color_matches, is_neutral
+from wardrobe.domain.models import kind
 from wardrobe.domain.occasion import (
     accessory_policy,
     effective_event,
@@ -16,7 +17,11 @@ from wardrobe.domain.occasion import (
     rain_risk,
 )
 from wardrobe.domain.rules import score_outfit, weather_context
-from wardrobe.domain.selection import pick_accessories
+from wardrobe.domain.selection import (
+    pick_accessories,
+    pick_outfits,
+    shortlist_diverse,
+)
 
 
 def item(id, category, **kw):
@@ -189,6 +194,65 @@ class ErrandContextTests(unittest.TestCase):
         self.assertAlmostEqual(styled["contributions"]["style"],
                                LLM_WEIGHT * (5 - 3))
 
+    def test_graded_colour_harmony_tolerates_two_colourful_pieces(self):
+        ev = effective_event(ERRAND_EVENT)
+        shoes = item(3, "shoes", closed=True, heel_height="flat", water_resistant=True,
+                     fabric="leather")
+        one_colour = [item(1, "top", color="white"), item(2, "bottom", color="green"), shoes]
+        two_colours = [item(1, "top", color="pink"), item(2, "bottom", color="green"), shoes]
+        _, one = score_outfit(one_colour, ev, weather(22, 0), {"height_cm": 170})
+        _, two = score_outfit(two_colours, ev, weather(22, 0), {"height_cm": 170})
+        self.assertEqual(one["colour harmony"], 1.0)
+        self.assertAlmostEqual(two["colour harmony"], 0.6)
+        self.assertTrue(is_neutral("beige and cream"))
+        self.assertFalse(is_neutral("beige and maroon"))
+
+
+class VarietyTests(unittest.TestCase):
+    def test_accessory_kinds_cover_necklace_bracelet_and_cap(self):
+        self.assertEqual(kind({"type": "gold necklace"}), "necklace")
+        self.assertEqual(kind({"type": "beaded bracelet"}), "bracelet")
+        self.assertEqual(kind({"type": "baseball cap"}), "cap")
+
+    def test_all_accessory_items_are_reachable_by_rotation(self):
+        shoes = item(3, "shoes", color="black", closed=True, heel_height="flat")
+        wardrobe = [
+            item(33, "accessory", type="baseball cap", color="pink", formality=1),
+            item(57, "accessory", type="black belt", color="black", formality=3),
+            item(66, "accessory", type="pink necklace", color="pink", formality=2),
+            item(67, "accessory", type="gold necklace", color="gold", formality=3),
+            item(68, "accessory", type="gold bracelet", color="gold", formality=3),
+            item(69, "accessory", type="gold hoop earrings", color="gold", formality=3),
+            item(70, "accessory", type="gold necklace", color="gold", formality=3),
+        ]
+        ev = effective_event({"dress_code": "casual", "min_formality": 2, "start_hour": 9})
+        seen = {a["id"] for variant in range(24)
+                for a in pick_accessories(shoes, ev, None, False, wardrobe, variant=variant)}
+        self.assertEqual(seen, {33, 57, 66, 67, 68, 69, 70})
+        minimal = pick_accessories(shoes, dict(ev, accessories="minimal"), None,
+                                   False, wardrobe, variant=2)
+        self.assertEqual(len(minimal), 1)
+
+    def test_shortlist_diverse_spreads_tied_candidates(self):
+        ranked = []
+        for i in range(30):
+            ranked.append({
+                "core": [item(i + 1, "top"), item(500, "bottom"), item(600, "shoes")],
+                "outer": [], "acc": [], "rule": 5.0, "score": 5.0,
+            })
+        pool = shortlist_diverse(ranked, limit=6, window=0.8)
+        self.assertEqual(len(pool), 6)
+        top_ids = {c["core"][0]["id"] for c in pool}
+        self.assertEqual(len(top_ids), 6)
+
+    def test_used_penalty_varies_pick_outfits(self):
+        a = {"core": [item(1, "top"), item(2, "bottom"), item(3, "shoes")],
+             "outer": [], "acc": [], "rule": 3.0, "score": 3.0}
+        b = {"core": [item(4, "top"), item(5, "bottom"), item(6, "shoes")],
+             "outer": [], "acc": [], "rule": 2.9, "score": 2.9}
+        self.assertEqual(pick_outfits([a, b], 1)[0]["core"][0]["id"], 1)
+        self.assertEqual(pick_outfits([a, b], 1, used={1: 3})[0]["core"][0]["id"], 4)
+
 
 class ColdWeatherTests(unittest.TestCase):
     def wardrobe(self):
@@ -209,10 +273,14 @@ class ColdWeatherTests(unittest.TestCase):
         pool = svc.valid_candidates(cold)
         self.assertTrue(pool)
         self.assertTrue(all(c["outer"] for c in pool))
+        self.assertEqual({c["outer"][0]["id"] for c in pool}, {50, 51})
         first = pool[0]
         self.assertIn(first["outer"][0]["category"], ("outerwear",))
         self.assertIn("cold comfort", first["contributions"])
         self.assertGreater(first["contributions"]["cold comfort"], 0)
+        shortlist = svc.build_pool(cold)
+        chosen = pick_outfits(shortlist, 2)
+        self.assertEqual({c["outer"][0]["id"] for c in chosen}, {50, 51})
 
     def test_cold_notes_do_not_call_layers_breathable(self):
         svc = service(self.wardrobe(), WEDDING_EVENT)

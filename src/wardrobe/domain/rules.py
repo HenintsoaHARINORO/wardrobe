@@ -1,6 +1,6 @@
 """Pure hard rules and explainable rule scoring."""
 
-from .colours import NEUTRALS
+from .colours import is_neutral
 from .models import is_dress
 from .occasion import (
     avoided_color_penalty,
@@ -109,12 +109,10 @@ def outer_layer_score(outer, ev):
     score = 0.8
     fabric = outer.get("fabric", "").lower()
     if fabric in HEAVY:
-        score += 0.3
-    elif fabric in BREATHABLE:
-        score += 0.1
+        score += 0.3  # heavier outer layers are warmer in cold weather
     # Prefer outerwear close to the event's formality target, not the most casual.
     formality = outer.get("formality", 3)
-    score -= 0.15 * abs(formality - (ev["min_formality"] + 0.7))
+    score -= 0.2 * abs(formality - (ev["min_formality"] + 0.7))
     return score
 
 
@@ -141,10 +139,11 @@ def score_outfit(core, ev, weather, profile, outer=None):
     avg = sum(i["formality"] for i in core) / len(core)
     _add(breakdown, "formality", -abs(avg - (ev["min_formality"] + 0.7)))
 
-    # Simple colour harmony.
-    non_neutrals = sum(i["color"].lower() not in NEUTRALS for i in core)
-    if non_neutrals <= 1:
-        _add(breakdown, "colour harmony", 1.0)
+    # Simple colour harmony: neutrals are effortless; a second or third
+    # non-neutral piece is tolerated with a graded penalty instead of a cliff.
+    non_neutrals = sum(not is_neutral(i.get("color", "")) for i in core)
+    harmony = max(0.0, 1.0 - 0.4 * max(0, non_neutrals - 1))
+    _add(breakdown, "colour harmony", harmony)
 
     likes = [like.lower() for like in profile.get("likes", [])]
     blob = " ".join(" ".join(str(v).lower() for v in i.values()) for i in core)

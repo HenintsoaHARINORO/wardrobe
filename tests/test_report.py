@@ -125,6 +125,8 @@ class ReportSummaryTests(unittest.TestCase):
         self.assertIn("not weather-informed", text)
         self.assertIn("Church mass:** scenario 11 (Church mass · semi-formal · Sunday morning)", text)
         self.assertIn("1 accessory item(s) total", text)
+        self.assertIn("Variety:**", text)
+        self.assertIn("distinct item(s) appear in chosen outfits", text)
         self.assertNotIn("wedding", text.lower())
 
     def test_summary_row_uses_valid_and_shortlist_counts_and_limited_validation(self):
